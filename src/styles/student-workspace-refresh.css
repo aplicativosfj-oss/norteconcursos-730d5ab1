@@ -1,0 +1,801 @@
+/* Norte Concursos — Student Workspace Refresh
+   Premium academic workspace: deep graphite canvas, midnight-blue surfaces,
+   royal-blue interactions and restrained gold accents. Scoped to the student shell; behavior and data untouched. */
+:root.dark .app-shell[data-area="student"] {
+  --student-canvas: #0b1020;
+  --student-canvas-raised: #121a2d;
+  --student-surface: #182238;
+  --student-surface-raised: #222e49;
+  --student-surface-soft: #1b2740;
+  --student-border: #35425e;
+  --student-border-strong: #50617e;
+  --student-ink: #f0f4ff;
+  --student-muted: #b0bdd5;
+  --student-subtle: #91a2c2;
+  --student-blue: #8cafff;
+  --student-teal: #7695ff;
+  --student-copper: #d4a853;
+  --student-violet: #beaaff;
+  --student-rose: #f0a5b5;
+  --student-green: #83d3ad;
+  --background: var(--student-canvas);
+  --foreground: var(--student-ink);
+  --card: var(--student-surface);
+  --card-foreground: var(--student-ink);
+  --popover: #1b2740;
+  --popover-foreground: var(--student-ink);
+  --muted: #283550;
+  --muted-foreground: var(--student-muted);
+  --border: var(--student-border);
+  --input: #536585;
+  --primary: #4169e1;
+  --primary-foreground: #ffffff;
+  --secondary: #273551;
+  --secondary-foreground: #e7edff;
+  --accent: #293d69;
+  --accent-foreground: #d8e3ff;
+  color: var(--student-ink);
+}
+:root.dark .app-shell[data-area="student"] .app-main,
+:root.dark .app-shell[data-area="student"] #dashboard-content {
+  background: var(--student-canvas) !important;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content {
+  padding: clamp(14px, 1.8vw, 28px) clamp(14px, 2.1vw, 34px) 30px !important;
+  color: var(--student-ink);
+}
+:root.dark .app-shell[data-area="student"] .app-content__inner {
+  width: min(100%, 1760px);
+  max-width: 1760px;
+  margin-inline: auto;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(h1,h2,h3,h4,[data-slot="card-title"]) {
+  color: var(--student-ink);
+  letter-spacing: -.018em;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(p,[data-slot="card-description"],.text-muted-foreground,small) {
+  color: var(--student-muted);
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
+  color: var(--student-ink);
+  background: linear-gradient(145deg, #1b2740 0%, #151e34 100%);
+  border: 1px solid var(--student-border);
+  border-radius: 15px;
+  box-shadow: 0 10px 28px -24px #000, inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] > [data-slot="card-header"] {
+  background: linear-gradient(90deg, rgb(105 135 245 / 7%), transparent 75%);
+  border-bottom: 1px solid rgb(147 174 185 / 13%);
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-title"] { color: #f0f4ff; font-weight: 760; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-description"] { color: #b4c1d8; }
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.trainer-workbench-hero,.library-header,.edital-heading,.edital-topic-heading,.ranking-glass-header,.video-study-page__header) {
+  color: var(--student-ink);
+  border: 1px solid var(--student-border-strong) !important;
+  border-left: 1px solid var(--student-teal) !important;
+  border-radius: 16px;
+  background: linear-gradient(112deg,#18233b 0%,#202d4a 68%,#25314b 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%), 0 12px 30px -26px #000 !important;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(.page-hero,.tactical-feature-hero,.catalog-command-hero,.study-assistant-hero,.exam-simulator-hero,.trainer-workbench-hero,.library-header,.edital-heading,.edital-topic-heading,.ranking-glass-header,.video-study-page__header) :is(h1,h2,p) {
+  text-shadow: none !important;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(.hero-chip,.internal-hero-kicker,.study-assistant-hero__eyebrow,.exam-simulator-hero__eyebrow,.trainer-panel-kicker,.edital-eyebrow,.ranking-glass-header__kicker) { color: #a7baff !important; }
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(button,a,[role="button"]) > svg {
+  flex-shrink: 0;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="default"] {
+  color: #f5fbfa;
+  background: linear-gradient(115deg,#3459cc,#5279f2);
+  border: 1px solid #7193ff;
+  box-shadow: 0 5px 14px -10px #7695ff;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="secondary"] {
+  color: #e6edff;
+  background: #25324e;
+  border: 1px solid #465777;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="button"][data-variant="outline"] {
+  color: #dce6fa;
+  background: #19243b;
+  border-color: #536a77;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,button[role="combobox"]) {
+  color: #f0f4ff;
+  background: #0e172b;
+  border-color: #50617e;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea)::placeholder { color: #98a9c9; }
+:root.dark .app-shell[data-area="student"] #dashboard-content :is(input,select,textarea,button,[role="button"],a):focus-visible {
+  outline: 2px solid #8da8ff;
+  outline-offset: 3px;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [role="tablist"] {
+  padding: 4px;
+  border: 1px solid var(--student-border);
+  border-radius: 12px;
+  background: #141e33;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"] { color: #b6c2da; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [role="tab"][data-state="active"] {
+  color: #fff;
+  background: #2c4585;
+  box-shadow: inset 0 0 0 1px #5278d8;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content table thead { background: #243251; }
+:root.dark .app-shell[data-area="student"] #dashboard-content table th { color: #d0dbef; }
+:root.dark .app-shell[data-area="student"] #dashboard-content table tbody tr { border-color: #35425e; }
+:root.dark .app-shell[data-area="student"] #dashboard-content table tbody tr:hover { background: rgb(105 135 245 / 6%); }
+:root.dark .app-shell[data-area="student"] .student-top-navigation__trigger { transition: background .16s ease,border-color .16s ease,transform .16s ease; }
+:root.dark .app-shell[data-area="student"] .student-top-navigation__trigger[data-active="true"] {
+  box-shadow: inset 0 0 0 1px rgb(105 135 245 / 32%), 0 5px 16px -14px #000;
+}
+:root.dark .app-shell[data-area="student"] .student-top-navigation__menu {
+  border: 1px solid #465675;
+  background: #18243b;
+  color: #f0f4ff;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 38%);
+}
+:root.dark .app-shell[data-area="student"] .student-top-navigation__menu [role="menuitem"] { color: #d9e4f7; }
+:root.dark .app-shell[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover { background: #2a3a60; color: #fff; }
+
+/* Overview: use a wide, calm dashboard grid instead of a vertical stack of equal-weight cards. */
+:root.dark .app-shell[data-area="student"] .student-home.student-desk.student-overview {
+  --home-ink: #f0f4ff;
+  --home-muted: #b0bdd5;
+  --home-line: #35425e;
+  --home-surface: #182238;
+  --home-surface-2: #202d49;
+  --home-blue: #8cafff;
+  --home-cyan: #7695ff;
+  --home-green: #83d3ad;
+  --home-gold: #d4a853;
+  --home-violet: #beaaff;
+  --home-rose: #f0a5b5;
+  gap: 14px;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead {
+  min-height: 116px !important;
+  border: 1px solid #405174 !important;
+  border-left: 1px solid #7695ff !important;
+  border-radius: 16px !important;
+  background: linear-gradient(112deg,#18233b 0%,#202d4b 64%,#25324e 100%) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%),0 14px 32px -28px #000;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__welcome { color: #a7baff !important; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead h1 { color: #f5f7ff !important; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__hero-copy > p:last-of-type { color: #becce4 !important; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions :is(.student-hub__date,a) { color: #becce4 !important; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-actions a { color: #e3c280 !important; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat { background: #253554; border-color: #50617e; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__shortcuts > a,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
+  background: linear-gradient(145deg,#1a2741,#151f34);
+  border-color: #3c4e72;
+  box-shadow: 0 8px 22px -20px #000,inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric strong,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__card :is(h2,h3,strong) { color: #f0f4ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric h2,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric p,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__card :is(small,p) { color: #b0bdd5; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__section-title > span,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__tool-icon,
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__metric > span {
+  filter: saturate(.88);
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next {
+  border-color: #6e654d;
+  border-left-color: #d4a853;
+  background: linear-gradient(105deg,#302b31,#1a2339 76%);
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next h2 { color: #f1f3ef; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-desk__next p { color: #bbc6c8; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__primary {
+  color: #161c2d !important;
+  background: linear-gradient(110deg,#e8c18d,#dca66b) !important;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace {
+  grid-template-columns: minmax(0,1.65fr) minmax(300px,.9fr);
+  gap: 14px;
+}
+:root.dark .app-shell[data-area="student"] .student-overview :is(.student-hub__main,.student-hub__rail) { gap: 14px; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__card[data-accent] {
+  padding: clamp(15px,1.5vw,22px);
+  border-radius: 15px;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__section-title h2 { font-size: 16px; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__blocks li { border-color: #35425e; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__blocks li strong { color: #f0f4ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__coverage progress { accent-color: #7695ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__next-topic {
+  background: #22345b;
+  border-color: #4965a6;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__next-topic strong { color: #f0f4ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__text-link { color: #9db7ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .student-home__objective-name { color: #f0f4ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts--compact {
+  background: #182238;
+  border-color: #35425e;
+}
+:root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts--compact :is(h2,strong) { color: #f0f4ff; }
+:root.dark .app-shell[data-area="student"] .student-overview .platform-question-counts__grid > * {
+  background: #202d49;
+  border-color: #3c4e72;
+}
+@media (min-width: 1500px) {
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace { grid-template-columns: minmax(0,1.8fr) minmax(340px,.85fr); }
+}
+@media (max-width: 1100px) {
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__workspace { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  :root.dark .app-shell[data-area="student"] #dashboard-content { padding: 12px 12px 90px !important; }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead { padding: 16px !important; }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__hero-copy { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats { min-width: 90px; }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__masthead-stats .hero-stat strong { font-size: 20px; }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-hub__shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  :root.dark .app-shell[data-area="student"] .student-overview .student-home__metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.dark .app-shell[data-area="student"] #dashboard-content *,
+  :root.dark .app-shell[data-area="student"] #dashboard-content *::before,
+  :root.dark .app-shell[data-area="student"] #dashboard-content *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media (forced-colors: active) {
+  :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] { border: 1px solid CanvasText; }
+}
+
+
+/* Faixa da home: reutiliza a arte tática já presente no acervo da plataforma.
+   A imagem preserva a proporção com cover, posicionada à direita; a máscara
+   garante leitura dos textos à esquerda inclusive em telas estreitas. */
+.app-shell[data-area="student"] .student-overview .student-hub__masthead {
+  background-image:
+    linear-gradient(90deg, #0b1020 0%, rgb(11 16 32 / 97%) 28%, rgb(11 16 32 / 68%) 55%, rgb(11 16 32 / 9%) 100%),
+    url("/media/hero/faixa-tatica.webp") !important;
+  background-size: 100% 100%, cover !important;
+  background-position: center, center right !important;
+  background-repeat: no-repeat !important;
+  background-color: #0b1020 !important;
+}
+@media (max-width: 767px) {
+  .app-shell[data-area="student"] .student-overview .student-hub__masthead {
+    background-image:
+      linear-gradient(90deg, rgb(11 16 32 / 96%), rgb(11 16 32 / 80%) 60%, rgb(11 16 32 / 42%)),
+      url("/media/hero/faixa-tatica.webp") !important;
+    background-position: center, 72% center !important;
+  }
+}
+
+
+/* Edital verticalizado: leitura concentrada e contraste confortável */
+:root.dark .app-shell[data-area="student"] {
+  --student-canvas: #101722;
+  --student-canvas-raised: #172131;
+  --student-surface: #202c3d;
+  --student-surface-raised: #29374b;
+  --student-surface-soft: #1c2838;
+  --student-border: #3b4b62;
+  --student-border-strong: #58708d;
+  --student-ink: #f5f7fb;
+  --student-muted: #b9c5d4;
+  --student-subtle: #91a3ba;
+  --student-blue: #74b8ff;
+  --student-teal: #63d2cf;
+  --student-copper: #e6bd6a;
+  --student-green: #78d9ad;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content {
+  min-height: 100vh;
+  background: var(--student-canvas) !important;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content > * {
+  width: min(100%, 1760px);
+  margin-inline: auto;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card"] {
+  background: linear-gradient(145deg, #202c3d, #1a2534);
+  border: 1px solid #40536c;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 16%);
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-header"] {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgb(164 190 216 / 17%);
+  background: linear-gradient(90deg, rgb(116 184 255 / 9%), transparent 70%);
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-content"] { padding: 18px 20px; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-title"] { font-size: 16px; color: #f7f9fc; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-description"] { color: #c0ccda; }
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="accordion-item"] {
+  border-color: #40536c;
+  background: #1a2534;
+  border-radius: 10px;
+  margin-block: 8px;
+  overflow: hidden;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="accordion-trigger"] {
+  min-height: 48px;
+  padding: 12px 16px;
+  color: #f5f7fb;
+  background: #202d40;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="accordion-trigger"]:hover {
+  background: #293a50;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content select,
+:root.dark .app-shell[data-area="student"] #dashboard-content input {
+  min-height: 42px;
+  color: #f5f7fb;
+  background: #111b29;
+  border-color: #526985;
+}
+:root.dark .app-shell[data-area="student"] #dashboard-content button {
+  border-radius: 9px;
+}
+@media (max-width: 760px) {
+  :root.dark .app-shell[data-area="student"] #dashboard-content > * { width: 100%; }
+  :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-header"],
+  :root.dark .app-shell[data-area="student"] #dashboard-content [data-slot="card-content"] { padding-inline: 14px; }
+}
+
+
+/* Edital study checklist */
+.edital-progress-panel { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--student-blue) 35%, var(--student-border)); border-radius: 12px; background: color-mix(in srgb, var(--student-blue) 8%, var(--student-surface)); }
+.edital-progress-panel > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--student-ink); }
+.edital-progress-panel strong { font-size: 15px; } .edital-progress-panel span { color: var(--student-muted); font-size: 12px; }
+.edital-progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: var(--student-canvas); }
+.edital-progress-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--student-blue), var(--student-teal)); transition: width .2s ease; }
+.edital-topic-link { min-height: 50px; gap: 14px; align-items: center; border-color: var(--student-border); background: var(--student-surface-soft); transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.edital-topic-link:hover { border-color: var(--student-blue); background: color-mix(in srgb, var(--student-blue) 10%, var(--student-surface)); transform: translateX(2px); }
+.edital-topic-link.is-complete { border-color: color-mix(in srgb, var(--student-green) 55%, var(--student-border)); background: color-mix(in srgb, var(--student-green) 10%, var(--student-surface)); }
+.edital-topic-link.is-complete > span:first-child > span:last-child { color: var(--student-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--student-green) 70%, transparent); }
+.edital-check { display: inline-grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; padding: 0; border: 2px solid var(--student-border-strong); border-radius: 7px; background: var(--student-canvas); color: var(--student-canvas); }
+.edital-check:hover { border-color: var(--student-blue); } .edital-check.is-checked { border-color: var(--student-green); background: var(--student-green); }
+
+.edital-filter-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; grid-column: 1 / -1; margin-top: 4px; }
+.edital-filter-tabs button { min-height: 34px; padding: 6px 12px; border: 1px solid var(--student-border); border-radius: 999px; background: var(--student-surface-soft); color: var(--student-muted); font-size: 12px; font-weight: 700; }
+.edital-filter-tabs button:hover, .edital-filter-tabs button.is-active { border-color: var(--student-blue); background: color-mix(in srgb, var(--student-blue) 16%, var(--student-surface)); color: var(--student-ink); }
+
+/* NorteConcursos edital workspace refresh: use the full canvas with a compact study rhythm. */
+.app-shell[data-area="student"] .app-content {
+  padding: 12px clamp(12px, 2vw, 28px) 22px;
+}
+
+.app-shell[data-area="student"] .app-content__inner {
+  width: 100%;
+  max-width: none;
+}
+
+.app-shell[data-area="student"] .edital-workspace {
+  width: 100%;
+  max-width: none !important;
+  display: grid;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.app-shell[data-area="student"] .edital-heading {
+  min-height: 0 !important;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgb(92 145 192 / 35%) !important;
+  background: linear-gradient(118deg, #173451 0%, #245b86 58%, #1f766f 100%);
+  color: #f7fbff;
+  box-shadow: 0 10px 24px rgb(24 52 82 / 14%) !important;
+}
+
+.app-shell[data-area="student"] .edital-heading h1,
+.app-shell[data-area="student"] .edital-heading p,
+.app-shell[data-area="student"] .edital-heading .edital-eyebrow {
+  color: #f7fbff;
+}
+
+.app-shell[data-area="student"] .edital-heading h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.1;
+}
+
+.app-shell[data-area="student"] .edital-heading p {
+  max-width: 75ch;
+  color: rgb(232 242 251 / 78%);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app-shell[data-area="student"] .edital-heading .page-hero__stats {
+  margin-top: 10px;
+  gap: 8px;
+}
+
+.app-shell[data-area="student"] .edital-heading .hero-stat {
+  min-width: 116px;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 10px;
+  background: rgb(4 20 36 / 25%);
+}
+
+.app-shell[data-area="student"] .edital-heading .hero-stat strong,
+.app-shell[data-area="student"] .edital-heading .hero-stat span {
+  color: #f7fbff;
+}
+
+.app-shell[data-area="student"] .edital-heading-icon { display: none; }
+
+.app-shell[data-area="student"] .edital-selected {
+  padding: 15px 17px;
+  gap: 7px;
+  border-radius: 14px;
+  border-color: var(--student-line);
+  background: var(--student-surface);
+  box-shadow: 0 8px 22px rgb(24 52 82 / 9%);
+}
+
+.app-shell[data-area="student"] .edital-selected > h2 {
+  margin-top: 8px;
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.15;
+}
+
+.app-shell[data-area="student"] .edital-selected > p { margin-top: 1px; }
+
+.app-shell[data-area="student"] .edital-selected [role="region"] {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--student-blue) 26%, var(--student-line));
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--student-blue) 6%, var(--student-surface));
+}
+
+.app-shell[data-area="student"] .edital-selected [role="region"] p { margin-block: 4px; line-height: 1.45; }
+
+.app-shell[data-area="student"] .edital-workspace > section[aria-label="Cobertura do edital"] {
+  gap: 8px;
+}
+
+.app-shell[data-area="student"] .edital-workspace > section[aria-label="Cobertura do edital"] > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-color: var(--student-line);
+  background: var(--student-surface);
+  box-shadow: 0 5px 14px rgb(24 52 82 / 6%);
+}
+
+.app-shell[data-area="student"] .edital-workspace > section[aria-label="Cobertura do edital"] p.text-xl {
+  font-size: 18px;
+}
+
+.app-shell[data-area="student"] .edital-workspace [data-slot="card"] {
+  border-radius: 14px;
+}
+
+.app-shell[data-area="student"] .edital-workspace [data-slot="card-header"],
+.app-shell[data-area="student"] .edital-workspace [data-slot="card-content"] {
+  padding: 13px 15px;
+}
+
+.app-shell[data-area="student"] .edital-workspace [data-slot="card-title"] {
+  font-size: 17px;
+}
+
+.app-shell[data-area="student"] .edital-progress-panel {
+  margin-bottom: 9px;
+  padding: 9px 11px;
+}
+
+.app-shell[data-area="student"] .edital-workspace [data-slot="accordion-item"] {
+  margin-block: 5px;
+  overflow: hidden;
+  border-color: var(--student-line);
+  border-radius: 10px;
+  background: var(--student-surface-soft);
+}
+
+.app-shell[data-area="student"] .edital-workspace [data-slot="accordion-trigger"] {
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: var(--student-surface-soft);
+}
+
+.app-shell[data-area="student"] .edital-topic-link {
+  min-height: 42px;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.app-shell[data-area="student"] .edital-check {
+  width: 21px;
+  height: 21px;
+  flex-basis: 21px;
+}
+
+@media (max-width: 760px) {
+  .app-shell[data-area="student"] .app-content { padding: 10px 10px 18px; }
+  .app-shell[data-area="student"] .edital-heading { padding: 14px; }
+  .app-shell[data-area="student"] .edital-selected { padding: 12px; }
+  .app-shell[data-area="student"] .edital-workspace > section[aria-label="Cobertura do edital"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app-shell[data-area="student"] .edital-workspace [data-slot="card-header"],
+  .app-shell[data-area="student"] .edital-workspace [data-slot="card-content"] { padding-inline: 12px; }
+}
+
+/* Modern edital catalog: a full-width page with the homepage artwork as the canvas. */
+.app-shell[data-area="student"]:has(.edital-modern-hero) .app-main {
+  background:
+    linear-gradient(135deg, rgb(8 18 31 / 94%), rgb(12 35 54 / 88%) 52%, rgb(12 61 69 / 82%)),
+    url('/media/hero/faixa-tatica.webp') center / cover fixed no-repeat !important;
+}
+
+.app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
+  background: linear-gradient(135deg, rgb(8 18 31 / 72%), rgb(12 35 54 / 56%)) !important;
+}
+
+.app-shell[data-area="student"]:has(.edital-modern-hero) .app-content__inner,
+.app-shell[data-area="student"]:has(.edital-modern-hero) .edital-workspace {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 136px;
+  width: 100%;
+  padding: 22px clamp(20px, 3vw, 42px);
+  overflow: hidden;
+  border: 1px solid rgb(111 211 205 / 42%);
+  border-radius: 18px;
+  color: #f8fbff;
+  background:
+    linear-gradient(90deg, rgb(8 24 39 / 96%) 0%, rgb(12 47 67 / 87%) 52%, rgb(12 73 75 / 64%) 100%),
+    url('/media/hero/faixa-tatica.webp') right center / cover no-repeat;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 24%), inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+.app-shell[data-area="student"] .edital-modern-hero > div {
+  width: min(100%, 820px);
+  max-width: none !important;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow {
+  display: inline-flex;
+  margin: 0 0 7px;
+  color: #8de1d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero h1 {
+  max-width: none;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 3.5vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero p {
+  max-width: 76ch;
+  margin: 9px 0 0;
+  color: rgb(231 245 248 / 84%);
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero .page-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: auto;
+  margin-top: 14px;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat {
+  min-width: 122px;
+  padding: 8px 11px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 10px;
+  background: rgb(3 21 36 / 38%);
+}
+
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat :is(strong, span) { color: #fff; }
+.app-shell[data-area="student"] .edital-modern-hero > svg { display: none; }
+
+.app-shell[data-area="student"] .edital-catalog {
+  width: 100%;
+  padding: clamp(16px, 2vw, 24px);
+  gap: 14px;
+  border: 1px solid rgb(133 190 211 / 32%);
+  border-radius: 18px;
+  background: rgb(13 35 53 / 78%);
+  box-shadow: 0 18px 42px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 7%);
+  backdrop-filter: blur(10px);
+}
+
+.app-shell[data-area="student"] .edital-catalog-intro h2,
+.app-shell[data-area="student"] .edital-catalog-intro p,
+.app-shell[data-area="student"] .edital-catalog > [role="status"] { color: #f3f8fb; }
+.app-shell[data-area="student"] .edital-catalog-intro p { color: rgb(211 230 237 / 75%); }
+.app-shell[data-area="student"] .edital-catalog-filters {
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(180px, 1fr));
+  gap: 10px;
+}
+.app-shell[data-area="student"] .edital-catalog-filters label { color: #c9e2ea; font-size: 11px; font-weight: 750; }
+.app-shell[data-area="student"] .edital-catalog-filters :is(input, select) {
+  min-height: 40px;
+  margin-top: 5px;
+  border-color: rgb(132 181 205 / 50%);
+  border-radius: 9px;
+  color: #effaff;
+  background: rgb(5 23 39 / 74%);
+}
+.app-shell[data-area="student"] .edital-catalog-filters input::placeholder { color: rgb(198 221 231 / 58%); }
+.app-shell[data-area="student"] .edital-catalog > .edital-note {
+  margin: 0;
+  padding: 9px 11px;
+  border-left-color: #75d4c8;
+  color: rgb(211 231 238 / 78%);
+  background: rgb(77 153 160 / 14%);
+}
+.app-shell[data-area="student"] .edital-editions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.app-shell[data-area="student"] .edital-edition {
+  min-height: 136px;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid rgb(124 173 205 / 42%);
+  border-radius: 12px;
+  color: #f2f8fb;
+  background: linear-gradient(145deg, rgb(25 58 83 / 82%), rgb(8 28 47 / 88%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+.app-shell[data-area="student"] .edital-edition:hover {
+  border-color: #78dcd0;
+  background: linear-gradient(145deg, rgb(33 83 104 / 92%), rgb(10 41 58 / 92%));
+  transform: translateY(-2px);
+}
+.app-shell[data-area="student"] .edital-edition-meta,
+.app-shell[data-area="student"] .edital-edition > p,
+.app-shell[data-area="student"] .edital-edition-foot { color: rgb(212 232 238 / 75%); }
+.app-shell[data-area="student"] .edital-edition-meta strong {
+  padding: 3px 6px;
+  color: #092237;
+  background: #b8eee4;
+}
+.app-shell[data-area="student"] .edital-edition h3 { color: #fff; font-size: 14px; line-height: 1.28; }
+.app-shell[data-area="student"] .edital-edition-foot { padding-top: 8px; border-top-color: rgb(148 190 211 / 24%); }
+.app-shell[data-area="student"] .edital-edition-foot > span:last-child { color: #a7e9df; }
+
+@media (max-width: 1120px) {
+  .app-shell[data-area="student"] .edital-editions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .app-shell[data-area="student"] .edital-modern-hero { min-height: 0; padding: 18px; }
+  .app-shell[data-area="student"] .edital-modern-hero h1 { font-size: 30px; }
+  .app-shell[data-area="student"] .edital-catalog-filters { grid-template-columns: 1fr; }
+  .app-shell[data-area="student"] .edital-editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .app-shell[data-area="student"] .edital-editions { grid-template-columns: 1fr; }
+  .app-shell[data-area="student"] .edital-modern-hero h1 { font-size: 26px; }
+}
+
+/* Professional palette refinement for the edital catalog */
+.app-shell[data-area="student"]:has(.edital-modern-hero) .app-main {
+  background:
+    linear-gradient(135deg, rgb(12 22 31 / 94%), rgb(20 36 47 / 88%) 52%, rgb(19 52 55 / 82%)),
+    url('/media/hero/faixa-tatica.webp') center / cover fixed no-repeat !important;
+}
+
+.app-shell[data-area="student"]:has(.edital-modern-hero) #dashboard-content {
+  background: linear-gradient(135deg, rgb(16 29 40 / 78%), rgb(21 42 51 / 58%)) !important;
+}
+
+.app-shell[data-area="student"] .edital-modern-hero {
+  border-color: rgb(126 216 205 / 42%);
+  background:
+    linear-gradient(90deg, rgb(20 34 46 / 97%) 0%, rgb(30 59 68 / 91%) 54%, rgb(29 79 76 / 72%) 100%),
+    url('/media/hero/faixa-tatica.webp') right center / cover no-repeat;
+  box-shadow: 0 18px 42px rgb(4 13 20 / 28%), inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+.app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow { color: #9be3d8; }
+.app-shell[data-area="student"] .edital-modern-hero p { color: rgb(235 245 246 / 82%); }
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat {
+  border-color: rgb(194 226 223 / 22%);
+  background: rgb(11 28 38 / 42%);
+}
+
+.app-shell[data-area="student"] .edital-catalog {
+  border-color: rgb(126 164 177 / 36%);
+  background: linear-gradient(145deg, rgb(31 49 61 / 91%), rgb(22 37 48 / 94%));
+  box-shadow: 0 18px 42px rgb(4 13 20 / 24%), inset 0 1px 0 rgb(255 255 255 / 7%);
+}
+
+.app-shell[data-area="student"] .edital-catalog-intro h2,
+.app-shell[data-area="student"] .edital-catalog-intro p,
+.app-shell[data-area="student"] .edital-catalog > [role="status"] { color: #f4f8f8; }
+.app-shell[data-area="student"] .edital-catalog-intro p { color: rgb(216 231 232 / 78%); }
+.app-shell[data-area="student"] .edital-catalog-filters label { color: #cfe3e3; }
+.app-shell[data-area="student"] .edital-catalog-filters :is(input, select) {
+  border-color: rgb(143 181 188 / 48%);
+  color: #f1f7f7;
+  background: rgb(15 29 39 / 82%);
+}
+.app-shell[data-area="student"] .edital-catalog-filters input::placeholder { color: rgb(202 222 223 / 58%); }
+.app-shell[data-area="student"] .edital-catalog > .edital-note {
+  border-left-color: #83d7cb;
+  color: rgb(215 232 232 / 82%);
+  background: rgb(105 177 168 / 13%);
+}
+
+.app-shell[data-area="student"] .edital-edition {
+  border-color: rgb(132 169 181 / 46%);
+  color: #f2f7f7;
+  background: linear-gradient(145deg, rgb(42 67 78 / 94%), rgb(24 43 55 / 96%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 18px rgb(5 17 25 / 12%);
+}
+.app-shell[data-area="student"] .edital-edition:hover {
+  border-color: #83d7cb;
+  background: linear-gradient(145deg, rgb(52 88 94 / 96%), rgb(27 54 64 / 97%));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 12px 24px rgb(5 17 25 / 18%);
+}
+.app-shell[data-area="student"] .edital-edition-meta,
+.app-shell[data-area="student"] .edital-edition > p,
+.app-shell[data-area="student"] .edital-edition-foot { color: rgb(216 232 232 / 78%); }
+.app-shell[data-area="student"] .edital-edition-meta strong {
+  color: #173039;
+  background: #bce9df;
+}
+.app-shell[data-area="student"] .edital-edition h3 { color: #ffffff; }
+.app-shell[data-area="student"] .edital-edition-foot { border-top-color: rgb(168 202 203 / 24%); }
+.app-shell[data-area="student"] .edital-edition-foot > span:last-child { color: #a9e5da; }
+
+/* Compact hero: preserve hierarchy without wasting vertical space. */
+.app-shell[data-area="student"] .edital-modern-hero {
+  min-height: 0;
+  padding: 14px clamp(18px, 2.4vw, 30px);
+}
+.app-shell[data-area="student"] .edital-modern-hero .edital-eyebrow {
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+.app-shell[data-area="student"] .edital-modern-hero h1 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.02;
+}
+.app-shell[data-area="student"] .edital-modern-hero p {
+  max-width: 68ch;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.34;
+}
+.app-shell[data-area="student"] .edital-modern-hero .page-hero__stats {
+  gap: 6px;
+  margin-top: 9px;
+}
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat {
+  min-width: 108px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat strong {
+  font-size: 20px;
+  line-height: 1.05;
+}
+.app-shell[data-area="student"] .edital-modern-hero .hero-stat span {
+  font-size: 9px;
+}

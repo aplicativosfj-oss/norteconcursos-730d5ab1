@@ -1,0 +1,9 @@
+/* Admin students: compact list, colors via theme tokens. */
+.app-shell[data-area="admin"] .admin-students-page,
+.app-shell[data-area="student"] .admin-students-page {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+}
+.admin-students-page .rounded-lg.border.border-border.bg-card:hover { border-color: var(--primary); }
+.admin-students-page .bg-emerald-600 { background: #047857; color: #fff; }

@@ -1,0 +1,188 @@
+/* Barra de menu do aluno · composição profissional.
+   Baixa (3rem), vidro escuro contínuo com fio dourado, itens sem caixas de ícone: ícone pequeno + rótulo,
+   hover com realce suave e item ativo marcado por indicador dourado ancorado na base da barra, com brilho
+   que sobe a partir dele. Ações à direita em grupo sem moldura, separadas por um fio. Só transform/opacity/cor. */
+@media (min-width: 900px) {
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-topbar {
+    --tb-gold: var(--qx-gold, #efd090);
+    --tb-ink: var(--foreground);
+    --tb-mute: color-mix(in oklab, var(--foreground) 68%, transparent);
+    min-height: 3rem !important;
+    height: 3rem !important;
+    padding: 0 1rem !important;
+    gap: 0.75rem !important;
+    align-items: center !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--foreground) 9%, transparent), 0 10px 24px -18px rgb(0 0 0 / 70%) !important;
+    background:
+      linear-gradient(90deg, transparent, color-mix(in oklab, var(--tb-gold) 55%, transparent) 50%, transparent) bottom / 100% 1px no-repeat,
+      linear-gradient(180deg, color-mix(in oklab, var(--background) 88%, #fff 3%), color-mix(in oklab, var(--background) 96%, #000)) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation {
+    gap: 0.5rem !important; min-height: 0 !important; height: 100% !important; align-items: stretch !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand { align-self: center; gap: 0.5rem; }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-emblem { width: 1.75rem !important; height: 1.75rem !important; }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links { gap: 0.125rem !important; align-items: stretch !important; height: 100%; }
+
+  /* Itens */
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger {
+    position: relative;
+    height: 100% !important; min-height: 0 !important;
+    padding: 0 0.8rem !important;
+    gap: 0.45rem !important;
+    border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important;
+    color: var(--tb-mute) !important;
+    font-size: 0.8125rem !important; font-weight: 550 !important; letter-spacing: 0.005em;
+    transition: color 160ms ease-out, background-color 160ms ease-out;
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__icon-wrap {
+    display: inline-grid !important; place-items: center;
+    width: 1rem !important; height: 1rem !important; min-width: 0 !important;
+    padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    color: color-mix(in oklab, var(--tb-gold) 85%, var(--tb-mute)) !important;
+  }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg { width: 1rem !important; height: 1rem !important; stroke-width: 1.85; }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron { width: 0.8rem !important; height: 0.8rem !important; opacity: 0.6; transition: transform 180ms ease-out; }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[aria-expanded="true"] .student-top-navigation__chevron { transform: rotate(180deg); }
+
+  /* Hover: realce suave de cima para baixo */
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:hover,
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:focus-visible {
+    color: var(--tb-ink) !important;
+    background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--foreground) 6%, transparent)) !important;
+    outline: none;
+  }
+  html body .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--tb-gold) 70%, transparent) !important; }
+
+  /* Ativo / aberto: indicador dourado na base + brilho que sobe */
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger::after {
+    content: ""; position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0; height: 2px; border-radius: 2px 2px 0 0;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--tb-gold) 40%, transparent), var(--tb-gold), color-mix(in oklab, var(--tb-gold) 40%, transparent));
+    transform: scaleX(0); transform-origin: 50% 100%; opacity: 0;
+    transition: transform 220ms cubic-bezier(.2,.7,.2,1), opacity 160ms ease-out;
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(70% 90% at 50% 100%, color-mix(in oklab, var(--tb-gold) 22%, transparent), transparent 75%);
+    transition: opacity 220ms ease-out;
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current], [aria-expanded="true"], [data-state="open"]) { color: var(--tb-ink) !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current], [aria-expanded="true"], [data-state="open"])::after { transform: scaleX(1); opacity: 1; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current], [aria-expanded="true"], [data-state="open"])::before { opacity: 1; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:is([data-active="true"], [aria-current], [aria-expanded="true"], [data-state="open"]) .student-top-navigation__icon-wrap { color: var(--tb-gold) !important; }
+
+  /* Ações à direita: grupo sem moldura, separado por um fio */
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-topbar__actions {
+    gap: 0.125rem !important; padding: 0 0 0 0.75rem !important; margin-left: 0.25rem;
+    border: 0 !important; border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent) !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; align-items: center;
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-scale button, button) {
+    width: 2rem; height: 2rem; min-width: 0; min-height: 0; padding: 0; border: 0 !important; border-radius: 0.5rem !important; background: transparent !important; box-shadow: none !important;
+    color: var(--tb-mute); transition: color 160ms ease-out, background-color 160ms ease-out;
+  }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, button):hover { color: var(--tb-ink); background: color-mix(in oklab, var(--foreground) 8%, transparent) !important; }
+  html body .app-shell.navigation-v2[data-area="student"] .app-topbar__actions .app-top-search span { display: none; }
+  html body .app-shell.navigation-v2[data-area="student"] .app-topbar__actions svg { width: 1.05rem; height: 1.05rem; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-streak {
+    display: inline-flex; align-items: center; gap: 0.3rem; height: 1.75rem; padding: 0 0.55rem; margin-inline: 0.25rem;
+    border: 0 !important; border-radius: 999px; background: color-mix(in oklab, #f97316 14%, transparent) !important; box-shadow: none !important;
+    font-size: 0.8125rem; font-weight: 700; color: var(--tb-ink);
+  }
+  html body .app-shell.navigation-v2[data-area="student"] .app-streak svg { width: 0.95rem; height: 0.95rem; color: #f97316; }
+  html body .app-shell.navigation-v2[data-area="student"] .app-chips { background: none !important; border: 0 !important; padding: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell .student-top-navigation__trigger, html body .app-shell .student-top-navigation__trigger::after,
+  html body .app-shell .student-top-navigation__trigger::before, html body .app-shell .student-top-navigation__chevron { transition: none !important; }
+}
+
+/* Área do aluno · a faixa de boas-vindas continua a barra de menu: sem espaço entre elas, sem moldura
+   arredondada e sem caixas internas. Largura total; o destaque vira linha dourada + número grande. */
+@media (min-width: 900px) {
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-content:has(.student-home.sh2) { padding-top: 0 !important; padding-inline: 0 !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_) .app-content__inner:has(.student-home.sh2) { width: 100% !important; max-width: none !important; padding-top: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) #dashboard-content .student-home.sh2 { max-width: none !important; width: 100% !important; gap: 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content .student-home.sh2 > :not(.sh2-hero) { margin-inline: clamp(14px, 2vw, 28px) !important; }
+
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero {
+    min-height: 0 !important;
+    margin: 0 0 2px !important;
+    padding: 14px clamp(14px, 2vw, 28px) !important;
+    border: 0 !important; border-radius: 0 !important;
+    border-bottom: 1px solid rgb(240 207 134 / .35) !important;
+    background: linear-gradient(100deg, #0a1422 0%, #0f1d31 55%, #132640 100%) !important;
+    display: flex !important; align-items: center !important; gap: clamp(1rem, 3vw, 2.5rem) !important;
+    animation: none !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 1px; z-index: 1;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--qx-gold, #efd090) 60%, transparent), transparent 55%);
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art { width: 42% !important; opacity: 0.9 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__hello h1 { font-size: 1.5rem !important; line-height: 1.15; margin: 0.125rem 0 0.25rem; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__hello { padding-right: clamp(1rem, 3vw, 2.5rem); border-right: 1px solid rgb(255 255 255 / .16); }
+
+  /* Concurso e prova: sem caixa */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__contest {
+    display: flex !important; align-items: center !important; gap: clamp(1rem, 2.5vw, 2rem) !important;
+    padding: 0 !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important;
+    min-width: 0;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__exam {
+    padding: 0 0 0 1rem !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    border-left: 2px solid var(--qx-gold, #efd090) !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__countdown { margin: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__countdown b {
+    font-size: 1.75rem; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #fff3cf, var(--qx-gold, #efd090) 60%, #c9962b); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+
+/* A faixa de boas-vindas encosta na barra de menu (a reserva de 76 px era para a barra antiga). */
+@media (min-width: 900px) {
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-main:has(.student-home.sh2) { padding-top: 48px !important; }
+}
+
+/* Sem vão entre a barra superior e a primeira faixa de conteúdo (todas as páginas do aluno) */
+@media (min-width: 900px) {
+  html body .app-shell.navigation-v2:not(#_):not(#_):not(#_):not(#_) .app-main { padding-top: 52px !important; }
+  html body .app-shell.navigation-v2:not(#_):not(#_):not(#_):not(#_) .app-main > .app-content { padding-top: 8px !important; }
+  html body .app-shell.navigation-v2:not(#_):not(#_):not(#_):not(#_) .app-main:has(.student-home.sh2) { padding-top: 48px !important; }
+}
+
+/* Sem vão antes da faixa do desenvolvedor (≥1101px): o conteúdo termina onde acaba; a faixa fixa já é reservada pelo padding do body. */
+@media (min-width: 1101px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-main:not(#_):not(#_) { min-height: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-content:not(#_):not(#_) { min-height: 0 !important; flex: 0 0 auto !important; padding-bottom: 6px !important; }
+}
+@media (min-width: 1101px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_) { min-height: calc(100dvh - 32px) !important; }
+}
+
+/* ===== Barra superior do aluno, desktop: discreta (46 px), navegação só com ícones; o nome aparece ao apontar (AreaHint) ===== */
+@media (min-width: 1101px) {
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) { --app-topbar-h: 46px; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar { height: 46px !important; min-height: 0 !important; padding-block: 0 !important; padding-inline: 14px !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation { height: 46px; min-height: 0; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__brand { height: 36px; width: auto; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__brand-emblem { width: 32px; height: 32px; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__links { height: 46px; gap: 4px; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__trigger { min-height: 34px !important; height: 34px !important; width: auto; padding: 0 8px !important; gap: 3px !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .student-top-navigation__icon-wrap { width: 26px; height: 26px; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions { height: 34px; padding: 0 4px; gap: 0; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(button, .panel-text-control__trigger) { width: 30px !important; height: 30px !important; min-width: 0 !important; min-height: 0 !important; }
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions svg { width: 16px; height: 16px; }
+}
+
+/* Área de estudo (iframe): sem faixa entre a barra do site e a barra da área */
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) .app-main > .app-content,
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content { padding-top: 0 !important; margin-top: 0 !important; }
+html[data-study-area] body .app-shell:not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content iframe { display: block; }

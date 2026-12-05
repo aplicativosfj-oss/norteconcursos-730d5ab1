@@ -1,0 +1,188 @@
+/* Decorative artwork, with no hit targets, layout space or per-frame React updates. */
+svg.tactical-clock-backdrop {
+  contain: strict;
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+.tactical-clock-backdrop__veil {
+  fill: var(--backdrop-clock-veil, transparent);
+}
+.tactical-clock-backdrop__mechanism {
+  opacity: 0.8;
+}
+.tactical-clock-backdrop__scale {
+  pointer-events: none;
+}
+.tactical-clock-backdrop__hour-mark {
+  fill: #baa77e;
+  opacity: 0.7;
+}
+.tactical-clock-backdrop__minute-mark {
+  fill: #ac9b7c;
+  opacity: 0.35;
+}
+.tactical-clock-backdrop__hand {
+  transform-origin: 0 0;
+  transform: rotate(var(--hand-angle));
+  animation: backdrop-hand-turn var(--hand-period) linear infinite;
+  fill: var(--hand-gold);
+  stroke: #51462f;
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+}
+/* Ponteiros de hora e minuto avançam em passos (720 e 60): o desenho só é refeito quando muda,
+   em vez de redesenhar a tela inteira a cada quadro por um giro imperceptível. */
+.tactical-clock-backdrop__hour {
+  --hand-period: 43200s;
+  animation-timing-function: steps(720, end);
+}
+.tactical-clock-backdrop__minute {
+  --hand-period: 3600s;
+  animation-timing-function: steps(60, end);
+}
+.tactical-clock-backdrop__second {
+  --hand-period: 60s;
+  animation-timing-function: steps(60, end);
+  animation-delay: var(--hand-delay, 0s);
+  opacity: 1;
+}
+.tactical-clock-backdrop__edge {
+  fill: none;
+  stroke: #d3c5a1;
+  stroke-width: 0.55;
+  opacity: 0.5;
+}
+.tactical-clock-backdrop__needle {
+  fill: none;
+  stroke: #ff5a45;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.tactical-clock-backdrop__hub {
+  fill: var(--hand-gold);
+  stroke: #51462f;
+  stroke-width: 1;
+}
+.tactical-clock-backdrop__collar {
+  fill: #29251d;
+}
+.tactical-clock-backdrop[data-paused] .tactical-clock-backdrop__hand {
+  animation-play-state: paused;
+}
+@keyframes backdrop-hand-turn {
+  from {
+    transform: rotate(var(--hand-angle));
+  }
+  to {
+    transform: rotate(calc(var(--hand-angle) + 360deg));
+  }
+}
+/* The veil affects the photograph alone; hands keep their metallic colors in both themes. */
+.home .home-backdrop:has(.tactical-clock-backdrop) {
+  background-image: none;
+  --backdrop-clock-veil: var(--home-canvas-veil);
+}
+.app-shell[data-area="student"][data-brand-bg="blue"]
+  .app-study-backdrop:has(.tactical-clock-backdrop) {
+  background-image: none;
+  --backdrop-clock-veil: color-mix(in srgb, var(--background) 94%, transparent);
+}
+.dark
+  .app-shell[data-area="student"][data-brand-bg="blue"]
+  .app-study-backdrop:has(.tactical-clock-backdrop) {
+  --backdrop-clock-veil: color-mix(in srgb, var(--background) 80%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tactical-clock-backdrop__hand {
+    animation: none;
+  }
+}
+@media print, (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  svg.tactical-clock-backdrop {
+    display: none;
+  }
+}
+/* On a phone the whole hero sits inside this single dial: at full strength its hour and minute
+   hands read as loose gold bars crossing the headline, CTAs and badges rather than as ambiance.
+   Fading the mechanism keeps the texture without it competing with content. */
+@media (max-width: 760px) {
+  .tactical-clock-backdrop__mechanism {
+    opacity: 0.22;
+  }
+}
+
+/* Premium clock-hand restoration: keep the dial subtle, but make all three hands
+   crisp, layered and readable over the photographic background. */
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__mechanism,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__mechanism {
+  opacity: 1 !important;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 72%))
+          drop-shadow(0 0 7px rgb(225 184 103 / 13%)) !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__scale,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__scale {
+  opacity: .48 !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__hand,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__hand {
+  opacity: 1 !important;
+  stroke-linejoin: round !important;
+  paint-order: stroke fill !important;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 85%))
+          drop-shadow(0 0 2px rgb(245 220 165 / 20%)) !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__hour,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__hour {
+  fill: #e8c77f !important;
+  stroke: #25221c !important;
+  stroke-width: 2.8px !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__minute,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__minute {
+  fill: #f5e8c9 !important;
+  stroke: #29251e !important;
+  stroke-width: 2.35px !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__second,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__second {
+  fill: none !important;
+  stroke: none !important;
+  filter: drop-shadow(0 0 3px rgb(255 104 75 / 48%))
+          drop-shadow(0 1px 2px rgb(0 0 0 / 90%)) !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__edge,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__edge {
+  stroke: #fff0c9 !important;
+  stroke-width: 1.15px !important;
+  opacity: .95 !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__needle,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__needle {
+  stroke: #ff7058 !important;
+  stroke-width: 4.8px !important;
+  stroke-linecap: round !important;
+  paint-order: stroke !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__hub,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__hub {
+  fill: #e7c477 !important;
+  stroke: #181a1c !important;
+  stroke-width: 2.4px !important;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 90%)) !important;
+}
+.home.hr-canvas > .home-backdrop .tactical-clock-backdrop__collar,
+.home-recomposition .mobile-homepage__hero-media .tactical-clock-backdrop__collar {
+  fill: #303039 !important;
+  stroke: #f1d59b !important;
+  stroke-width: 1.15px !important;
+}
+
+/* Homepage: subtle photographic shade for stronger contrast with the foreground. */
+.home.hr-canvas > .home-backdrop:has(.tactical-clock-backdrop) {
+  --backdrop-clock-veil: rgb(8 13 20 / 20%);
+}

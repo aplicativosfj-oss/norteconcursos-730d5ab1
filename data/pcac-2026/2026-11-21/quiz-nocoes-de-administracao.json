@@ -1,0 +1,1201 @@
+{
+  "contest_name": "PC-AC 2026",
+  "discipline": "Noções de Administração",
+  "snapshot_date": "2026-11-21",
+  "modules": 17,
+  "quiz_items": 85,
+  "authorial_not_official": true,
+  "read_only_snapshot": true,
+  "materials": [
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Eficiência está relacionada ao uso dos recursos; eficácia, ao alcance das metas; efetividade, ao impacto produzido.",
+          "why": "Certo. Eficiência observa relação entre entregas e recursos; eficácia compara resultado e meta; efetividade verifica impacto real. Exemplo: atender cem pessoas com menos desperdício é eficiente, atingir meta de cem é eficaz e reduzir reclamações é efetivo."
+        },
+        {
+          "a": false,
+          "q": "Uma unidade que reduz custos necessariamente aumenta sua efetividade.",
+          "why": "Errado. Reduzir custos pode aumentar eficiência ou economicidade, mas não garante impacto positivo. Se a redução elimina atendimentos essenciais, a efetividade pode cair. É necessário medir resultado social, não apenas despesa."
+        },
+        {
+          "a": true,
+          "q": "O controle administrativo compara resultados com metas e permite corrigir desvios.",
+          "why": "Certo. Controle compara o desempenho observado com padrões ou metas e identifica desvios para correção. Exemplo: meta de dez minutos de espera e resultado de vinte minutos sinalizam necessidade de rever escala e fluxo."
+        },
+        {
+          "a": true,
+          "q": "O ciclo PDCA inclui planejar, executar, verificar e agir corretivamente ou padronizar.",
+          "why": "Certo. No PDCA, Plan define objetivo e método; Do executa; Check compara o resultado; Act corrige ou padroniza o que funcionou. O ciclo é contínuo: a verificação pode gerar novo planejamento."
+        },
+        {
+          "a": true,
+          "q": "Um indicador só é útil se possuir fórmula, fonte e periodicidade definidas.",
+          "why": "Certo. Indicador útil precisa de definição, fórmula, fonte, período e interpretação. Exemplo: 'tempo médio de atendimento' exige informar início, término, população e período, ou unidades podem registrar números incomparáveis."
+        }
+      ],
+      "slug": "pcac-2026-administracao-eficiencia-eficacia-efetividade-processos-prioridades",
+      "discipline": "Noções de Administração",
+      "topic_label": "Eficiência, eficácia, efetividade, processos e gestão de prioridades",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Eficiência está relacionada ao uso dos recursos; eficácia, ao alcance das metas; efetividade, ao impacto produzido.",
+            "why": "Certo. Eficiência observa relação entre entregas e recursos; eficácia compara resultado e meta; efetividade verifica impacto real. Exemplo: atender cem pessoas com menos desperdício é eficiente, atingir meta de cem é eficaz e reduzir reclamações é efetivo."
+          },
+          {
+            "a": false,
+            "q": "Uma unidade que reduz custos necessariamente aumenta sua efetividade.",
+            "why": "Errado. Reduzir custos pode aumentar eficiência ou economicidade, mas não garante impacto positivo. Se a redução elimina atendimentos essenciais, a efetividade pode cair. É necessário medir resultado social, não apenas despesa."
+          },
+          {
+            "a": true,
+            "q": "O controle administrativo compara resultados com metas e permite corrigir desvios.",
+            "why": "Certo. Controle compara o desempenho observado com padrões ou metas e identifica desvios para correção. Exemplo: meta de dez minutos de espera e resultado de vinte minutos sinalizam necessidade de rever escala e fluxo."
+          },
+          {
+            "a": true,
+            "q": "O ciclo PDCA inclui planejar, executar, verificar e agir corretivamente ou padronizar.",
+            "why": "Certo. No PDCA, Plan define objetivo e método; Do executa; Check compara o resultado; Act corrige ou padroniza o que funcionou. O ciclo é contínuo: a verificação pode gerar novo planejamento."
+          },
+          {
+            "a": true,
+            "q": "Um indicador só é útil se possuir fórmula, fonte e periodicidade definidas.",
+            "why": "Certo. Indicador útil precisa de definição, fórmula, fonte, período e interpretação. Exemplo: 'tempo médio de atendimento' exige informar início, término, população e período, ou unidades podem registrar números incomparáveis."
+          }
+        ],
+        "method": "Conferência individual de cinco enunciados, gabaritos e justificativas contextualizadas de Administração; revisão sem certificação jurídica específica",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:23:57Z",
+        "review_type": "didactic_manual",
+        "source_note": "Complemento didático autoral do Anexo III do Edital PC-AC 2026. Questões autorais, não oficiais.",
+        "topic_label": "Eficiência, eficácia, efetividade, processos e gestão de prioridades",
+        "material_slug": "pcac-2026-administracao-eficiencia-eficacia-efetividade-processos-prioridades"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Planejamento define objetivos e ações; controle compara resultados com padrões e identifica desvios.",
+          "why": "Certo. Planejar antecipa objetivos e ações; controlar verifica se as ações alcançaram padrões definidos. Exemplo: estabelecer meta de atendimento e, depois, comparar o prazo efetivo com a meta prevista."
+        },
+        {
+          "a": false,
+          "q": "Eficiência, eficácia e efetividade são sinônimos.",
+          "why": "Errado. Eficiência diz respeito ao uso de recursos, eficácia ao cumprimento da meta e efetividade ao impacto gerado. A unidade pode atingir a meta gastando demais ou sem melhorar a situação do cidadão."
+        },
+        {
+          "a": true,
+          "q": "Um processo organizacional transforma entradas em resultados para usuários internos ou externos.",
+          "why": "Certo. Um processo recebe entradas e as transforma em saídas para usuários internos ou externos. Exemplo: pedido do cidadão entra no protocolo, passa pela análise e gera resposta formal, com registros e responsáveis."
+        },
+        {
+          "a": false,
+          "q": "A gestão de recursos materiais termina no momento da aquisição.",
+          "why": "Errado. Após comprar materiais, é necessário receber, conferir, armazenar, controlar consumo, inventariar e eventualmente descartar. A gestão inclui todo o ciclo e não termina na compra."
+        },
+        {
+          "a": false,
+          "q": "O sigilo administrativo pode ser aplicado sem observar a legislação ou a classificação da informação.",
+          "why": "Errado. O sigilo depende de previsão legal e classificação ou hipótese de restrição aplicável. A publicidade é regra constitucional, enquanto dados pessoais e informações protegidas exigem tratamento específico. O servidor não pode decretar sigilo por preferência pessoal."
+        }
+      ],
+      "slug": "pcac-2026-administracao-publica-funcoes-processos-equipes-recursos",
+      "discipline": "Noções de Administração",
+      "topic_label": "Revisão integradora: funções administrativas, processos, equipes e recursos",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Planejamento define objetivos e ações; controle compara resultados com padrões e identifica desvios.",
+            "why": "Certo. Planejar antecipa objetivos e ações; controlar verifica se as ações alcançaram padrões definidos. Exemplo: estabelecer meta de atendimento e, depois, comparar o prazo efetivo com a meta prevista."
+          },
+          {
+            "a": false,
+            "q": "Eficiência, eficácia e efetividade são sinônimos.",
+            "why": "Errado. Eficiência diz respeito ao uso de recursos, eficácia ao cumprimento da meta e efetividade ao impacto gerado. A unidade pode atingir a meta gastando demais ou sem melhorar a situação do cidadão."
+          },
+          {
+            "a": true,
+            "q": "Um processo organizacional transforma entradas em resultados para usuários internos ou externos.",
+            "why": "Certo. Um processo recebe entradas e as transforma em saídas para usuários internos ou externos. Exemplo: pedido do cidadão entra no protocolo, passa pela análise e gera resposta formal, com registros e responsáveis."
+          },
+          {
+            "a": false,
+            "q": "A gestão de recursos materiais termina no momento da aquisição.",
+            "why": "Errado. Após comprar materiais, é necessário receber, conferir, armazenar, controlar consumo, inventariar e eventualmente descartar. A gestão inclui todo o ciclo e não termina na compra."
+          },
+          {
+            "a": false,
+            "q": "O sigilo administrativo pode ser aplicado sem observar a legislação ou a classificação da informação.",
+            "why": "Errado. O sigilo depende de previsão legal e classificação ou hipótese de restrição aplicável. A publicidade é regra constitucional, enquanto dados pessoais e informações protegidas exigem tratamento específico. O servidor não pode decretar sigilo por preferência pessoal."
+          }
+        ],
+        "method": "Conferência individual de cinco enunciados, gabaritos e justificativas contextualizadas de Administração; revisão sem certificação jurídica específica",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:23:57Z",
+        "review_type": "didactic_manual",
+        "source_note": "Aula alinhada aos tópicos do programa de Administração Pública do edital PC-AC 2026.",
+        "topic_label": "Revisão integradora: funções administrativas, processos, equipes e recursos",
+        "material_slug": "pcac-2026-administracao-publica-funcoes-processos-equipes-recursos"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Administrar envolve coordenar recursos para alcançar objetivos.",
+          "why": "Certo. Administrar significa coordenar pessoas, recursos materiais, informação, tempo e processos em direção a objetivos. Exemplo: distribuir tarefas e recursos para entregar um serviço dentro de critérios de qualidade."
+        },
+        {
+          "a": false,
+          "q": "A eficiência administrativa autoriza descumprir a lei quando a meta é urgente.",
+          "why": "Errado. A eficiência não afasta a legalidade. Uma meta urgente não autoriza o gestor a suprimir procedimento obrigatório nem a realizar despesa sem autorização. O resultado precisa respeitar regras e direitos."
+        },
+        {
+          "a": true,
+          "q": "A estrutura formal define responsabilidades e relações institucionais.",
+          "why": "Certo. Estrutura formal define unidades, responsabilidades, autoridade e canais oficiais, geralmente representados em organograma, normas e atribuições. Ela difere das redes informais de cooperação que surgem entre pessoas."
+        },
+        {
+          "a": false,
+          "q": "A divisão do trabalho elimina a necessidade de coordenação.",
+          "why": "Errado. Dividir o trabalho especializa tarefas, mas exige integração. Exemplo: protocolo e arquivo podem executar etapas distintas; sem coordenação, documentos se perdem ou ficam duplicados."
+        },
+        {
+          "a": true,
+          "q": "Organizações públicas devem considerar o interesse público e a prestação de contas.",
+          "why": "Certo. A organização pública existe para atender ao interesse público e prestar contas da aplicação de recursos e decisões. A qualidade do serviço não dispensa transparência, responsabilidade e conformidade com a legislação."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-01-administracao-e-organizacao",
+      "discipline": "Noções de Administração",
+      "topic_label": "01 · Administração e organização",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Administrar envolve coordenar recursos para alcançar objetivos.",
+            "why": "Certo. Administrar significa coordenar pessoas, recursos materiais, informação, tempo e processos em direção a objetivos. Exemplo: distribuir tarefas e recursos para entregar um serviço dentro de critérios de qualidade."
+          },
+          {
+            "a": false,
+            "q": "A eficiência administrativa autoriza descumprir a lei quando a meta é urgente.",
+            "why": "Errado. A eficiência não afasta a legalidade. Uma meta urgente não autoriza o gestor a suprimir procedimento obrigatório nem a realizar despesa sem autorização. O resultado precisa respeitar regras e direitos."
+          },
+          {
+            "a": true,
+            "q": "A estrutura formal define responsabilidades e relações institucionais.",
+            "why": "Certo. Estrutura formal define unidades, responsabilidades, autoridade e canais oficiais, geralmente representados em organograma, normas e atribuições. Ela difere das redes informais de cooperação que surgem entre pessoas."
+          },
+          {
+            "a": false,
+            "q": "A divisão do trabalho elimina a necessidade de coordenação.",
+            "why": "Errado. Dividir o trabalho especializa tarefas, mas exige integração. Exemplo: protocolo e arquivo podem executar etapas distintas; sem coordenação, documentos se perdem ou ficam duplicados."
+          },
+          {
+            "a": true,
+            "q": "Organizações públicas devem considerar o interesse público e a prestação de contas.",
+            "why": "Certo. A organização pública existe para atender ao interesse público e prestar contas da aplicação de recursos e decisões. A qualidade do serviço não dispensa transparência, responsabilidade e conformidade com a legislação."
+          }
+        ],
+        "method": "Conferência individual de cinco enunciados, gabaritos e justificativas contextualizadas de Administração; revisão sem certificação jurídica específica",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:23:57Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado editorialmente, alinhado ao tópico geral de Noções de Administração do Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "01 · Administração e organização",
+        "material_slug": "pcac-2026-guia-administracao-geral-01-administracao-e-organizacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O planejamento define objetivos e cursos de ação.",
+          "why": "Certo. Planejar significa definir antecipadamente objetivos, critérios, prazos e caminhos para alcançá-los. Exemplo: estabelecer meta de concluir cem atendimentos por dia antes de distribuir a equipe. A execução vem em seguida."
+        },
+        {
+          "a": true,
+          "q": "A organização distribui tarefas, recursos e responsabilidades.",
+          "why": "Certo. Organizar estrutura os meios para executar o plano: atribui responsabilidades, distribui recursos e estabelece fluxos. Exemplo: separar dois servidores para triagem e três para análise de documentos."
+        },
+        {
+          "a": false,
+          "q": "A direção limita-se à aplicação de sanções disciplinares.",
+          "why": "Errado. Dirigir não se resume a punir. A função inclui liderar, orientar, motivar, comunicar expectativas e coordenar pessoas. Aplicar sanção pode ocorrer nos termos legais, mas não define a finalidade principal da direção."
+        },
+        {
+          "a": true,
+          "q": "O controle pode ocorrer antes, durante ou depois da atividade.",
+          "why": "Certo. Controle prévio busca impedir erros antes da atividade, concomitante acompanha a execução e posterior avalia resultados. Exemplo: conferir documentos antes, monitorar filas durante e medir reclamações depois."
+        },
+        {
+          "a": false,
+          "q": "As funções PODC são isoladas e não se retroalimentam.",
+          "why": "Errado. As funções PODC se influenciam continuamente. Uma medição do controle pode revelar atraso e exigir novo planejamento, reorganização de recursos e orientação da equipe. Não são etapas hermeticamente isoladas."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-02-funcoes-administrativas-podc",
+      "discipline": "Noções de Administração",
+      "topic_label": "02 · Funções administrativas: planejamento, organização, direção e controle",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O planejamento define objetivos e cursos de ação.",
+            "why": "Certo. Planejar significa definir antecipadamente objetivos, critérios, prazos e caminhos para alcançá-los. Exemplo: estabelecer meta de concluir cem atendimentos por dia antes de distribuir a equipe. A execução vem em seguida."
+          },
+          {
+            "a": true,
+            "q": "A organização distribui tarefas, recursos e responsabilidades.",
+            "why": "Certo. Organizar estrutura os meios para executar o plano: atribui responsabilidades, distribui recursos e estabelece fluxos. Exemplo: separar dois servidores para triagem e três para análise de documentos."
+          },
+          {
+            "a": false,
+            "q": "A direção limita-se à aplicação de sanções disciplinares.",
+            "why": "Errado. Dirigir não se resume a punir. A função inclui liderar, orientar, motivar, comunicar expectativas e coordenar pessoas. Aplicar sanção pode ocorrer nos termos legais, mas não define a finalidade principal da direção."
+          },
+          {
+            "a": true,
+            "q": "O controle pode ocorrer antes, durante ou depois da atividade.",
+            "why": "Certo. Controle prévio busca impedir erros antes da atividade, concomitante acompanha a execução e posterior avalia resultados. Exemplo: conferir documentos antes, monitorar filas durante e medir reclamações depois."
+          },
+          {
+            "a": false,
+            "q": "As funções PODC são isoladas e não se retroalimentam.",
+            "why": "Errado. As funções PODC se influenciam continuamente. Uma medição do controle pode revelar atraso e exigir novo planejamento, reorganização de recursos e orientação da equipe. Não são etapas hermeticamente isoladas."
+          }
+        ],
+        "method": "Validação individual de enunciado, valor lógico do gabarito e justificativa própria em 5 itens; sem fonte legislativa",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:08:21Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado editorialmente, alinhado ao tópico geral de Noções de Administração do Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "02 · Funções administrativas: planejamento, organização, direção e controle",
+        "material_slug": "pcac-2026-guia-administracao-geral-02-funcoes-administrativas-podc"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Produzir a mesma entrega com menor desperdício, mantendo qualidade, expressa eficiência.",
+          "why": "Certo. Eficiência compara resultados e recursos consumidos. Exemplo: dois setores entregam cem certidões com a mesma qualidade, mas um utiliza menos horas e papel; este é mais eficiente. Atingir a quantidade planejada, por si só, é eficácia."
+        },
+        {
+          "a": true,
+          "q": "Alcançar a meta quantitativa demonstra eficácia.",
+          "why": "Certo. Eficácia mede o alcance da meta ou objetivo definido. Se o órgão pretendia concluir oitenta solicitações e concluiu oitenta, foi eficaz nessa meta, ainda que tenha gasto recursos demais ou produzido baixo impacto social."
+        },
+        {
+          "a": false,
+          "q": "Efetividade é sinônimo de cumprir o cronograma.",
+          "why": "Errado. Cumprir um prazo é indicador de execução ou eficácia operacional, não sinônimo de efetividade. Efetividade exige avaliar a transformação gerada: por exemplo, reduzir de maneira sustentável o tempo real de espera do cidadão."
+        },
+        {
+          "a": true,
+          "q": "Economicidade exige considerar qualidade e adequação, não apenas preço nominal.",
+          "why": "Certo. Economicidade examina a obtenção de recursos em condições vantajosas, considerando preço e adequação. Comprar equipamento baratíssimo que quebra em uma semana pode resultar em custo total maior que uma alternativa durável."
+        },
+        {
+          "a": true,
+          "q": "Uma ação pode ser eficaz e não ser efetiva.",
+          "why": "Certo. Um programa pode realizar todas as ações previstas (eficácia), mas não melhorar a situação dos destinatários (baixa efetividade). Exemplo: cumprir meta de palestras sem reduzir erros de atendimento."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-03-eficiencia-eficacia-efetividade-e-economicidade",
+      "discipline": "Noções de Administração",
+      "topic_label": "03 · Eficiência, eficácia, efetividade e economicidade",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Produzir a mesma entrega com menor desperdício, mantendo qualidade, expressa eficiência.",
+            "why": "Certo. Eficiência compara resultados e recursos consumidos. Exemplo: dois setores entregam cem certidões com a mesma qualidade, mas um utiliza menos horas e papel; este é mais eficiente. Atingir a quantidade planejada, por si só, é eficácia."
+          },
+          {
+            "a": true,
+            "q": "Alcançar a meta quantitativa demonstra eficácia.",
+            "why": "Certo. Eficácia mede o alcance da meta ou objetivo definido. Se o órgão pretendia concluir oitenta solicitações e concluiu oitenta, foi eficaz nessa meta, ainda que tenha gasto recursos demais ou produzido baixo impacto social."
+          },
+          {
+            "a": false,
+            "q": "Efetividade é sinônimo de cumprir o cronograma.",
+            "why": "Errado. Cumprir um prazo é indicador de execução ou eficácia operacional, não sinônimo de efetividade. Efetividade exige avaliar a transformação gerada: por exemplo, reduzir de maneira sustentável o tempo real de espera do cidadão."
+          },
+          {
+            "a": true,
+            "q": "Economicidade exige considerar qualidade e adequação, não apenas preço nominal.",
+            "why": "Certo. Economicidade examina a obtenção de recursos em condições vantajosas, considerando preço e adequação. Comprar equipamento baratíssimo que quebra em uma semana pode resultar em custo total maior que uma alternativa durável."
+          },
+          {
+            "a": true,
+            "q": "Uma ação pode ser eficaz e não ser efetiva.",
+            "why": "Certo. Um programa pode realizar todas as ações previstas (eficácia), mas não melhorar a situação dos destinatários (baixa efetividade). Exemplo: cumprir meta de palestras sem reduzir erros de atendimento."
+          }
+        ],
+        "method": "Conferência individual dos 5 gabaritos e justificativas, incluindo equivalências formais e exemplos de gestão",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:11:12Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado editorialmente, alinhado ao tópico geral de Noções de Administração do Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "03 · Eficiência, eficácia, efetividade e economicidade",
+        "material_slug": "pcac-2026-guia-administracao-geral-03-eficiencia-eficacia-efetividade-e-economicidade"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A definição da missão e das prioridades institucionais é uma atividade estratégica.",
+          "why": "Certo. Missão e prioridades institucionais orientam o conjunto da organização e têm horizonte amplo. Esse é o nível estratégico; escalas diárias são operacionais e planos setoriais são táticos."
+        },
+        {
+          "a": true,
+          "q": "O nível tático transforma diretrizes em planos de áreas e departamentos.",
+          "why": "Certo. O nível tático traduz diretrizes estratégicas em metas e planos para diretorias, setores ou unidades. Exemplo: uma diretriz institucional de reduzir filas vira um plano semestral de atendimento de determinada regional."
+        },
+        {
+          "a": true,
+          "q": "A execução de rotinas diárias é predominantemente operacional.",
+          "why": "Certo. Rotinas e procedimentos diários pertencem principalmente ao nível operacional, onde se executa o serviço. Exemplo: atribuir guichês e horários de triagem para o turno seguinte."
+        },
+        {
+          "a": false,
+          "q": "A habilidade humana é relevante apenas para a alta administração.",
+          "why": "Errado. Habilidade humana, como ouvir, negociar, orientar e trabalhar com pessoas, é relevante em todos os níveis. Não fica restrita à direção superior; atendimento e supervisão também dependem dela."
+        },
+        {
+          "a": true,
+          "q": "A habilidade conceitual permite compreender interdependências organizacionais.",
+          "why": "Certo. Habilidade conceitual é a capacidade de compreender a organização como sistema e perceber relações entre áreas. Exemplo: avaliar como uma mudança no atendimento afeta arquivo, tecnologia e orçamento."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-04-niveis-organizacionais-e-habilidades",
+      "discipline": "Noções de Administração",
+      "topic_label": "04 · Níveis organizacionais e habilidades gerenciais",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A definição da missão e das prioridades institucionais é uma atividade estratégica.",
+            "why": "Certo. Missão e prioridades institucionais orientam o conjunto da organização e têm horizonte amplo. Esse é o nível estratégico; escalas diárias são operacionais e planos setoriais são táticos."
+          },
+          {
+            "a": true,
+            "q": "O nível tático transforma diretrizes em planos de áreas e departamentos.",
+            "why": "Certo. O nível tático traduz diretrizes estratégicas em metas e planos para diretorias, setores ou unidades. Exemplo: uma diretriz institucional de reduzir filas vira um plano semestral de atendimento de determinada regional."
+          },
+          {
+            "a": true,
+            "q": "A execução de rotinas diárias é predominantemente operacional.",
+            "why": "Certo. Rotinas e procedimentos diários pertencem principalmente ao nível operacional, onde se executa o serviço. Exemplo: atribuir guichês e horários de triagem para o turno seguinte."
+          },
+          {
+            "a": false,
+            "q": "A habilidade humana é relevante apenas para a alta administração.",
+            "why": "Errado. Habilidade humana, como ouvir, negociar, orientar e trabalhar com pessoas, é relevante em todos os níveis. Não fica restrita à direção superior; atendimento e supervisão também dependem dela."
+          },
+          {
+            "a": true,
+            "q": "A habilidade conceitual permite compreender interdependências organizacionais.",
+            "why": "Certo. Habilidade conceitual é a capacidade de compreender a organização como sistema e perceber relações entre áreas. Exemplo: avaliar como uma mudança no atendimento afeta arquivo, tecnologia e orçamento."
+          }
+        ],
+        "method": "Conferência individual de cinco enunciados, gabaritos e justificativas contextualizadas de Administração; revisão sem certificação jurídica específica",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:23:57Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado editorialmente, alinhado ao tópico geral de Noções de Administração do Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "04 · Níveis organizacionais e habilidades gerenciais",
+        "material_slug": "pcac-2026-guia-administracao-geral-04-niveis-organizacionais-e-habilidades"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A gestão de materiais procura equilibrar disponibilidade e custos.",
+          "why": "Certo. Gestão de materiais procura garantir suprimentos quando necessários sem manter estoque excessivo. Estoque baixo pode paralisar serviço; estoque alto pode aumentar perdas, custos e ocupação de espaço."
+        },
+        {
+          "a": true,
+          "q": "Estoque de segurança serve para absorver incertezas de demanda e reposição.",
+          "why": "Certo. Estoque de segurança é reserva para absorver incertezas de demanda ou atraso de reposição. Exemplo: guardar formulários adicionais quando o fornecimento pode atrasar, sem confundir a reserva com consumo normal."
+        },
+        {
+          "a": false,
+          "q": "O ponto de pedido independe do tempo de reposição.",
+          "why": "Errado. O ponto de pedido depende do consumo durante o prazo de reposição e, conforme o modelo, do estoque de segurança. Se um fornecedor demora mais, o pedido costuma precisar ocorrer antes."
+        },
+        {
+          "a": true,
+          "q": "Inventário compara bens ou materiais existentes com registros.",
+          "why": "Certo. Inventário é conferência dos bens ou materiais existentes e de suas condições frente aos registros. Diferenças podem indicar erro de lançamento, extravio, perda ou movimentação não registrada."
+        },
+        {
+          "a": true,
+          "q": "Acuracidade elevada significa que os registros correspondem ao estoque físico.",
+          "why": "Certo. Acuracidade de estoque mede a correspondência entre quantidades e características físicas e registros do sistema. Alta acuracidade significa que o cadastro representa bem a realidade, facilitando compras e controle."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-05-administracao-de-materiais-e-patrimonio",
+      "discipline": "Noções de Administração",
+      "topic_label": "05 · Administração de materiais e patrimônio",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A gestão de materiais procura equilibrar disponibilidade e custos.",
+            "why": "Certo. Gestão de materiais procura garantir suprimentos quando necessários sem manter estoque excessivo. Estoque baixo pode paralisar serviço; estoque alto pode aumentar perdas, custos e ocupação de espaço."
+          },
+          {
+            "a": true,
+            "q": "Estoque de segurança serve para absorver incertezas de demanda e reposição.",
+            "why": "Certo. Estoque de segurança é reserva para absorver incertezas de demanda ou atraso de reposição. Exemplo: guardar formulários adicionais quando o fornecimento pode atrasar, sem confundir a reserva com consumo normal."
+          },
+          {
+            "a": false,
+            "q": "O ponto de pedido independe do tempo de reposição.",
+            "why": "Errado. O ponto de pedido depende do consumo durante o prazo de reposição e, conforme o modelo, do estoque de segurança. Se um fornecedor demora mais, o pedido costuma precisar ocorrer antes."
+          },
+          {
+            "a": true,
+            "q": "Inventário compara bens ou materiais existentes com registros.",
+            "why": "Certo. Inventário é conferência dos bens ou materiais existentes e de suas condições frente aos registros. Diferenças podem indicar erro de lançamento, extravio, perda ou movimentação não registrada."
+          },
+          {
+            "a": true,
+            "q": "Acuracidade elevada significa que os registros correspondem ao estoque físico.",
+            "why": "Certo. Acuracidade de estoque mede a correspondência entre quantidades e características físicas e registros do sistema. Alta acuracidade significa que o cadastro representa bem a realidade, facilitando compras e controle."
+          }
+        ],
+        "method": "Conferência individual de cinco enunciados, gabaritos e justificativas contextualizadas de Administração; revisão sem certificação jurídica específica",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:23:57Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado editorialmente, alinhado ao tópico geral de Noções de Administração do Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "05 · Administração de materiais e patrimônio",
+        "material_slug": "pcac-2026-guia-administracao-geral-05-administracao-de-materiais-e-patrimonio"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O papel de líder pertence à categoria interpessoal.",
+          "why": "Certo. No modelo de papéis gerenciais de Mintzberg, o líder integra a categoria interpessoal, juntamente com representante e contato. Seu papel envolve orientar, motivar e desenvolver pessoas, não apenas distribuir ordens."
+        },
+        {
+          "a": true,
+          "q": "O disseminador compartilha informações dentro da unidade.",
+          "why": "Certo. Disseminador é papel informacional: o gestor compartilha com a equipe informações relevantes recebidas de outras fontes. Não confunda com porta-voz, que comunica informações para fora da organização."
+        },
+        {
+          "a": true,
+          "q": "O negociador é classificado entre os papéis decisórios.",
+          "why": "Certo. Negociador é um dos papéis decisórios, pois toma parte na definição de acordos e compromissos da organização. Os outros incluem empreendedor, administrador de conflitos e alocador de recursos."
+        },
+        {
+          "a": false,
+          "q": "Decisões programadas são típicas de situações inéditas e sem procedimentos.",
+          "why": "Errado. Decisões programadas são recorrentes e seguem procedimentos conhecidos, como regras de reposição de formulários. Situações inéditas e sem rotina definida caracterizam decisões não programadas."
+        },
+        {
+          "a": true,
+          "q": "Sob incerteza, o gestor deve explicitar premissas e limitações.",
+          "why": "Certo. Em situação de incerteza, dados incompletos precisam ser explicitados. O gestor deve registrar hipóteses, riscos, critérios e limitações, avaliar alternativas e acompanhar o resultado para corrigir decisões."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-06-papeis-do-administrador-e-situacoes-gerenciais",
+      "discipline": "Noções de Administração",
+      "topic_label": "06 · Papéis do administrador e situações gerenciais",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O papel de líder pertence à categoria interpessoal.",
+            "why": "Certo. No modelo de papéis gerenciais de Mintzberg, o líder integra a categoria interpessoal, juntamente com representante e contato. Seu papel envolve orientar, motivar e desenvolver pessoas, não apenas distribuir ordens."
+          },
+          {
+            "a": true,
+            "q": "O disseminador compartilha informações dentro da unidade.",
+            "why": "Certo. Disseminador é papel informacional: o gestor compartilha com a equipe informações relevantes recebidas de outras fontes. Não confunda com porta-voz, que comunica informações para fora da organização."
+          },
+          {
+            "a": true,
+            "q": "O negociador é classificado entre os papéis decisórios.",
+            "why": "Certo. Negociador é um dos papéis decisórios, pois toma parte na definição de acordos e compromissos da organização. Os outros incluem empreendedor, administrador de conflitos e alocador de recursos."
+          },
+          {
+            "a": false,
+            "q": "Decisões programadas são típicas de situações inéditas e sem procedimentos.",
+            "why": "Errado. Decisões programadas são recorrentes e seguem procedimentos conhecidos, como regras de reposição de formulários. Situações inéditas e sem rotina definida caracterizam decisões não programadas."
+          },
+          {
+            "a": true,
+            "q": "Sob incerteza, o gestor deve explicitar premissas e limitações.",
+            "why": "Certo. Em situação de incerteza, dados incompletos precisam ser explicitados. O gestor deve registrar hipóteses, riscos, critérios e limitações, avaliar alternativas e acompanhar o resultado para corrigir decisões."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, conceitos administrativos e justificativas, com exemplos e diferenciação de termos",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:24:24Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "06 · Papéis do administrador e situações gerenciais",
+        "material_slug": "pcac-2026-guia-administracao-geral-06-papeis-do-administrador-e-situacoes-gerenciais"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O planejamento estratégico tem abrangência institucional ampla.",
+          "why": "Certo. Planejamento estratégico define direções institucionais amplas, como missão, visão, objetivos e prioridades de longo prazo. Ele orienta os desdobramentos táticos e operacionais."
+        },
+        {
+          "a": true,
+          "q": "O planejamento tático traduz a estratégia em planos setoriais.",
+          "why": "Certo. O planejamento tático transforma objetivos estratégicos em metas, recursos e iniciativas por departamentos ou unidades. Exemplo: plano anual da direção regional para reduzir atrasos."
+        },
+        {
+          "a": true,
+          "q": "Escalas e rotinas diárias são exemplos de planejamento operacional.",
+          "why": "Certo. Planejamento operacional detalha atividades cotidianas, responsáveis, horários e procedimentos. Exemplo: escala semanal de triagem e conferência de documentos para alcançar a meta setorial."
+        },
+        {
+          "a": false,
+          "q": "Na análise SWOT, ameaças são fatores internos.",
+          "why": "Errado. Na SWOT, ameaças e oportunidades vêm do ambiente externo; forças e fraquezas pertencem ao ambiente interno. Mudança na legislação pode ser ameaça externa, enquanto falta de equipamentos é fraqueza interna."
+        },
+        {
+          "a": false,
+          "q": "O planejamento elimina completamente a incerteza.",
+          "why": "Errado. Planejar reduz improvisação e prepara a resposta a cenários, mas não elimina incerteza. Mudanças legais, demanda inesperada e falhas técnicas ainda exigem monitoramento e adaptação."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-07-planejamento-estrategico-tatico-e-operacional",
+      "discipline": "Noções de Administração",
+      "topic_label": "07 · Planejamento estratégico, tático e operacional",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O planejamento estratégico tem abrangência institucional ampla.",
+            "why": "Certo. Planejamento estratégico define direções institucionais amplas, como missão, visão, objetivos e prioridades de longo prazo. Ele orienta os desdobramentos táticos e operacionais."
+          },
+          {
+            "a": true,
+            "q": "O planejamento tático traduz a estratégia em planos setoriais.",
+            "why": "Certo. O planejamento tático transforma objetivos estratégicos em metas, recursos e iniciativas por departamentos ou unidades. Exemplo: plano anual da direção regional para reduzir atrasos."
+          },
+          {
+            "a": true,
+            "q": "Escalas e rotinas diárias são exemplos de planejamento operacional.",
+            "why": "Certo. Planejamento operacional detalha atividades cotidianas, responsáveis, horários e procedimentos. Exemplo: escala semanal de triagem e conferência de documentos para alcançar a meta setorial."
+          },
+          {
+            "a": false,
+            "q": "Na análise SWOT, ameaças são fatores internos.",
+            "why": "Errado. Na SWOT, ameaças e oportunidades vêm do ambiente externo; forças e fraquezas pertencem ao ambiente interno. Mudança na legislação pode ser ameaça externa, enquanto falta de equipamentos é fraqueza interna."
+          },
+          {
+            "a": false,
+            "q": "O planejamento elimina completamente a incerteza.",
+            "why": "Errado. Planejar reduz improvisação e prepara a resposta a cenários, mas não elimina incerteza. Mudanças legais, demanda inesperada e falhas técnicas ainda exigem monitoramento e adaptação."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, conceitos administrativos e justificativas, com exemplos e diferenciação de termos",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:24:24Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "07 · Planejamento estratégico, tático e operacional",
+        "material_slug": "pcac-2026-guia-administracao-geral-07-planejamento-estrategico-tatico-e-operacional"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O organograma representa principalmente a estrutura formal.",
+          "why": "Certo. O organograma representa relações formais de autoridade, unidades e subordinação. Ele não mostra todas as amizades e redes informais que também influenciam a comunicação cotidiana."
+        },
+        {
+          "a": true,
+          "q": "A estrutura informal pode facilitar a cooperação e também disseminar rumores.",
+          "why": "Certo. Relações informais podem agilizar cooperação, circulação de experiências e solução de problemas; também podem espalhar boatos ou contornar canais adequados. O efeito depende do uso."
+        },
+        {
+          "a": false,
+          "q": "Comunicação horizontal ocorre entre níveis hierárquicos diferentes.",
+          "why": "Errado. Comunicação horizontal ocorre entre pessoas ou unidades de nível hierárquico semelhante. Mensagens entre chefia e subordinados são ascendentes ou descendentes conforme o sentido."
+        },
+        {
+          "a": true,
+          "q": "Descentralização distribui autoridade decisória para unidades ou níveis.",
+          "why": "Certo. Descentralização administrativa ou organizacional distribui autoridade decisória a outros níveis ou entidades, conforme o modelo. Distinga-a da desconcentração, que distribui atribuições internas sem criar outra pessoa jurídica."
+        },
+        {
+          "a": true,
+          "q": "Feedback ajuda a verificar se a mensagem foi compreendida.",
+          "why": "Certo. Feedback confirma se a mensagem foi recebida e compreendida, permitindo corrigir ruídos. Exemplo: após explicar um procedimento, pedir ao destinatário que descreva os passos evita interpretações divergentes."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-08-estrutura-formal-informal-e-comunicacao",
+      "discipline": "Noções de Administração",
+      "topic_label": "08 · Estrutura formal, informal e comunicação",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O organograma representa principalmente a estrutura formal.",
+            "why": "Certo. O organograma representa relações formais de autoridade, unidades e subordinação. Ele não mostra todas as amizades e redes informais que também influenciam a comunicação cotidiana."
+          },
+          {
+            "a": true,
+            "q": "A estrutura informal pode facilitar a cooperação e também disseminar rumores.",
+            "why": "Certo. Relações informais podem agilizar cooperação, circulação de experiências e solução de problemas; também podem espalhar boatos ou contornar canais adequados. O efeito depende do uso."
+          },
+          {
+            "a": false,
+            "q": "Comunicação horizontal ocorre entre níveis hierárquicos diferentes.",
+            "why": "Errado. Comunicação horizontal ocorre entre pessoas ou unidades de nível hierárquico semelhante. Mensagens entre chefia e subordinados são ascendentes ou descendentes conforme o sentido."
+          },
+          {
+            "a": true,
+            "q": "Descentralização distribui autoridade decisória para unidades ou níveis.",
+            "why": "Certo. Descentralização administrativa ou organizacional distribui autoridade decisória a outros níveis ou entidades, conforme o modelo. Distinga-a da desconcentração, que distribui atribuições internas sem criar outra pessoa jurídica."
+          },
+          {
+            "a": true,
+            "q": "Feedback ajuda a verificar se a mensagem foi compreendida.",
+            "why": "Certo. Feedback confirma se a mensagem foi recebida e compreendida, permitindo corrigir ruídos. Exemplo: após explicar um procedimento, pedir ao destinatário que descreva os passos evita interpretações divergentes."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, conceitos administrativos e justificativas, com exemplos e diferenciação de termos",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:24:24Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "08 · Estrutura formal, informal e comunicação",
+        "material_slug": "pcac-2026-guia-administracao-geral-08-estrutura-formal-informal-e-comunicacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A tomada de decisão começa pela definição adequada do problema.",
+          "why": "Certo. A decisão começa por identificar e delimitar o problema real, não por escolher a primeira solução. Exemplo: atraso pode decorrer de fila, sistema indisponível ou documentação incompleta; causas diferentes exigem medidas diferentes."
+        },
+        {
+          "a": false,
+          "q": "Racionalidade limitada significa que o gestor pode ignorar critérios.",
+          "why": "Errado. Racionalidade limitada significa que pessoas decidem com tempo, informação e capacidade de processamento restritos. Isso exige critérios, simplificações transparentes e revisão, não licença para ignorar evidências."
+        },
+        {
+          "a": false,
+          "q": "Viés de confirmação favorece informações contrárias à crença inicial.",
+          "why": "Errado. Viés de confirmação faz a pessoa privilegiar informações que apoiam crenças ou hipóteses iniciais e negligenciar dados contrários. Um método responsável procura também evidências que possam refutar a hipótese."
+        },
+        {
+          "a": true,
+          "q": "Controle concomitante ocorre durante a execução.",
+          "why": "Certo. Controle concomitante acompanha a atividade durante sua execução. Exemplo: monitorar o tamanho da fila durante o expediente para remanejar servidores antes de encerrar o atendimento."
+        },
+        {
+          "a": true,
+          "q": "Indicadores devem considerar qualidade e conformidade, não apenas quantidade.",
+          "why": "Certo. Indicadores exclusivamente quantitativos podem esconder erros ou descumprimento de normas. Controle deve avaliar quantidade, qualidade, prazo e conformidade, como número de processos concluídos e taxa de retrabalho."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-09-tomada-de-decisao-e-controle",
+      "discipline": "Noções de Administração",
+      "topic_label": "09 · Tomada de decisão e controle",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A tomada de decisão começa pela definição adequada do problema.",
+            "why": "Certo. A decisão começa por identificar e delimitar o problema real, não por escolher a primeira solução. Exemplo: atraso pode decorrer de fila, sistema indisponível ou documentação incompleta; causas diferentes exigem medidas diferentes."
+          },
+          {
+            "a": false,
+            "q": "Racionalidade limitada significa que o gestor pode ignorar critérios.",
+            "why": "Errado. Racionalidade limitada significa que pessoas decidem com tempo, informação e capacidade de processamento restritos. Isso exige critérios, simplificações transparentes e revisão, não licença para ignorar evidências."
+          },
+          {
+            "a": false,
+            "q": "Viés de confirmação favorece informações contrárias à crença inicial.",
+            "why": "Errado. Viés de confirmação faz a pessoa privilegiar informações que apoiam crenças ou hipóteses iniciais e negligenciar dados contrários. Um método responsável procura também evidências que possam refutar a hipótese."
+          },
+          {
+            "a": true,
+            "q": "Controle concomitante ocorre durante a execução.",
+            "why": "Certo. Controle concomitante acompanha a atividade durante sua execução. Exemplo: monitorar o tamanho da fila durante o expediente para remanejar servidores antes de encerrar o atendimento."
+          },
+          {
+            "a": true,
+            "q": "Indicadores devem considerar qualidade e conformidade, não apenas quantidade.",
+            "why": "Certo. Indicadores exclusivamente quantitativos podem esconder erros ou descumprimento de normas. Controle deve avaliar quantidade, qualidade, prazo e conformidade, como número de processos concluídos e taxa de retrabalho."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, conceitos administrativos e justificativas, com exemplos e diferenciação de termos",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:24:24Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "09 · Tomada de decisão e controle",
+        "material_slug": "pcac-2026-guia-administracao-geral-09-tomada-de-decisao-e-controle"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A curva ABC classifica itens segundo participação no valor de consumo.",
+          "why": "Certo. Na curva ABC por valor de consumo, calcula-se participação de cada item no gasto total e ordenam-se os itens pelo valor acumulado. A classe A costuma concentrar maior peso financeiro e requer atenção especial."
+        },
+        {
+          "a": false,
+          "q": "Um item de baixo valor nunca pode ser crítico.",
+          "why": "Errado. Item de pequeno valor unitário pode ser crítico para a continuidade do serviço, como uma peça barata indispensável ao funcionamento de equipamento. Valor econômico e criticidade operacional são critérios diferentes."
+        },
+        {
+          "a": true,
+          "q": "Inventário físico permite confrontar quantidades reais com registros.",
+          "why": "Certo. Inventário físico verifica a existência, quantidade, localização e condição dos bens e compara com os registros. Diferenças precisam de apuração, não de ajuste sem documentação."
+        },
+        {
+          "a": false,
+          "q": "Depreciação implica necessariamente que o bem deve ser descartado.",
+          "why": "Errado. Depreciação é reconhecimento contábil da perda de valor depreciável ao longo da vida útil, não ordem de descarte. Um equipamento totalmente depreciado pode continuar funcionando e sendo utilizado."
+        },
+        {
+          "a": true,
+          "q": "A movimentação de bens patrimoniais deve ser registrada e rastreável.",
+          "why": "Certo. Movimentação patrimonial precisa de registro de origem, destino, responsável e data para garantir rastreabilidade. Exemplo: transferir computador entre unidades sem atualizar o cadastro dificulta inventário e prestação de contas."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-10-estoques-inventarios-e-controle-patrimonial",
+      "discipline": "Noções de Administração",
+      "topic_label": "10 · Estoques, inventários e controle patrimonial",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A curva ABC classifica itens segundo participação no valor de consumo.",
+            "why": "Certo. Na curva ABC por valor de consumo, calcula-se participação de cada item no gasto total e ordenam-se os itens pelo valor acumulado. A classe A costuma concentrar maior peso financeiro e requer atenção especial."
+          },
+          {
+            "a": false,
+            "q": "Um item de baixo valor nunca pode ser crítico.",
+            "why": "Errado. Item de pequeno valor unitário pode ser crítico para a continuidade do serviço, como uma peça barata indispensável ao funcionamento de equipamento. Valor econômico e criticidade operacional são critérios diferentes."
+          },
+          {
+            "a": true,
+            "q": "Inventário físico permite confrontar quantidades reais com registros.",
+            "why": "Certo. Inventário físico verifica a existência, quantidade, localização e condição dos bens e compara com os registros. Diferenças precisam de apuração, não de ajuste sem documentação."
+          },
+          {
+            "a": false,
+            "q": "Depreciação implica necessariamente que o bem deve ser descartado.",
+            "why": "Errado. Depreciação é reconhecimento contábil da perda de valor depreciável ao longo da vida útil, não ordem de descarte. Um equipamento totalmente depreciado pode continuar funcionando e sendo utilizado."
+          },
+          {
+            "a": true,
+            "q": "A movimentação de bens patrimoniais deve ser registrada e rastreável.",
+            "why": "Certo. Movimentação patrimonial precisa de registro de origem, destino, responsável e data para garantir rastreabilidade. Exemplo: transferir computador entre unidades sem atualizar o cadastro dificulta inventário e prestação de contas."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, conceitos administrativos e justificativas, com exemplos e diferenciação de termos",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:24:24Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "10 · Estoques, inventários e controle patrimonial",
+        "material_slug": "pcac-2026-guia-administracao-geral-10-estoques-inventarios-e-controle-patrimonial"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "A simples reunião de pessoas garante que exista uma equipe eficaz.",
+          "why": "Errado. Reunir pessoas não garante uma equipe eficaz: é preciso objetivo comum, papéis claros, coordenação, confiança e comunicação. Um grupo sem alinhamento pode gerar retrabalho mesmo tendo profissionais competentes."
+        },
+        {
+          "a": true,
+          "q": "A fase de normatização envolve consolidação de acordos e padrões.",
+          "why": "Certo. Na fase de normatização do desenvolvimento de equipes, os integrantes consolidam acordos, procedimentos e expectativas para trabalhar juntos. Ela sucede a fase de conflitos no modelo usual, antes de desempenho mais estável."
+        },
+        {
+          "a": true,
+          "q": "Escuta ativa inclui perguntas de esclarecimento e confirmação do entendimento.",
+          "why": "Certo. Escuta ativa inclui ouvir sem interromper, perguntar para esclarecer e confirmar o entendimento. Exemplo: repetir com suas palavras a solicitação do cidadão evita registrar pedido diferente do que foi apresentado."
+        },
+        {
+          "a": true,
+          "q": "Conflitos podem revelar riscos e oportunidades de melhoria.",
+          "why": "Certo. Conflitos podem revelar falhas no fluxo, expectativas incompatíveis ou necessidades não atendidas. Quando tratados com respeito e evidências, ajudam a corrigir procedimentos em vez de apenas produzir desgaste."
+        },
+        {
+          "a": false,
+          "q": "Feedback deve priorizar rótulos pessoais em vez de comportamentos observáveis.",
+          "why": "Errado. Feedback eficaz descreve comportamento observável e consequências, não rotula a pessoa. Exemplo: 'o relatório foi entregue após o prazo' indica um fato; 'você é irresponsável' é julgamento pessoal pouco útil para melhoria."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-11-trabalho-em-equipe-e-relacoes-interpessoais",
+      "discipline": "Noções de Administração",
+      "topic_label": "11 · Trabalho em equipe e relações interpessoais",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "A simples reunião de pessoas garante que exista uma equipe eficaz.",
+            "why": "Errado. Reunir pessoas não garante uma equipe eficaz: é preciso objetivo comum, papéis claros, coordenação, confiança e comunicação. Um grupo sem alinhamento pode gerar retrabalho mesmo tendo profissionais competentes."
+          },
+          {
+            "a": true,
+            "q": "A fase de normatização envolve consolidação de acordos e padrões.",
+            "why": "Certo. Na fase de normatização do desenvolvimento de equipes, os integrantes consolidam acordos, procedimentos e expectativas para trabalhar juntos. Ela sucede a fase de conflitos no modelo usual, antes de desempenho mais estável."
+          },
+          {
+            "a": true,
+            "q": "Escuta ativa inclui perguntas de esclarecimento e confirmação do entendimento.",
+            "why": "Certo. Escuta ativa inclui ouvir sem interromper, perguntar para esclarecer e confirmar o entendimento. Exemplo: repetir com suas palavras a solicitação do cidadão evita registrar pedido diferente do que foi apresentado."
+          },
+          {
+            "a": true,
+            "q": "Conflitos podem revelar riscos e oportunidades de melhoria.",
+            "why": "Certo. Conflitos podem revelar falhas no fluxo, expectativas incompatíveis ou necessidades não atendidas. Quando tratados com respeito e evidências, ajudam a corrigir procedimentos em vez de apenas produzir desgaste."
+          },
+          {
+            "a": false,
+            "q": "Feedback deve priorizar rótulos pessoais em vez de comportamentos observáveis.",
+            "why": "Errado. Feedback eficaz descreve comportamento observável e consequências, não rotula a pessoa. Exemplo: 'o relatório foi entregue após o prazo' indica um fato; 'você é irresponsável' é julgamento pessoal pouco útil para melhoria."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, exemplos e justificativas de gestão e atendimento; referências normativas gerais conferidas no Planalto quando aplicável; não substitui homologação formal de conteúdo jurídico",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:25:05Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "11 · Trabalho em equipe e relações interpessoais",
+        "material_slug": "pcac-2026-guia-administracao-geral-11-trabalho-em-equipe-e-relacoes-interpessoais"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Uma tarefa urgente é necessariamente a mais importante.",
+          "why": "Errado. Urgência significa prazo ou necessidade de ação imediata; importância significa impacto nos objetivos. Uma demanda urgente de baixo impacto não supera automaticamente uma atividade essencial de maior relevância."
+        },
+        {
+          "a": true,
+          "q": "Atividades preventivas importantes devem ser planejadas mesmo sem urgência imediata.",
+          "why": "Certo. Na matriz de Eisenhower, tarefas importantes sem urgência imediata devem ser planejadas. Exemplo: manutenção preventiva e capacitação podem evitar interrupções futuras, mesmo quando não há crise hoje."
+        },
+        {
+          "a": true,
+          "q": "A estimativa de tempo deve considerar dependências e revisão.",
+          "why": "Certo. Estimativas realistas incluem duração das etapas, dependências, imprevistos, aprovações e revisão. Se o relatório depende da coleta de dados, não se deve estimar apenas o tempo de escrever o texto."
+        },
+        {
+          "a": false,
+          "q": "A técnica Pomodoro substitui a análise de prioridades.",
+          "why": "Errado. Pomodoro divide o trabalho em blocos de concentração e pausas; é técnica de execução, não substituto dos critérios de importância, prazo, impacto e risco usados para priorizar."
+        },
+        {
+          "a": true,
+          "q": "A delegação deve considerar competência e carga de trabalho.",
+          "why": "Certo. Delegar exige verificar atribuições, competência, capacidade e carga de trabalho de quem recebe a tarefa. O gestor também acompanha a entrega; delegar não significa abandonar responsabilidade."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-12-gestao-do-tempo-e-definicao-de-prioridades",
+      "discipline": "Noções de Administração",
+      "topic_label": "12 · Gestão do tempo e definição de prioridades",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Uma tarefa urgente é necessariamente a mais importante.",
+            "why": "Errado. Urgência significa prazo ou necessidade de ação imediata; importância significa impacto nos objetivos. Uma demanda urgente de baixo impacto não supera automaticamente uma atividade essencial de maior relevância."
+          },
+          {
+            "a": true,
+            "q": "Atividades preventivas importantes devem ser planejadas mesmo sem urgência imediata.",
+            "why": "Certo. Na matriz de Eisenhower, tarefas importantes sem urgência imediata devem ser planejadas. Exemplo: manutenção preventiva e capacitação podem evitar interrupções futuras, mesmo quando não há crise hoje."
+          },
+          {
+            "a": true,
+            "q": "A estimativa de tempo deve considerar dependências e revisão.",
+            "why": "Certo. Estimativas realistas incluem duração das etapas, dependências, imprevistos, aprovações e revisão. Se o relatório depende da coleta de dados, não se deve estimar apenas o tempo de escrever o texto."
+          },
+          {
+            "a": false,
+            "q": "A técnica Pomodoro substitui a análise de prioridades.",
+            "why": "Errado. Pomodoro divide o trabalho em blocos de concentração e pausas; é técnica de execução, não substituto dos critérios de importância, prazo, impacto e risco usados para priorizar."
+          },
+          {
+            "a": true,
+            "q": "A delegação deve considerar competência e carga de trabalho.",
+            "why": "Certo. Delegar exige verificar atribuições, competência, capacidade e carga de trabalho de quem recebe a tarefa. O gestor também acompanha a entrega; delegar não significa abandonar responsabilidade."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, exemplos e justificativas de gestão e atendimento; referências normativas gerais conferidas no Planalto quando aplicável; não substitui homologação formal de conteúdo jurídico",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:25:05Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "12 · Gestão do tempo e definição de prioridades",
+        "material_slug": "pcac-2026-guia-administracao-geral-12-gestao-do-tempo-e-definicao-de-prioridades"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Um dado contextualizado pode se transformar em informação.",
+          "why": "Certo. Um dado isolado é registro bruto; quando contextualizado e relacionado a uma pergunta, torna-se informação. Exemplo: '25' sozinho é dado; '25 atendimentos concluídos no turno' já informa quantidade, evento e período."
+        },
+        {
+          "a": false,
+          "q": "Conhecimento tácito é sempre simples de registrar integralmente.",
+          "why": "Errado. Conhecimento tácito inclui experiência, percepção e habilidades adquiridas na prática, difíceis de registrar integralmente em manual. Conversas, mentoria e observação ajudam a compartilhá-lo, mas não garantem capturar tudo."
+        },
+        {
+          "a": true,
+          "q": "Rastreabilidade permite identificar origem e alterações da informação.",
+          "why": "Certo. Rastreabilidade permite reconstruir origem, versões, responsáveis e alterações. Exemplo: registrar quem modificou o cadastro, quando e por qual motivo ajuda a auditar a integridade do processo."
+        },
+        {
+          "a": true,
+          "q": "A LGPD também se aplica ao tratamento de dados pessoais pelo poder público.",
+          "why": "Certo. A Lei nº 13.709/2018 disciplina o tratamento de dados pessoais também pelo poder público, observadas as regras e hipóteses específicas, especialmente o art. 23. O órgão não está automaticamente dispensado de finalidade, necessidade e segurança por ser público."
+        },
+        {
+          "a": true,
+          "q": "A gestão do conhecimento busca preservar e compartilhar experiências relevantes.",
+          "why": "Certo. Gestão do conhecimento procura identificar, preservar e compartilhar experiências e práticas úteis. Exemplo: documentar uma solução técnica e formar servidores reduz o risco de perda de saber quando alguém muda de unidade."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-13-gestao-da-informacao-e-do-conhecimento",
+      "discipline": "Noções de Administração",
+      "topic_label": "13 · Gestão da informação e do conhecimento",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Um dado contextualizado pode se transformar em informação.",
+            "why": "Certo. Um dado isolado é registro bruto; quando contextualizado e relacionado a uma pergunta, torna-se informação. Exemplo: '25' sozinho é dado; '25 atendimentos concluídos no turno' já informa quantidade, evento e período."
+          },
+          {
+            "a": false,
+            "q": "Conhecimento tácito é sempre simples de registrar integralmente.",
+            "why": "Errado. Conhecimento tácito inclui experiência, percepção e habilidades adquiridas na prática, difíceis de registrar integralmente em manual. Conversas, mentoria e observação ajudam a compartilhá-lo, mas não garantem capturar tudo."
+          },
+          {
+            "a": true,
+            "q": "Rastreabilidade permite identificar origem e alterações da informação.",
+            "why": "Certo. Rastreabilidade permite reconstruir origem, versões, responsáveis e alterações. Exemplo: registrar quem modificou o cadastro, quando e por qual motivo ajuda a auditar a integridade do processo."
+          },
+          {
+            "a": true,
+            "q": "A LGPD também se aplica ao tratamento de dados pessoais pelo poder público.",
+            "why": "Certo. A Lei nº 13.709/2018 disciplina o tratamento de dados pessoais também pelo poder público, observadas as regras e hipóteses específicas, especialmente o art. 23. O órgão não está automaticamente dispensado de finalidade, necessidade e segurança por ser público."
+          },
+          {
+            "a": true,
+            "q": "A gestão do conhecimento busca preservar e compartilhar experiências relevantes.",
+            "why": "Certo. Gestão do conhecimento procura identificar, preservar e compartilhar experiências e práticas úteis. Exemplo: documentar uma solução técnica e formar servidores reduz o risco de perda de saber quando alguém muda de unidade."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, exemplos e justificativas de gestão e atendimento; referências normativas gerais conferidas no Planalto quando aplicável; não substitui homologação formal de conteúdo jurídico",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:25:05Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "13 · Gestão da informação e do conhecimento",
+        "material_slug": "pcac-2026-guia-administracao-geral-13-gestao-da-informacao-e-do-conhecimento"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Um processo pode atravessar diversas unidades organizacionais.",
+          "why": "Certo. Um processo é fluxo de atividades que pode envolver protocolo, análise jurídica, tecnologia e atendimento. Atravessar unidades não altera sua natureza; o foco é a entrega final para o usuário."
+        },
+        {
+          "a": false,
+          "q": "Processos de apoio não influenciam a continuidade do serviço.",
+          "why": "Errado. Processos de apoio, como manutenção, compras e TI, são fundamentais para que atividades finalísticas continuem. Falha no sistema de energia ou no computador pode interromper atendimento mesmo sem mudar a atividade-fim."
+        },
+        {
+          "a": true,
+          "q": "A etapa Check do PDCA verifica resultados com base em critérios.",
+          "why": "Certo. A etapa Check (verificar) do PDCA confronta o que foi executado com metas e indicadores definidos no Plan. Se o resultado estiver abaixo do esperado, a etapa Act analisa ajustes ou padronização."
+        },
+        {
+          "a": true,
+          "q": "Mapear um processo permite identificar retrabalho e gargalos.",
+          "why": "Certo. Mapear entradas, responsáveis, etapas e saídas revela pontos de retrabalho, espera e encaminhamento desnecessário. Exemplo: duas conferências idênticas sem exigência legal podem sinalizar oportunidade de simplificação."
+        },
+        {
+          "a": false,
+          "q": "Uma etapa legalmente obrigatória pode ser eliminada apenas para reduzir tempo.",
+          "why": "Errado. Uma obrigação legal não pode ser simplesmente eliminada para reduzir tempo. Melhorias de processo devem respeitar normas e controles obrigatórios; podem simplificar etapas redundantes, desde que juridicamente permitido."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-14-melhoria-continua-e-gestao-por-processos",
+      "discipline": "Noções de Administração",
+      "topic_label": "14 · Melhoria contínua e gestão por processos",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Um processo pode atravessar diversas unidades organizacionais.",
+            "why": "Certo. Um processo é fluxo de atividades que pode envolver protocolo, análise jurídica, tecnologia e atendimento. Atravessar unidades não altera sua natureza; o foco é a entrega final para o usuário."
+          },
+          {
+            "a": false,
+            "q": "Processos de apoio não influenciam a continuidade do serviço.",
+            "why": "Errado. Processos de apoio, como manutenção, compras e TI, são fundamentais para que atividades finalísticas continuem. Falha no sistema de energia ou no computador pode interromper atendimento mesmo sem mudar a atividade-fim."
+          },
+          {
+            "a": true,
+            "q": "A etapa Check do PDCA verifica resultados com base em critérios.",
+            "why": "Certo. A etapa Check (verificar) do PDCA confronta o que foi executado com metas e indicadores definidos no Plan. Se o resultado estiver abaixo do esperado, a etapa Act analisa ajustes ou padronização."
+          },
+          {
+            "a": true,
+            "q": "Mapear um processo permite identificar retrabalho e gargalos.",
+            "why": "Certo. Mapear entradas, responsáveis, etapas e saídas revela pontos de retrabalho, espera e encaminhamento desnecessário. Exemplo: duas conferências idênticas sem exigência legal podem sinalizar oportunidade de simplificação."
+          },
+          {
+            "a": false,
+            "q": "Uma etapa legalmente obrigatória pode ser eliminada apenas para reduzir tempo.",
+            "why": "Errado. Uma obrigação legal não pode ser simplesmente eliminada para reduzir tempo. Melhorias de processo devem respeitar normas e controles obrigatórios; podem simplificar etapas redundantes, desde que juridicamente permitido."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, exemplos e justificativas de gestão e atendimento; referências normativas gerais conferidas no Planalto quando aplicável; não substitui homologação formal de conteúdo jurídico",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:25:05Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "14 · Melhoria contínua e gestão por processos",
+        "material_slug": "pcac-2026-guia-administracao-geral-14-melhoria-continua-e-gestao-por-processos"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "O servidor deve prometer prazo ou resultado que não tem competência para garantir.",
+          "why": "Errado. Servidor deve informar prazos e condições que conhece e pode cumprir, sem prometer resultado fora de sua competência. Promessa sem fundamento prejudica a confiança do cidadão e pode induzir expectativa indevida."
+        },
+        {
+          "a": true,
+          "q": "Impessoalidade impede favorecimento por relações pessoais.",
+          "why": "Certo. Impessoalidade, prevista no art. 37 da Constituição, exige atuação conforme critérios institucionais e interesse público, sem favorecimento por amizade, parentesco ou preferência pessoal."
+        },
+        {
+          "a": true,
+          "q": "A Lei de Acesso à Informação prevê transparência ativa e passiva.",
+          "why": "Certo. A Lei nº 12.527/2011 prevê divulgação de interesse coletivo independentemente de pedido (transparência ativa, art. 8º) e acesso mediante requerimento (transparência passiva, art. 10). Nenhuma das formas afasta restrições legais."
+        },
+        {
+          "a": false,
+          "q": "Toda informação em poder do Estado é automaticamente sigilosa.",
+          "why": "Errado. A publicidade é regra e o sigilo depende de hipótese legal ou proteção específica, como dados pessoais. Uma informação não se torna sigilosa apenas por estar em poder de um órgão público."
+        },
+        {
+          "a": true,
+          "q": "A proteção de dados exige finalidade e segurança no tratamento.",
+          "why": "Certo. A LGPD, Lei nº 13.709/2018, estabelece princípios como finalidade e necessidade e medidas de segurança. Órgãos públicos também devem tratar dados pessoais de maneira compatível com sua finalidade pública e competências legais."
+        }
+      ],
+      "slug": "pcac-2026-guia-administracao-geral-15-atendimento-ao-publico-etica-e-sigilo",
+      "discipline": "Noções de Administração",
+      "topic_label": "15 · Atendimento ao público, ética e sigilo",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "O servidor deve prometer prazo ou resultado que não tem competência para garantir.",
+            "why": "Errado. Servidor deve informar prazos e condições que conhece e pode cumprir, sem prometer resultado fora de sua competência. Promessa sem fundamento prejudica a confiança do cidadão e pode induzir expectativa indevida."
+          },
+          {
+            "a": true,
+            "q": "Impessoalidade impede favorecimento por relações pessoais.",
+            "why": "Certo. Impessoalidade, prevista no art. 37 da Constituição, exige atuação conforme critérios institucionais e interesse público, sem favorecimento por amizade, parentesco ou preferência pessoal."
+          },
+          {
+            "a": true,
+            "q": "A Lei de Acesso à Informação prevê transparência ativa e passiva.",
+            "why": "Certo. A Lei nº 12.527/2011 prevê divulgação de interesse coletivo independentemente de pedido (transparência ativa, art. 8º) e acesso mediante requerimento (transparência passiva, art. 10). Nenhuma das formas afasta restrições legais."
+          },
+          {
+            "a": false,
+            "q": "Toda informação em poder do Estado é automaticamente sigilosa.",
+            "why": "Errado. A publicidade é regra e o sigilo depende de hipótese legal ou proteção específica, como dados pessoais. Uma informação não se torna sigilosa apenas por estar em poder de um órgão público."
+          },
+          {
+            "a": true,
+            "q": "A proteção de dados exige finalidade e segurança no tratamento.",
+            "why": "Certo. A LGPD, Lei nº 13.709/2018, estabelece princípios como finalidade e necessidade e medidas de segurança. Órgãos públicos também devem tratar dados pessoais de maneira compatível com sua finalidade pública e competências legais."
+          }
+        ],
+        "method": "Revisão individual de cinco enunciados, gabaritos, exemplos e justificativas de gestão e atendimento; referências normativas gerais conferidas no Planalto quando aplicável; não substitui homologação formal de conteúdo jurídico",
+        "status": "reviewed",
+        "subject": "Noções de Administração",
+        "version": 1,
+        "checked_at": "2026-11-21T18:25:05Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao tópico correspondente de Noções de Administração no Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026. Não constitui material oficial da banca.",
+        "topic_label": "15 · Atendimento ao público, ética e sigilo",
+        "material_slug": "pcac-2026-guia-administracao-geral-15-atendimento-ao-publico-etica-e-sigilo"
+      }
+    }
+  ]
+}

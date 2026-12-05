@@ -1,0 +1,30 @@
+/* Homepage: textos corridos à esquerda e sem hifenização automática. */
+html body .home p,
+html body .home li {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+html body .home .plans-section__intro,
+html body .home #planos p {
+  text-align: left;
+  text-wrap: pretty;
+}
+html body .home .sx-hero__copy p {
+  text-align: left !important;
+  hyphens: manual !important;
+  -webkit-hyphens: manual !important;
+  text-wrap: pretty;
+}
+/* Celular: os ponteiros do relógio de fundo não podem competir com o texto do hero. */
+@media (max-width: 767px) {
+  html body .home .sx-band .sx-band__clock { opacity: 0.28; }
+  html body .home .sx-hero__copy {
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgb(8 12 16 / 82%), rgb(8 12 16 / 66%));
+  }
+}
+/* Nenhum texto da homepage é hifenizado automaticamente. */
+html body .home p,
+html body .home li,
+html body .home span { hyphens: manual !important; -webkit-hyphens: manual !important; }

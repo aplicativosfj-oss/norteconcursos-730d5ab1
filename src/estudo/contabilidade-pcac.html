@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contabilidade PC-AC · Guia interativo · Norte Concursos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#0f1f17;--mut:#5b6b62;--line:#dbe3dd;--acc:#0b6b3a;--acc2:#e7f3ec;--gold:#b7791f;--bad:#c0262d;--ok:#15803d;--hd:"Archivo","Segoe UI",system-ui,sans-serif;--tx:"Inter","Segoe UI",system-ui,sans-serif}
+html.dark{--bg:#0f1418;--card:#161e24;--ink:#eef3ef;--mut:#9fb1a6;--line:#26333b;--acc:#3ccf7f;--acc2:#16301f;--gold:#e5b85e;--bad:#f26d6d;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--tx)}
+a{color:var(--acc)}h1,h2,h3{font-family:var(--hd);line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 18px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:stretch;margin-bottom:16px}
+.hero .c{padding:18px 20px}.hero h1{font-size:26px;margin:6px 0 8px}.k{font:700 11px var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muted{color:var(--mut)}.sm{font-size:13px}
+.rank{padding:14px 16px}.rank h2{font-size:15px;margin-bottom:8px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:2px 8px;align-items:center;margin:6px 0;cursor:pointer}
+.rk span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk b{font-size:13px;text-align:right}
+.rk i{grid-column:1/-1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.rk i u{display:block;height:100%;border-radius:inherit}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:var(--bg);scrollbar-width:none;margin-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 12px;font:600 13px var(--tx);cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--ink);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+nav.tabs button small{margin-left:6px;font-weight:700;color:var(--gold)}
+.mod{display:none}.mod.on{display:block}
+.mh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.mh h2{font-size:22px}.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pill.hi{border-color:color-mix(in srgb,var(--bad) 50%,transparent);color:var(--bad)}.pill.md{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.sec{padding:16px 18px;margin-bottom:14px}.sec h3{font-size:16px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px}
+html.dark .sec h3 .n{color:#0f1418}
+.ex{padding:10px 12px;border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);border-radius:8px;margin:8px 0}
+.mac{padding:10px 12px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:8px;margin:8px 0}
+.warn{padding:10px 12px;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}table.t :is(th,td){border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lab{padding:16px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.lab h3{font-size:16px;margin-bottom:4px}.lab .k{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label.f{display:grid;gap:3px;font-size:12.5px;color:var(--mut);font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:0}
+input[type=number]{width:120px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;font:600 13px var(--tx);cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}html.dark .btn.p{color:#0f1418}
+.btn:disabled{opacity:.5;cursor:default}
+.out{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:14px;margin-top:8px}
+.out b{font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px dashed var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font:600 13px var(--tx);cursor:pointer;color:var(--ink)}
+.chip.sel{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+.chip.bad{border-style:solid;border-color:var(--bad);color:var(--bad)}.chip.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}.chip.no{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.bin{min-height:86px;border:2px dashed var(--line);border-radius:12px;padding:8px;cursor:pointer}
+.bin b{display:block;font-size:13px;margin-bottom:6px}.bin .chip{font-size:12px;padding:3px 8px;margin:2px}
+.bin:hover{border-color:var(--acc)}
+.score{font-weight:700;color:var(--acc)}
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+details.q summary{cursor:pointer;font-weight:600;list-style:none}details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"Ver resposta";float:right;font-size:12px;color:var(--acc);border:1px solid var(--line);border-radius:7px;padding:1px 8px}
+details.q[open] summary::after{content:"Ocultar"}
+details.q>div{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.opts{display:grid;gap:6px;margin:8px 0}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:14px var(--tx);cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb{font-size:13.5px;margin-top:6px}
+.tt{width:100%;border-collapse:collapse;font-size:13px}.tt :is(th,td){border-bottom:1px solid var(--line);padding:6px 6px;text-align:left}.tt td.v{text-align:right;font-variant-numeric:tabular-nums}
+.tt tr.flag td{background:color-mix(in srgb,var(--bad) 10%,transparent)}.tt tr.flag2 td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.cr{color:var(--ok);font-weight:700}.db{color:var(--bad);font-weight:700}
+.dre div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:14px}.dre div.t{font-weight:800;border-bottom:2px solid var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;padding:0 4px;border-bottom:1px solid var(--line)}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font-size:10.5px;color:var(--mut)}
+.bars i{display:block;width:100%;border-radius:4px 4px 0 0}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tw h4{margin:0 0 6px;font:700 13px var(--hd);text-align:center}
+.tw .tc{display:grid;grid-template-columns:1fr 1fr;font-size:13px}.tw .tc>div:first-child{border-right:2px solid var(--ink);padding-right:6px}.tw .tc>div:last-child{padding-left:6px}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.wrap{padding:12px 12px 50px}.hero h1{font-size:22px}}
+@media print{nav.tabs,.lab,.btn{display:none!important}.mod{display:block!important;break-before:page}}
+.sim{padding:14px 18px;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line))}.sim .k{color:var(--gold)}.sim p.en{font-size:15.5px;font-weight:600;margin:6px 0}.sim .how{font-size:13.5px;color:var(--mut)}.sim details{margin-top:8px}.sim summary{cursor:pointer;display:inline-flex;padding:5px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:13px;color:var(--acc);list-style:none}.sim summary::-webkit-details-marker{display:none}.sim details>div{margin-top:8px;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:var(--acc2)}
+.edl{padding:12px 16px;margin-bottom:12px}.edl>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 15px var(--hd)}.edl>summary::-webkit-details-marker{display:none}.edl>summary::after{content:"▾";margin-left:auto;color:var(--mut)}.edl[open]>summary::after{content:"▴"}
+.edl .pb{flex:1 1 160px;max-width:260px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.edl .pb i{display:block;height:100%;background:var(--acc);border-radius:inherit}.edl .pt{font:600 12.5px var(--tx);color:var(--mut)}
+.edl .grp{margin-top:10px}.edl .grp>b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:4px;cursor:pointer}.edl .grp>b small{font-weight:600;color:var(--gold)}
+.edl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px}
+.edl li{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:13px;line-height:1.35}
+.edl li.ok{opacity:.6}.edl li.ok span{text-decoration:line-through}.edl li input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--acc)}
+.edl li span{cursor:pointer}.edl li span:hover{color:var(--acc);text-decoration:underline}
+.edl .grp.one{display:inline-block;width:calc(50% - 6px);vertical-align:top;margin:4px 6px 0 0}.edl .grp.one ul{display:block}.edl .grp.one li{margin:0}.edl .en{font-style:normal;font-weight:800;color:var(--gold);margin-right:4px}@media(max-width:760px){.edl .grp.one{width:100%;margin-right:0}}
+.edl .fil{display:flex;gap:6px;margin-top:8px}.edl .fil button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:600 12px var(--tx);cursor:pointer}.edl .fil button.on{border-color:var(--acc);color:var(--acc)}
+</style>
+<style id="fix-dez02b">.hero{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}.hero>.c:nth-child(2)>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px}@media(max-width:760px){.hero>.c:nth-child(2)>div{grid-template-columns:1fr}}.hero>.c{height:auto!important}.wrap{padding-bottom:12px}</style><style id="mac-gold">.mac{border-left:4px solid var(--gold,#d8ad55)!important;background:color-mix(in srgb,var(--gold,#d8ad55) 12%,var(--card,#fff))!important;border-radius:10px!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold,#d8ad55) 22%,transparent)}.mac>b:first-child{color:var(--gold,#d8ad55);letter-spacing:.02em}html.dark .mac{background:color-mix(in srgb,#e8b40f 9%,var(--card,#111f36))!important}</style><style id="nc-text-scale">:root{--ts:1}body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.note,.muted):not(:is(button,nav,.hub,.tabs,.top) *){zoom:var(--ts)}body :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.note,.muted) :is(p,li,td,th,h1,h2,h3,h4,blockquote,dd,dt,summary,label,.note,.muted){zoom:1}</style><script>(function(){var K="norte:panel-text-scale";function ap(v){v=Number(v);if(!(v>=1&&v<=1.5))v=1;document.documentElement.style.setProperty("--ts",String(v))}try{ap(localStorage.getItem(K))}catch(e){}addEventListener("message",function(e){var d=e.data;if(d&&typeof d.ncScale==="number")ap(d.ncScale)});addEventListener("storage",function(e){if(e.key===K)ap(e.newValue)})})();</script><style id="nc-hue">
+html.dark body .c.sec:nth-child(6n+1){--hu:#3ccf7f}
+html.dark body .c.sec:nth-child(6n+2){--hu:#7FB2F0}
+html.dark body .c.sec:nth-child(6n+3){--hu:#E5B85E}
+html.dark body .c.sec:nth-child(6n+4){--hu:#A99AF0}
+html.dark body .c.sec:nth-child(6n+5){--hu:#5CC9C0}
+html.dark body .c.sec:nth-child(6n+6){--hu:#EE9473}
+html:not(.dark) body .c.sec:nth-child(6n+1){--hu:#1f8a4c}
+html:not(.dark) body .c.sec:nth-child(6n+2){--hu:#2B6CB0}
+html:not(.dark) body .c.sec:nth-child(6n+3){--hu:#8A5A00}
+html:not(.dark) body .c.sec:nth-child(6n+4){--hu:#6B4FD0}
+html:not(.dark) body .c.sec:nth-child(6n+5){--hu:#0F7C78}
+html:not(.dark) body .c.sec:nth-child(6n+6){--hu:#B4452A}
+html body .c.sec{box-shadow:inset 3px 0 0 var(--hu,var(--acc));border-color:color-mix(in srgb,var(--hu,var(--acc)) 22%,var(--line));transition:border-color .18s}
+html body .c.sec:hover{border-color:color-mix(in srgb,var(--hu,var(--acc)) 45%,var(--line))}
+html body .sec h3 .n{background:var(--hu,var(--acc))}
+html.dark body .sec h3 .n{color:#0f1418}
+html:not(.dark) body .sec h3 .n{color:#fff}
+@media (prefers-reduced-motion:reduce){html body .c.sec{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="c">
+    <a href="/dashboard/estudo-pc-acre?area=contabilidade" target="_parent" style="display:inline-block;margin-bottom:6px;font-size:13px;font-weight:600;text-decoration:none">← Voltar para assuntos e questões da disciplina</a><br><span class="k">PC-AC 2026 · Oficial Investigador · IDECAN · Peso 2 (conhecimentos específicos)</span>
+    <h1>Contabilidade Geral e Análise Financeira</h1>
+    <p class="muted" style="margin:0 0 8px">Os 7 blocos do edital (itens 1 a 7, com todos os subitens) explicados do jeito mais simples, com exemplo resolvido, macete, laboratório interativo e questões com resposta oculta. No fim, os temas extras que a IDECAN já cobrou de contadores.</p>
+    <p class="sm muted" style="margin:0">Como usar: comece pelos módulos com maior chance (ao lado). Em cada um: leia a ideia → veja o exemplo → teste no laboratório → responda as questões sem olhar a resposta.</p>
+  </div>
+  <aside class="c rank" aria-label="Previsão de cobrança">
+    <h2>O que tem mais chance de cair</h2>
+    <div id="rank"></div>
+    <p class="sm muted" style="margin:8px 0 0">Estimativa da plataforma, a partir de provas de contabilidade da IDECAN e do peso que o edital dá a cada bloco. Não é garantia: estude todos.</p>
+  </aside>
+</header>
+<details class="c edl" id="edl"></details>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Módulos"></nav>
+<main id="mods"></main>
+<footer class="foot"><span>Norte Concursos · Material de Contabilidade PC-AC · Feijó-Acre · 2026</span><span>Desenvolvido por Franc D'nis</span></footer>
+</div>
+<script>
+const MODS=[
+{id:"dem",n:"4",t:"Demonstrações contábeis",ch:96,ed:"4.1 Balanço patrimonial · 4.2 DRE · 4.3 Regimes de caixa e de competência · 4.4 Interpretação básica de demonstrações",lab:"labDRE"},
+{id:"mf",n:"5",t:"Matemática financeira",ch:93,ed:"5.1 Juros simples e compostos · 5.2 Taxas de juros · 5.3 Descontos e atualização de valores · 5.4 Cálculos percentuais",lab:"labMF"},
+{id:"conc",n:"1",t:"Conceitos fundamentais",ch:93,ed:"1.1 Objeto, finalidade e campo de aplicação · 1.2 Patrimônio e seus componentes · 1.3 Ativo, passivo e PL · 1.4 Equação fundamental do patrimônio",lab:"labPat"},
+{id:"contas",n:"2",t:"Contas contábeis e fatos",ch:66,ed:"2.1 Contas patrimoniais e de resultado · 2.2 Receitas, despesas, custos e resultados · 2.3 Fatos contábeis e suas classificações",lab:"labFatos"},
+{id:"mov",n:"7",t:"Análise de movimentações financeiras",ch:62,ed:"7.1 Organização por data, valor, origem e destino · 7.2 Conciliação · 7.3 Recorrentes, fracionadas ou concentradas · 7.4 Entradas e saídas · 7.5 Atípicas e inconsistências · 7.6 Cruzamento · 7.7 Demonstrativos simplificados · 7.8 Fluxos e relações entre transações",lab:"labMov"},
+{id:"esc",n:"3",t:"Escrituração contábil",ch:55,ed:"3.1 Partidas dobradas · 3.2 Lançamentos contábeis · 3.3 Livros contábeis · 3.4 Balancete de verificação",lab:"labLanc"},
+{id:"banco",n:"6",t:"Sistema bancário e extratos",ch:52,ed:"6.1 Estrutura e interpretação de extratos · 6.2 Créditos, débitos e saldos · 6.3 Depósitos, saques, pagamentos e transferências · 6.4 PIX e TED · 6.5 Contas de origem e destino",lab:"labExt"},
+{id:"extra",n:"+",t:"Extras: perícia, ética e operações societárias",ch:30,ed:"Perícia contábil (fora do edital do cargo) · Ética profissional do contador (fora do edital) · Notas explicativas (fora do edital) · Operações societárias (fora do edital)",lab:null}
+];
+const $=s=>document.querySelector(s),fm=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),pc=v=>(v*100).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
+const col=c=>c>=85?"var(--bad)":c>=60?"var(--gold)":"var(--acc)";
+const T={};
+/* ======================= CONTEÚDO ======================= */
+T.conc=`
+<section class="c sec"><h3><span class="n">1</span>A ideia em uma frase</h3>
+<p>Contabilidade é a ciência que <b>registra e controla o patrimônio</b> de uma entidade (empresa, órgão, associação) para informar quem decide: sócios, governo, bancos, juiz, polícia.</p>
+<table class="t"><tr><th>Item do edital</th><th>Resposta que a banca espera</th></tr>
+<tr><td>Objeto</td><td>O <b>patrimônio</b> (bens, direitos e obrigações).</td></tr>
+<tr><td>Finalidade (objetivo)</td><td><b>Fornecer informações</b> úteis sobre o patrimônio e suas mudanças, para tomada de decisão e controle.</td></tr>
+<tr><td>Campo de aplicação</td><td>As <b>entidades (aziendas)</b>: empresas, entes públicos, ONGs, com ou sem fins lucrativos. Pessoa física não é o foco.</td></tr>
+<tr><td>Funções</td><td><b>Administrativa</b> (controle) e <b>econômica</b> (apurar o resultado: lucro ou prejuízo).</td></tr>
+<tr><td>Técnicas</td><td>Escrituração, demonstrações, auditoria e análise de balanços.</td></tr></table>
+<div class="mac"><b>Macete:</b> O-F-C = <b>O</b>bjeto é o patrimônio, <b>F</b>inalidade é informar, <b>C</b>ampo é a entidade.</div></section>
+<section class="c sec"><h3><span class="n">2</span>Patrimônio, ativo, passivo e PL</h3>
+<table class="t"><tr><th>Grupo</th><th>O que é</th><th>Exemplos</th></tr>
+<tr><td><b>Bens</b> (ativo)</td><td>Coisas que a empresa possui</td><td>Caixa, estoque, veículos, imóveis, marcas (intangível)</td></tr>
+<tr><td><b>Direitos</b> (ativo)</td><td>Valores a receber</td><td>Clientes (duplicatas a receber), aluguéis a receber</td></tr>
+<tr><td><b>Obrigações</b> (passivo)</td><td>Dívidas com terceiros</td><td>Fornecedores, salários a pagar, impostos a recolher, empréstimos</td></tr>
+<tr><td><b>Patrimônio líquido</b></td><td>O que sobra para os donos</td><td>Capital social, reservas, lucros acumulados (ou prejuízos)</td></tr></table>
+<p><b>Equação fundamental:</b> <b>Ativo = Passivo + PL</b> → logo <b>PL = Ativo − Passivo</b> (também chamado <b>situação líquida</b>).</p>
+<table class="t"><tr><th>Situação</th><th>Condição</th><th>Nome cobrado</th></tr>
+<tr><td>A &gt; P</td><td>PL positivo</td><td>Situação líquida <b>positiva / superavitária</b> (a mais comum)</td></tr>
+<tr><td>A = P</td><td>PL = 0</td><td>Situação líquida <b>nula</b></td></tr>
+<tr><td>A &lt; P</td><td>PL negativo</td><td>Situação líquida <b>negativa / passivo a descoberto</b></td></tr>
+<tr><td>P = 0</td><td>PL = Ativo</td><td>Inexistência de dívidas (situação ótima)</td></tr></table>
+<p><b>Origens e aplicações:</b> o lado direito (passivo + PL) mostra <b>de onde veio o dinheiro</b> (origens/fontes); o ativo mostra <b>onde foi aplicado</b>. Por isso os dois lados sempre têm o mesmo total.</p></section>
+<section class="c sec"><h3><span class="n">3</span>Exemplo resolvido</h3>
+<div class="ex">Uma empresa tem: Caixa R$ 10.000; Estoque R$ 25.000; Veículo R$ 40.000; Clientes a receber R$ 15.000; Fornecedores R$ 30.000; Empréstimo R$ 20.000.<br>
+<b>Passo 1:</b> Ativo = 10.000 + 25.000 + 40.000 + 15.000 = <b>R$ 90.000</b>.<br>
+<b>Passo 2:</b> Passivo = 30.000 + 20.000 = <b>R$ 50.000</b>.<br>
+<b>Passo 3:</b> PL = 90.000 − 50.000 = <b>R$ 40.000</b> → situação líquida positiva.</div>
+<div class="warn"><b>Pegadinha:</b> "capital social" é PL, não ativo. "Salários a pagar" é passivo; "despesa de salários" é conta de resultado (não entra no balanço).</div></section>`;
+T.contas=`
+<section class="c sec"><h3><span class="n">1</span>Dois tipos de conta</h3>
+<table class="t"><tr><th>Tipo</th><th>Mostra</th><th>Onde aparece</th><th>No fim do ano</th></tr>
+<tr><td><b>Patrimoniais</b></td><td>Ativo, passivo e PL</td><td>Balanço patrimonial</td><td>Continuam (saldo passa para o ano seguinte)</td></tr>
+<tr><td><b>De resultado</b></td><td>Receitas e despesas</td><td>DRE</td><td><b>Zeram</b>: são encerradas na apuração do resultado</td></tr></table>
+<table class="t"><tr><th>Conceito</th><th>Definição simples</th><th>Exemplo</th></tr>
+<tr><td><b>Receita</b></td><td>Entrada que <b>aumenta o PL</b></td><td>Venda, serviço prestado, juros recebidos</td></tr>
+<tr><td><b>Despesa</b></td><td>Consumo para <b>gerar receita</b>; diminui o PL</td><td>Aluguel do escritório, salários da administração, energia</td></tr>
+<tr><td><b>Custo</b></td><td>Gasto para <b>produzir ou adquirir</b> o que se vende</td><td>Matéria-prima, mão de obra da fábrica, CMV</td></tr>
+<tr><td><b>Resultado</b></td><td>Receitas − (custos + despesas)</td><td>Positivo = lucro; negativo = prejuízo</td></tr>
+<tr><td>Perda</td><td>Consumo anormal, involuntário</td><td>Incêndio, roubo de estoque</td></tr>
+<tr><td>Investimento</td><td>Gasto que vira ativo</td><td>Compra de máquina</td></tr></table>
+<div class="mac"><b>Macete:</b> <b>Custo</b> fica na <b>fábrica</b> (ou no estoque); <b>despesa</b> fica no <b>escritório</b> e na venda. Gasto com o produto = custo; gasto com a empresa funcionando = despesa.</div></section>
+<section class="c sec"><h3><span class="n">2</span>Fatos contábeis (o que mais cai deste bloco)</h3>
+<table class="t"><tr><th>Fato</th><th>Mexe no PL?</th><th>Exemplo</th></tr>
+<tr><td><b>Permutativo</b> (qualitativo)</td><td><b>Não</b>: só troca valores entre contas patrimoniais</td><td>Compra de mercadoria à vista; pagamento de fornecedor</td></tr>
+<tr><td><b>Modificativo aumentativo</b></td><td>Aumenta (receita)</td><td>Recebimento de juros; serviço prestado à vista</td></tr>
+<tr><td><b>Modificativo diminutivo</b></td><td>Diminui (despesa)</td><td>Pagamento de aluguel, de salários</td></tr>
+<tr><td><b>Misto</b> (composto)</td><td>Troca + receita ou despesa ao mesmo tempo</td><td>Venda de mercadoria com lucro; pagamento de dívida com juros</td></tr></table>
+<div class="ex"><b>Exemplo resolvido:</b> a empresa pagou uma duplicata de R$ 1.000 com R$ 50 de juros (total R$ 1.050).<br>Fornecedores −1.000 e Caixa −1.050 → é troca (permutativo) <b>e</b> despesa de juros de 50 (diminutivo) → <b>fato misto diminutivo</b>.</div>
+<div class="mac"><b>Macete:</b> pergunte "o PL mudou?" Não → permutativo. Sim, e só isso → modificativo. Sim, junto com troca → misto.</div></section>`;
+T.esc=`
+<section class="c sec"><h3><span class="n">1</span>Partidas dobradas</h3>
+<p>Todo fato tem <b>dois lados de mesmo valor</b>: pelo menos uma conta é <b>debitada</b> e outra é <b>creditada</b>. Débito e crédito não são "bom" e "ruim": são os lados <b>esquerdo</b> e <b>direito</b> do registro.</p>
+<table class="t"><tr><th>Conta</th><th>Aumenta</th><th>Diminui</th><th>Saldo</th></tr>
+<tr><td>Ativo</td><td>Débito</td><td>Crédito</td><td>Devedor</td></tr><tr><td>Despesa / custo</td><td>Débito</td><td>Crédito</td><td>Devedor</td></tr>
+<tr><td>Passivo</td><td>Crédito</td><td>Débito</td><td>Credor</td></tr><tr><td>PL</td><td>Crédito</td><td>Débito</td><td>Credor</td></tr><tr><td>Receita</td><td>Crédito</td><td>Débito</td><td>Credor</td></tr></table>
+<div class="mac"><b>Macete ADe / PaPeRe:</b> <b>A</b>tivo e <b>De</b>spesa aumentam no débito. <b>Pa</b>ssivo, <b>P</b>L e <b>Re</b>ceita aumentam no crédito.</div>
+<p><b>Fórmulas de lançamento:</b> 1ª fórmula = 1 débito e 1 crédito; 2ª = 1 débito e vários créditos; 3ª = vários débitos e 1 crédito; 4ª = vários débitos e vários créditos.</p></section>
+<section class="c sec"><h3><span class="n">2</span>Livros e balancete</h3>
+<table class="t"><tr><th>Livro</th><th>Característica que a banca pede</th></tr>
+<tr><td><b>Diário</b></td><td>Ordem <b>cronológica</b>; <b>obrigatório</b> (Código Civil, art. 1.180); autenticado na Junta Comercial; sem rasuras.</td></tr>
+<tr><td><b>Razão</b></td><td>Organiza <b>por conta</b> e mostra o saldo de cada uma; exigido pela legislação do IR (lucro real).</td></tr>
+<tr><td>Auxiliares</td><td>Caixa, contas-correntes, registro de duplicatas: detalham, não substituem o Diário.</td></tr></table>
+<p><b>Balancete de verificação</b> lista os saldos de todas as contas: total devedor = total credor. Ele <b>não detecta</b> lançamento omitido, conta trocada ou valor errado nos dois lados. <b>Correções:</b> estorno (lançamento inverso), complemento (soma o que faltou) e transferência (move para a conta certa).</p>
+<div class="ex"><b>Exemplo resolvido:</b> compra de veículo de R$ 60.000: R$ 20.000 por PIX e R$ 40.000 financiados.<br><b>D</b> Veículos 60.000 · <b>C</b> Bancos 20.000 · <b>C</b> Financiamentos 40.000 → 2ª fórmula (1 débito, 2 créditos). Débitos 60.000 = créditos 60.000.</div></section>`;
+T.dem=`
+<section class="c sec"><h3><span class="n">1</span>Balanço patrimonial (BP): a foto do patrimônio numa data</h3>
+<table class="t"><tr><th>Ativo</th><th>Passivo e PL</th></tr>
+<tr><td><b>Circulante</b> (vira dinheiro em até 12 meses): caixa, bancos, aplicações de curto prazo, clientes, estoques</td><td><b>Passivo circulante</b> (vence em até 12 meses): fornecedores, salários, impostos, empréstimos de curto prazo</td></tr>
+<tr><td><b>Não circulante</b>: realizável a longo prazo, <b>investimentos</b> (participações, imóveis de renda), <b>imobilizado</b> (máquinas, veículos, prédios de uso), <b>intangível</b> (marcas, softwares)</td><td><b>Passivo não circulante</b> (vence após 12 meses): financiamentos longos<br><b>PL</b>: capital social, reservas de capital, ajustes de avaliação patrimonial, reservas de lucros, ações em tesouraria (redutora), prejuízos acumulados</td></tr></table>
+<p>As contas do ativo vêm em ordem <b>decrescente de liquidez</b> (do que vira dinheiro mais rápido para o mais lento); as do passivo, em ordem de <b>exigibilidade</b> (Lei 6.404/76, art. 178).</p>
+<div class="mac"><b>Macete CIRI:</b> ativo não circulante = <b>R</b>ealizável LP, <b>I</b>nvestimentos, <b>I</b>mobilizado, <b>I</b>ntangível.</div></section>
+<section class="c sec"><h3><span class="n">2</span>DRE: o filme do período</h3>
+<div class="dre" style="max-width:520px">
+<div><span>Receita bruta de vendas</span><span></span></div><div><span>(−) Deduções: devoluções, abatimentos, impostos sobre vendas</span><span></span></div>
+<div class="t"><span>= Receita líquida</span><span></span></div><div><span>(−) Custo das mercadorias vendidas (CMV)</span><span></span></div>
+<div class="t"><span>= Lucro bruto</span><span></span></div><div><span>(−) Despesas operacionais: vendas, administrativas, financeiras líquidas</span><span></span></div>
+<div class="t"><span>= Resultado operacional</span><span></span></div><div><span>(±) Outras receitas e despesas</span><span></span></div>
+<div class="t"><span>= Resultado antes do IR e CSLL</span><span></span></div><div><span>(−) IR e CSLL · (−) participações</span><span></span></div>
+<div class="t"><span>= Lucro (ou prejuízo) líquido</span><span></span></div></div>
+<p><b>CMV = Estoque inicial + Compras − Estoque final</b>. Essa fórmula cai muito.</p>
+<div class="ex"><b>Exemplo resolvido:</b> EI 10.000; compras 50.000; EF 15.000; receita bruta 100.000; impostos sobre vendas 15.000; despesas 20.000.<br>CMV = 10.000 + 50.000 − 15.000 = <b>45.000</b>. Receita líquida = 85.000. Lucro bruto = 85.000 − 45.000 = <b>40.000</b>. Resultado operacional = 40.000 − 20.000 = <b>20.000</b>.</div></section>
+<section class="c sec"><h3><span class="n">3</span>Regime de caixa × competência</h3>
+<table class="t"><tr><th>Regime</th><th>Quando registra</th><th>Uso</th></tr>
+<tr><td><b>Competência</b></td><td>Quando o fato <b>acontece</b> (venda feita, serviço usado), não importa o pagamento</td><td><b>Obrigatório</b> para a contabilidade das empresas</td></tr>
+<tr><td><b>Caixa</b></td><td>Quando o dinheiro <b>entra ou sai</b></td><td>Pessoa física, controle financeiro, algumas opções fiscais</td></tr></table>
+<div class="ex"><b>Exemplo:</b> aluguel de dezembro pago em janeiro. Competência → despesa de <b>dezembro</b>. Caixa → despesa de <b>janeiro</b>.</div></section>
+<section class="c sec"><h3><span class="n">4</span>Interpretação básica: índices</h3>
+<table class="t"><tr><th>Índice</th><th>Fórmula</th><th>Leitura</th></tr>
+<tr><td>Liquidez corrente</td><td>AC ÷ PC</td><td>&gt; 1: o curto prazo paga as dívidas de curto prazo</td></tr>
+<tr><td>Liquidez seca</td><td>(AC − Estoques) ÷ PC</td><td>Mesma coisa sem depender de vender estoque</td></tr>
+<tr><td>Liquidez imediata</td><td>Disponível ÷ PC</td><td>Quanto paga hoje, só com caixa e bancos</td></tr>
+<tr><td>Liquidez geral</td><td>(AC + RLP) ÷ (PC + PNC)</td><td>Capacidade de pagar todas as dívidas</td></tr>
+<tr><td>Endividamento</td><td>(PC + PNC) ÷ Ativo total</td><td>Quanto do ativo é financiado por terceiros</td></tr>
+<tr><td>Margem líquida</td><td>Lucro líquido ÷ Receita líquida</td><td>Quanto sobra de cada R$ 1 vendido</td></tr></table>
+<div class="mac"><b>Para o investigador:</b> empresa que fatura muito com margem quase zero, ou com caixa alto sem estoque nem clientes, é sinal de alerta (possível fachada).</div></section>`;
+T.mf=`
+<section class="c sec"><h3><span class="n">1</span>Juros simples e compostos</h3>
+<table class="t"><tr><th></th><th>Simples</th><th>Compostos</th></tr>
+<tr><td>Juros incidem sobre</td><td>Só o capital inicial</td><td>Capital + juros já acumulados ("juros sobre juros")</td></tr>
+<tr><td>Fórmula</td><td><b>J = C · i · n</b> e <b>M = C (1 + i·n)</b></td><td><b>M = C (1 + i)ⁿ</b> e J = M − C</td></tr>
+<tr><td>Crescimento</td><td>Linear (reta)</td><td>Exponencial (curva)</td></tr></table>
+<div class="warn"><b>Regra de ouro:</b> a taxa e o tempo precisam estar na <b>mesma unidade</b> (mês com mês, ano com ano). Com n &lt; 1 período, o simples rende mais; com n = 1, são iguais; com n &gt; 1, o composto rende mais.</div>
+<div class="ex"><b>Exemplo resolvido:</b> R$ 10.000 a 2% ao mês por 3 meses.<br>Simples: J = 10.000 × 0,02 × 3 = <b>R$ 600</b> → M = 10.600.<br>Composto: M = 10.000 × 1,02³ = 10.000 × 1,061208 = <b>R$ 10.612,08</b>.</div></section>
+<section class="c sec"><h3><span class="n">2</span>Taxas</h3>
+<ul><li><b>Proporcionais</b> (juros simples): 12% a.a. = 1% a.m. (divide ou multiplica).</li>
+<li><b>Equivalentes</b> (compostos): (1 + i<sub>a</sub>) = (1 + i<sub>m</sub>)¹². Ex.: 1% a.m. → (1,01)¹² − 1 ≈ <b>12,68% a.a.</b></li>
+<li><b>Nominal × efetiva:</b> "12% ao ano capitalizados mensalmente" é nominal; a efetiva é 1% a.m. → 12,68% a.a.</li>
+<li><b>Taxa real</b> (desconta a inflação): (1 + aparente) = (1 + real)(1 + inflação). Ex.: rendeu 10% com inflação de 4% → real = 1,10 ÷ 1,04 − 1 ≈ <b>5,77%</b>.</li></ul></section>
+<section class="c sec"><h3><span class="n">3</span>Descontos e atualização</h3>
+<table class="t"><tr><th>Desconto simples</th><th>Fórmula</th><th>Detalhe</th></tr>
+<tr><td><b>Comercial (por fora, bancário)</b></td><td>D = N · i · n</td><td>Calculado sobre o valor <b>nominal</b> (de face). É o maior.</td></tr>
+<tr><td><b>Racional (por dentro)</b></td><td>D = N · i · n ÷ (1 + i·n)</td><td>Calculado sobre o valor <b>atual</b>. É o menor.</td></tr></table>
+<div class="ex"><b>Exemplo:</b> título de R$ 5.000, 2 meses antes do vencimento, taxa 3% a.m.<br>Comercial: 5.000 × 0,03 × 2 = <b>R$ 300</b> (recebe 4.700). Racional: 300 ÷ 1,06 = <b>R$ 283,02</b> (recebe 4.716,98).</div></section>
+<section class="c sec"><h3><span class="n">4</span>Atualização de valores (5.3)</h3>
+<ul><li><b>Valor futuro</b> (levar para frente): FV = PV × (1 + i)ⁿ.</li><li><b>Valor presente</b> (trazer para hoje): PV = FV ÷ (1 + i)ⁿ.</li>
+<li><b>Correção monetária</b> por índice (IPCA, INPC, IGP-M, Selic): multiplique pelos fatores de cada período. Ex.: 0,5% e 0,4% → × 1,005 × 1,004.</li>
+<li>Com índice acumulado: valor atualizado = valor × (índice final ÷ índice inicial).</li></ul>
+<div class="ex"><b>Exemplo resolvido:</b> um prejuízo de R$ 20.000 em janeiro precisa ser atualizado por três meses de inflação: 0,5%, 0,4% e 0,6%.<br>Fator = 1,005 × 1,004 × 1,006 = 1,015074… → valor atualizado ≈ <b>R$ 20.301,48</b>.<br>Trazer R$ 11.025 de daqui a 2 meses para hoje a 5% a.m.: PV = 11.025 ÷ 1,05² = 11.025 ÷ 1,1025 = <b>R$ 10.000</b>.</div></section>
+<section class="c sec"><h3><span class="n">5</span>Percentuais (cai em quase toda prova)</h3>
+<ul><li>Aumentar x%: multiplique por (1 + x). Aumento de 15% → × 1,15.</li><li>Diminuir x%: multiplique por (1 − x). Desconto de 20% → × 0,80.</li>
+<li><b>Sucessivos:</b> multiplique os fatores. +10% e depois −10% → 1,10 × 0,90 = 0,99 → <b>queda de 1%</b>, não zero.</li>
+<li>Variação percentual = (novo − antigo) ÷ antigo.</li></ul>
+<div class="mac"><b>Macete:</b> percentual sucessivo nunca se soma: sempre multiplique os fatores.</div></section>`;
+T.banco=`
+<section class="c sec"><h3><span class="n">1</span>Como ler um extrato</h3>
+<p>Colunas típicas: <b>data</b>, <b>histórico</b> (descrição: PIX recebido, TED enviada, saque, tarifa), <b>documento</b>, <b>valor</b> e <b>saldo</b>. Atenção à <b>visão do banco</b>:</p>
+<table class="t"><tr><th>No extrato do cliente</th><th>Significa</th><th>Efeito no saldo</th></tr>
+<tr><td><b>C</b> (crédito) ou valor positivo</td><td>Entrada de dinheiro: depósito, PIX/TED recebidos, rendimento</td><td>Aumenta</td></tr>
+<tr><td><b>D</b> (débito) ou valor negativo</td><td>Saída: saque, pagamento, PIX/TED enviados, tarifas</td><td>Diminui</td></tr></table>
+<div class="warn"><b>Pegadinha clássica:</b> para o banco, o dinheiro do cliente é uma <b>dívida</b> (passivo). Por isso o banco "credita" sua conta quando o dinheiro entra. Na contabilidade da <b>empresa</b>, a conta Bancos é ativo e aumenta com <b>débito</b>.</div>
+<p><b>Saldo final = saldo inicial + créditos − débitos.</b> Saldo bloqueado/indisponível (depósito em cheque em compensação) ainda não pode ser usado.</p></section>
+<section class="c sec"><h3><span class="n">2</span>Operações</h3>
+<table class="t"><tr><th>Operação</th><th>Características</th></tr>
+<tr><td><b>PIX</b></td><td>Instantâneo (segundos), <b>24 horas, 7 dias</b>, inclusive feriados; usa chave (CPF/CNPJ, e-mail, celular, aleatória) ou dados da conta; regulado pelo Banco Central; tem MED (devolução em fraude) e limites noturnos.</td></tr>
+<tr><td><b>TED</b></td><td>Transferência entre bancos diferentes, <b>no mesmo dia</b>, em dias úteis e horário definido pelos bancos; sem valor mínimo.</td></tr>
+<tr><td>DOC</td><td>Foi <b>extinto em 2024</b>; podia cair como pegadinha.</td></tr>
+<tr><td>Depósito / saque</td><td>Em espécie, identificado ou não. Depósitos e saques altos em dinheiro vivo merecem atenção.</td></tr>
+<tr><td>Boleto / pagamento</td><td>Débito na conta pagadora; o destino é o beneficiário do boleto.</td></tr></table>
+<p><b>Origem e destino:</b> todo PIX/TED identifica <b>pagador</b> (nome, CPF/CNPJ, banco, agência, conta) e <b>recebedor</b>. No extrato, crédito → olhe a <b>origem</b>; débito → olhe o <b>destino</b>.</p>
+<div class="mac"><b>Macete:</b> PIX = Pronto, Inteiro, eXtra-horário (24/7). TED = Transferência em Expediente no Dia.</div></section>
+<section class="c sec"><h3><span class="n">3</span>Exemplo resolvido: lendo um extrato linha a linha</h3>
+<table class="t"><tr><th>Data</th><th>Histórico</th><th>C/D</th><th class="v">Valor</th><th class="v">Saldo</th></tr>
+<tr><td>01/10</td><td>Saldo anterior</td><td></td><td></td><td class="v">R$ 1.000</td></tr>
+<tr><td>05/10</td><td>PIX recebido de Marta S.</td><td>C</td><td class="v">+ R$ 500</td><td class="v">R$ 1.500</td></tr>
+<tr><td>07/10</td><td>Saque em caixa eletrônico</td><td>D</td><td class="v">− R$ 200</td><td class="v">R$ 1.300</td></tr>
+<tr><td>10/10</td><td>TED enviada a Beta Ltda</td><td>D</td><td class="v">− R$ 300</td><td class="v">R$ 1.000</td></tr>
+<tr><td>12/10</td><td>Tarifa de manutenção</td><td>D</td><td class="v">− R$ 30</td><td class="v">R$ 970</td></tr></table>
+<p><b>Passo a passo:</b> (1) some os créditos: 500; (2) some os débitos: 200 + 300 + 30 = 530; (3) saldo final = 1.000 + 500 − 530 = <b>R$ 970</b>, igual ao da última linha. Se não bater, há linha omitida ou sinal trocado.</p>
+<p><b>Origem e destino neste extrato:</b> o PIX de 05/10 tem <b>origem</b> em Marta; a TED de 10/10 tem <b>destino</b> na Beta Ltda; o saque e a tarifa não têm terceiro (destino é o próprio titular e o banco).</p>
+<div class="warn"><b>Atenção na prova:</b> a banca costuma dar o extrato "do ponto de vista do banco" (crédito = entrada) e perguntar o lançamento na <b>contabilidade da empresa</b> (Bancos é ativo: entrada = débito). Leia sempre de quem é o ponto de vista.</div></section>`;
+T.mov=`
+<section class="c sec"><h3><span class="n">1</span>O método do investigador (7.1 a 7.8)</h3>
+<ol><li><b>Organizar</b> (7.1): monte uma tabela única com data, valor, tipo (entrada/saída), origem e destino. Ordene por data.</li>
+<li><b>Conciliar</b> (7.2): confira se o que a pessoa/empresa declara bate com o extrato. Diferença = item a explicar.</li>
+<li><b>Padrões</b> (7.3): <b>recorrentes</b> (mesmo valor/pessoa em intervalos fixos), <b>fracionadas</b> (valor grande quebrado em vários pequenos, em pouco tempo), <b>concentradas</b> (muitos depósitos de várias origens para um só destino, ou o contrário).</li>
+<li><b>Entradas × saídas</b> (7.4): o dinheiro entra e sai quase igual no mesmo dia? Conta de passagem.</li>
+<li><b>Atípicas</b> (7.5): incompatíveis com a renda declarada, horários estranhos, terceiros sem ligação, valores redondos repetidos.</li>
+<li><b>Cruzar</b> (7.6): extratos de várias contas, dados de empresas (CNPJ, sócios), Receita, COAF.</li>
+<li><b>Demonstrativo</b> (7.7): resumo por período, por origem e por destino (quanto entrou de quem, quanto saiu para quem).</li>
+<li><b>Fluxo</b> (7.8): desenhe o caminho A → B → C e as relações entre as pessoas.</li></ol>
+<div class="ex"><b>Exemplo resolvido:</b> em 2 dias, a conta de João recebe 9 depósitos em espécie de R$ 4.900 em agências diferentes e, no dia seguinte, faz uma TED de R$ 44.000 para uma empresa recém-aberta.<br>Leitura: <b>fracionamento</b> (valores logo abaixo de um patamar, para não chamar atenção), <b>concentração</b> numa conta e <b>conta de passagem</b> (entra e sai). Típica etapa de <b>colocação/ocultação</b> da lavagem de dinheiro (Lei 9.613/98).</div>
+<h3 style="margin-top:12px">Demonstrativo simplificado (7.7): exemplo pronto</h3>
+<table class="t"><tr><th>Período: 01 a 31/10</th><th>Entradas</th><th>Saídas</th></tr>
+<tr><td>Salário (Empresa Alfa)</td><td>R$ 3.200</td><td></td></tr>
+<tr><td>Depósitos em espécie (6 depósitos, 5 agências)</td><td>R$ 29.350</td><td></td></tr>
+<tr><td>PIX de terceiros (Pedro R.)</td><td>R$ 2.000</td><td></td></tr>
+<tr><td>Beta Comércio Ltda (3 transferências)</td><td></td><td>R$ 30.500</td></tr>
+<tr><td>Ana (3 PIX de R$ 1.500)</td><td></td><td>R$ 4.500</td></tr>
+<tr><td>Despesas pessoais (aluguel)</td><td></td><td>R$ 850</td></tr>
+<tr><th>Total</th><th>R$ 34.550</th><th>R$ 35.850</th></tr></table>
+<p class="sm">Leitura: as entradas são cerca de <b>10,8 vezes a renda declarada</b>; 85% das saídas vão para um único destino. O demonstrativo responde sempre a três perguntas: quanto entrou, de quem, e para onde foi.</p>
+<h3>Cruzamento de informações (7.6): exemplo</h3>
+<div class="ex">Extrato de Carlos mostra TEDs para a <b>Beta Comércio Ltda</b>. Cruzando: o quadro societário (Receita Federal) mostra que a sócia da Beta é <b>Ana</b>, a irmã que recebe PIX mensais; a Beta foi aberta há 2 meses, sem empregados e com faturamento declarado incompatível. Conclusão: as duas linhas de saída levam à mesma pessoa, o que aponta possível interposição de terceiros ("laranja").</div>
+<div class="mac"><b>Fases da lavagem:</b> <b>C-O-I</b> = Colocação (põe o dinheiro no sistema) → Ocultação/estratificação (mistura em várias transações) → Integração (volta "limpo", como bem ou empresa).</div>
+<p class="sm muted">Referência útil: bancos comunicam ao COAF operações em espécie a partir de R$ 50 mil e qualquer operação suspeita, inclusive o fracionamento para fugir desse limite (Circular BCB 3.978/2020).</p></section>
+<section class="c sec"><h3><span class="n">2</span>Conciliação (7.2) passo a passo</h3>
+<p>Conciliar é <b>colocar lado a lado</b> o que foi declarado e o que o extrato mostra, e explicar cada diferença.</p>
+<div class="ex"><b>Exemplo resolvido:</b> um comerciante declara faturamento de <b>R$ 20.000</b> no mês. O extrato mostra créditos de R$ 31.000:<br>
+vendas no cartão R$ 14.000 + PIX de clientes R$ 6.000 + depósitos em espécie R$ 8.000 + transferência de terceiro R$ 3.000.<br>
+Vendas explicadas: 14.000 + 6.000 = 20.000 (bate com o declarado). <b>Diferença a explicar = 31.000 − 20.000 = R$ 11.000</b> (8.000 em espécie + 3.000 de terceiro).</div>
+<ol><li>Some as entradas do extrato por tipo.</li><li>Compare com o declarado (renda, faturamento, notas fiscais).</li><li>Separe o que está <b>explicado</b> do que <b>não está</b>.</li><li>Peça documentos só para a diferença (contrato, nota, recibo).</li></ol>
+<div class="mac"><b>Macete:</b> conciliação = <b>declarado × extrato</b>. Cruzamento = <b>fonte × outra fonte</b> (extrato × Receita, extrato × cadastro de empresas).</div></section>
+<section class="c sec"><h3><span class="n">3</span>Atípicas e inconsistências (7.5): lista de sinais</h3>
+<table class="t"><tr><th>Sinal</th><th>Por que chama atenção</th><th>Pergunta do investigador</th></tr>
+<tr><td>Renda declarada muito menor que o movimento</td><td>Incompatibilidade de capacidade financeira</td><td>De onde veio o dinheiro?</td></tr>
+<tr><td>Valores redondos e repetidos</td><td>Podem indicar acerto combinado, não venda real</td><td>Existe nota ou contrato?</td></tr>
+<tr><td>Vários valores logo abaixo de um limite (ex.: R$ 9.800)</td><td>Fracionamento para fugir do controle</td><td>Por que não foi um depósito só?</td></tr>
+<tr><td>Terceiros sem relação aparente</td><td>Possível interposição ("laranja")</td><td>Qual o vínculo com o titular?</td></tr>
+<tr><td>Entra e sai no mesmo dia, sem permanência</td><td>Conta de passagem</td><td>Qual o destino final?</td></tr>
+<tr><td>Horário ou local incomum (várias cidades em pouco tempo)</td><td>Uso por mais de uma pessoa</td><td>Quem operou a conta?</td></tr></table>
+<p class="sm"><b>Atípica</b> não prova crime: é um <b>indício</b> que pede explicação. A conclusão depende de documentos e de outras provas.</p></section>
+<section class="c sec"><h3><span class="n">4</span>Fluxo e relações entre transações (7.8)</h3>
+<p>Siga o dinheiro como num mapa: de <b>onde saiu</b>, <b>por onde passou</b> e <b>onde parou</b>.</p>
+<table class="t"><tr><th>Passo</th><th>Quem → quem</th><th>Valor</th><th>Leitura</th></tr>
+<tr><td>1</td><td>Vários depositantes → Conta de João</td><td>R$ 50.000</td><td>Concentração (muitas origens, um destino)</td></tr>
+<tr><td>2</td><td>João → Beta Ltda (mesmo dia)</td><td>R$ 48.000</td><td>Conta de passagem (repassou quase tudo)</td></tr>
+<tr><td>3</td><td>Beta Ltda → Ana (sócia)</td><td>R$ 40.000</td><td>Dinheiro chega a uma pessoa ligada à empresa</td></tr>
+<tr><td>4</td><td>Beta Ltda → Fornecedor</td><td>R$ 8.000</td><td>Parte aparece como despesa "normal" (disfarce)</td></tr></table>
+<p class="sm">Do passo 1 ao 2: entraram 50.000 e saíram 48.000; João ficou com 2.000 (4%), uma "comissão" típica de intermediário. O que importa para a prova é nomear o padrão (concentração, passagem, interposição) e o ponto onde o dinheiro volta ao beneficiário.</p>
+<div class="mac"><b>Macete:</b> para cada seta desenhada, escreva <b>quem, quanto, quando</b>. Se uma seta não tem explicação econômica, é ali que a investigação aprofunda.</div></section>`;
+T.extra=`
+<section class="c sec"><h3><span class="n">1</span>Perícia contábil</h3>
+<table class="t"><tr><th>Ponto</th><th>O que saber</th></tr>
+<tr><td>Quem faz</td><td>Contador com registro no CRC (perito). <b>Perito do juízo</b> é nomeado pelo juiz; <b>assistente técnico</b> é contratado pela parte.</td></tr>
+<tr><td>Documento</td><td>Perito do juízo → <b>laudo pericial</b>. Assistente técnico → <b>parecer técnico</b>.</td></tr>
+<tr><td>Tipos</td><td>Judicial, extrajudicial, semijudicial (ex.: inquérito, CPI) e arbitral.</td></tr>
+<tr><td>Normas</td><td>NBC TP 01 (perícia) e NBC PP 01 (perito).</td></tr></table>
+<h3 style="margin-top:12px">Ética e notas explicativas</h3>
+<ul><li><b>Código de Ética do contador</b> (NBC PG 01): zelo, competência, <b>sigilo profissional</b> (salvo dever legal ou ordem judicial), não assinar trabalho que não fez.</li>
+<li><b>Notas explicativas</b> fazem <b>parte das demonstrações</b> (Lei 6.404, art. 176, § 4º): explicam critérios, detalham valores e trazem informações que não cabem nos quadros.</li></ul></section>
+<section class="c sec"><h3><span class="n">2</span>Operações societárias</h3>
+<table class="t"><tr><th>Operação</th><th>O que acontece</th><th>Quem deixa de existir</th></tr>
+<tr><td><b>Incorporação</b> (art. 227)</td><td>A absorve B</td><td>Só B</td></tr>
+<tr><td><b>Fusão</b> (art. 228)</td><td>A + B formam C</td><td>A e B</td></tr>
+<tr><td><b>Cisão</b> (art. 229)</td><td>Transfere parcelas do patrimônio para outras</td><td>A cindida, só se a cisão for total</td></tr>
+<tr><td><b>Transformação</b> (art. 220)</td><td>Muda o tipo (Ltda → S.A.)</td><td>Ninguém</td></tr></table>
+<div class="mac"><b>Macete:</b> cisão = célula que se divide; fusão = fundir em algo novo; incorporação = engolir; transformação = trocar de roupa. Na cisão com extinção, quem recebeu as parcelas responde <b>solidariamente</b> pelas dívidas (art. 233).</div></section>`;
+/* ======================= QUESTÕES (resposta oculta) ======================= */
+const Q={
+conc:[["O objeto da contabilidade é:",["O lucro","O patrimônio","O caixa","Os impostos"],1,"O objeto é o <b>patrimônio</b>; o lucro é resultado, e informar é a finalidade."],
+["Ativo R$ 120.000 e passivo R$ 150.000. A situação líquida é:",["Positiva de R$ 30.000","Nula","Passivo a descoberto de R$ 30.000","Ativa de R$ 270.000"],2,"PL = 120.000 − 150.000 = −30.000 → <b>passivo a descoberto</b>."],
+["Qual conta é do patrimônio líquido?",["Capital social","Salários a pagar","Clientes","Despesa de aluguel"],0,"Capital social é PL. Salários a pagar é passivo; clientes é ativo; despesa é resultado."]],
+contas:[["Compra de mercadorias à vista é um fato:",["Modificativo aumentativo","Permutativo","Misto diminutivo","Modificativo diminutivo"],1,"Troca caixa por estoque; o PL não muda → <b>permutativo</b>."],
+["Gasto com matéria-prima de uma fábrica é classificado como:",["Despesa","Perda","Custo","Receita"],2,"Gasto para produzir = <b>custo</b>."],
+["Ao fim do exercício, as contas de resultado:",["São transferidas para o ativo","São encerradas (zeradas) na apuração do resultado","Continuam com saldo","Viram passivo"],1,"Receitas e despesas são <b>encerradas</b>; o resultado vai para o PL."]],
+esc:[["Recebimento de R$ 5.000 de cliente por PIX:",["D Clientes / C Bancos","D Bancos / C Receita","D Bancos / C Clientes","D Receita / C Clientes"],2,"Bancos (ativo) aumenta: débito. Clientes (ativo) diminui: crédito."],
+["Livro obrigatório, em ordem cronológica:",["Razão","Caixa","Diário","Balancete"],2,"<b>Diário</b>. Balancete nem é livro."],
+["O balancete fecha mesmo quando:",["Falta o débito de um lançamento","Um lançamento inteiro foi omitido","O débito é maior que o crédito","Soma errada em uma coluna"],1,"Omissão total mantém débitos = créditos; o balancete <b>não</b> acusa."]],
+dem:[["EI 8.000; compras 30.000; EF 12.000. O CMV é:",["26.000","50.000","34.000","22.000"],0,"CMV = 8.000 + 30.000 − 12.000 = <b>26.000</b>."],
+["Pelo regime de competência, o salário de dezembro pago em 5 de janeiro é despesa de:",["Janeiro","Dezembro","Metade em cada mês","Nenhum dos dois"],1,"Competência registra quando o fato ocorre: <b>dezembro</b>."],
+["AC 60.000; estoques 20.000; PC 40.000. A liquidez seca é:",["1,5","0,5","1,0","2,0"],2,"(60.000 − 20.000) ÷ 40.000 = <b>1,0</b>."]],
+mf:[["Para trazer um valor futuro a valor presente com juros compostos, você:",["Multiplica por (1 + i)ⁿ","Divide por (1 + i)ⁿ","Soma i·n","Subtrai i"],1,"PV = FV ÷ (1 + i)ⁿ: <b>divide</b>."],["R$ 2.000 a juros simples de 3% a.m. por 5 meses geram juros de:",["R$ 300","R$ 318,55","R$ 3.000","R$ 150"],0,"J = 2.000 × 0,03 × 5 = <b>R$ 300</b>."],
+["Um produto sobe 20% e depois cai 20%. Em relação ao preço inicial:",["Ficou igual","Caiu 4%","Subiu 4%","Caiu 2%"],1,"1,20 × 0,80 = 0,96 → <b>queda de 4%</b>."],
+["Título de R$ 10.000 descontado 3 meses antes, desconto comercial simples de 2% a.m. O valor recebido é:",["R$ 9.400","R$ 9.433,96","R$ 9.600","R$ 9.800"],0,"D = 10.000 × 0,02 × 3 = 600 → recebe <b>R$ 9.400</b>."]],
+banco:[["No extrato do cliente, um PIX recebido aparece como:",["Débito","Crédito","Estorno","Tarifa"],1,"Entrada de dinheiro = <b>crédito</b> no extrato."],
+["Operação disponível 24 horas, todos os dias, com liquidação em segundos:",["TED","DOC","PIX","Boleto"],2,"<b>PIX</b>."],
+["Saldo inicial R$ 1.200; créditos R$ 3.500; débitos R$ 4.100. Saldo final:",["R$ 600","R$ 8.800","−R$ 600","R$ 1.800"],0,"1.200 + 3.500 − 4.100 = <b>R$ 600</b>."],
+["Saldo inicial R$ 2.000; PIX recebido R$ 700; saque R$ 300; tarifa R$ 40. Saldo final:",["R$ 2.360","R$ 3.040","R$ 1.640","R$ 2.700"],0,"2.000 + 700 − 300 − 40 = <b>R$ 2.360</b>."],
+["Para o banco, o dinheiro depositado pelo cliente é:",["Ativo do banco","Passivo do banco (dívida com o cliente)","Receita do banco","Patrimônio líquido do banco"],1,"O banco <b>deve</b> esse valor ao cliente: é <b>passivo</b>. Por isso ele \"credita\" a conta quando o dinheiro entra."]],
+mov:[["Vários depósitos de R$ 9.800 no mesmo dia, em agências diferentes, para a mesma conta, indicam:",["Transferência recorrente normal","Fracionamento","Conciliação","Regime de caixa"],1,"Valor grande quebrado em pequenos em pouco tempo = <b>fracionamento</b>."],
+["Conta que recebe e repassa quase todo o valor no mesmo dia é chamada de:",["Conta poupança","Conta de passagem","Conta de resultado","Conta redutora"],1,"<b>Conta de passagem</b>, sinal de ocultação."],
+["Ao montar um demonstrativo simplificado, a informação essencial é:",["Apenas o saldo final","Quanto entrou, de quem e para onde foi","Somente as tarifas","O nome do gerente"],1,"Demonstrativo = <b>entradas por origem e saídas por destino</b> no período."],
+["Comparar o que foi declarado com o que aparece no extrato é:",["Cruzamento de dados","Conciliação","Escrituração","Amortização"],1,"<b>Conciliação</b> (item 7.2). Cruzamento junta fontes diferentes."],
+["Declarado: R$ 20.000. Créditos no extrato: R$ 31.000. A diferença a explicar é:",["R$ 11.000","R$ 51.000","R$ 9.000","R$ 20.000"],0,"31.000 − 20.000 = <b>R$ 11.000</b> a justificar."],
+["Entram R$ 50.000 e, no mesmo dia, saem R$ 48.000 para outra conta. O padrão mais provável é:",["Pagamento de salários","Conta de passagem","Juros compostos","Depreciação"],1,"Entra e sai quase igual no mesmo dia: <b>conta de passagem</b> (itens 7.4 e 7.8)."]],
+extra:[["O documento elaborado pelo perito nomeado pelo juiz é:",["Parecer técnico","Laudo pericial","Nota explicativa","Relatório de auditoria"],1,"Perito do juízo → <b>laudo</b>; assistente técnico → parecer."],
+["Duas sociedades se unem para formar uma nova, e ambas se extinguem:",["Incorporação","Cisão","Fusão","Transformação"],2,"<b>Fusão</b>."],
+["As notas explicativas:",["São opcionais","Fazem parte das demonstrações contábeis","Substituem o balanço","Só existem em empresas públicas"],1,"Integram as demonstrações (Lei 6.404, art. 176, § 4º)."]]
+};
+function quiz(id){return `<section class="c sec"><h3><span class="n">✓</span>Questões no estilo IDECAN</h3><p class="sm muted" style="margin:0 0 6px">Escolha uma alternativa: a resposta só aparece depois.</p>${Q[id].map((q,k)=>`<div class="qz" data-m="${id}" data-k="${k}" style="margin:12px 0"><b>${k+1}. ${q[0]}</b><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${"ABCD"[j]}) ${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</section>`}
+document.addEventListener("click",e=>{const tb=e.target.closest("[data-train]");if(tb){try{parent.postMessage({ncGo:"/dashboard/estudo-pc-acre?area=contabilidade&topic="+tb.dataset.train},"*")}catch(x){}return}const b=e.target.closest(".opt");if(!b)return;const w=b.closest(".qz");if(w.dataset.done)return;w.dataset.done=1;const q=Q[w.dataset.m][+w.dataset.k],j=+b.dataset.j;w.querySelectorAll(".opt").forEach((x,k)=>{if(k===q[2])x.classList.add("r");else if(k===j)x.classList.add("w")});w.querySelector(".fb").innerHTML=(j===q[2]?'<b style="color:var(--ok)">Correto.</b> ':'<b style="color:var(--bad)">Resposta: '+"ABCD"[q[2]]+'.</b> ')+q[3]});
+/* ======================= LABORATÓRIOS ======================= */
+const L={};
+L.labPat=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Monte o balanço: classifique cada item</h3><p class="sm muted" style="margin:0">Toque num item e depois no grupo. Para tirar um item do grupo, toque nele (↩). Quando terminar, clique em <b>Verificar</b>.</p>
+<div class="chips" id="patItems"></div><div class="bins" id="patBins"></div><div class="row"><button class="btn p" id="patChk">Verificar</button><button class="btn" id="patUndo">Desfazer último</button><button class="btn" id="patRst">Recomeçar</button></div><div class="out" id="patOut"></div></section>`;
+const PAT=[["Caixa",8000,"A"],["Estoque de mercadorias",22000,"A"],["Clientes (a receber)",15000,"A"],["Veículos",45000,"A"],["Fornecedores",26000,"P"],["Salários a pagar",7000,"P"],["Empréstimo bancário",30000,"P"],["Capital social",20000,"L"],["Software (marca)",5000,"A"],["Impostos a recolher",4000,"P"],["Reserva de lucros",8000,"L"]];
+function initPat(){let sel=null,placed={},hist=[],chk=false;const items=$("#patItems"),bins=$("#patBins");
+const G=[["A","Ativo (bens e direitos)"],["P","Passivo (obrigações)"],["L","Patrimônio líquido"]],GN={A:"Ativo",P:"Passivo",L:"Patrimônio líquido"};
+const draw=()=>{const left=PAT.map((p,i)=>placed[i]?"":`<button class="chip ${sel===i?"sel":""}" data-i="${i}">${p[0]} · ${fm(p[1])}</button>`).join("");items.innerHTML=left||'<span class="sm muted">Todos os itens foram colocados. Clique em <b>Verificar</b>.</span>';
+bins.innerHTML=G.map(([g,n])=>`<div class="bin" data-g="${g}"><b>${n}</b>${PAT.map((p,i)=>placed[i]===g?`<button class="chip ${chk?(p[2]===g?"ok":"bad"):""}" data-back="${i}" title="Clique para tirar daqui">${p[0]}${chk?(p[2]===g?" ✓":" ✗"):" ↩"}</button>`:"").join("")}</div>`).join("");
+const sum=g=>PAT.reduce((s,p,i)=>s+(placed[i]===g?p[1]:0),0),A=sum("A"),P=sum("P");let h=`Ativo <b>${fm(A)}</b> · Passivo <b>${fm(P)}</b> · PL pela equação (A − P) = <b>${fm(A-P)}</b>`;
+if(chk){const n=Object.keys(placed).length,ok=Object.keys(placed).filter(i=>PAT[i][2]===placed[i]).length,wr=Object.keys(placed).filter(i=>PAT[i][2]!==placed[i]);h+=`<br><b>${ok} de ${n}</b> itens no lugar certo${n<PAT.length?` (faltam ${PAT.length-n} para colocar)`:""}.`+(wr.length?`<br>${wr.map(i=>`<span style="color:var(--bad)">✗ ${PAT[i][0]}</span> é <b>${GN[PAT[i][2]]}</b>${PAT[i][2]==="P"?" (é uma dívida)":PAT[i][2]==="L"?" (é dos sócios)":" (é bem ou direito)"}`).join("<br>")}<br>Clique nos itens marcados com ✗ para tirá-los e coloque de novo.`:"")+(ok===PAT.length?`<br><span class="score">Tudo certo! A = P + PL: ${fm(A)} = ${fm(P)} + ${fm(sum("L"))}. Situação líquida ${A>P?"positiva":"negativa"}.</span>`:"")}
+$("#patOut").innerHTML=h};
+items.onclick=e=>{const b=e.target.closest(".chip");if(b){sel=+b.dataset.i;draw()}};
+bins.onclick=e=>{const bk=e.target.closest("[data-back]");if(bk){delete placed[bk.dataset.back];chk=false;draw();return}const b=e.target.closest(".bin");if(!b||sel===null)return;placed[sel]=b.dataset.g;hist.push(sel);sel=null;chk=false;draw()};
+$("#patChk").onclick=()=>{chk=true;draw()};$("#patUndo").onclick=()=>{while(hist.length){const i=hist.pop();if(placed[i]!==undefined){delete placed[i];break}}chk=false;draw()};$("#patRst").onclick=()=>{placed={};hist=[];sel=null;chk=false;draw()};draw()}
+L.labFatos=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Classifique o fato contábil</h3><p class="sm muted" style="margin:0">Leia o fato e escolha. Ao errar, veja por quê.</p><div id="fatoBox"></div></section>`;
+const FAT=[["Compra de estoque a prazo","P","Troca entre ativo (estoque) e passivo (fornecedores); PL igual."],["Pagamento de aluguel do mês","D","Despesa: o PL diminui, e não há outra troca."],["Recebimento de juros de aplicação","A","Receita: o PL aumenta."],["Venda de mercadoria por mais do que custou","MA","Sai estoque (troca) e há lucro (receita) → misto aumentativo."],["Pagamento de duplicata com juros","MD","Baixa a dívida (troca) e paga juros (despesa) → misto diminutivo."],["Depósito do caixa no banco","P","Só troca caixa por bancos."],["Recebimento de duplicata com desconto concedido","MD","Baixa clientes (troca) e concede desconto (despesa) → misto diminutivo."],["Prestação de serviço recebida à vista","A","Receita sem baixa de outro ativo → modificativo aumentativo."],["Constituição de provisão para devedores duvidosos (PDD)","D","Despesa de PDD reduz o PL e a conta redutora diminui clientes; não há troca entre ativo e passivo → diminutivo."],["Desconto de duplicata no banco (duplicatas descontadas)","MD","Entra dinheiro no banco (troca) e há despesa de desconto que reduz o PL → misto diminutivo."]];
+const FN={P:"Permutativo",A:"Modificativo aumentativo",D:"Modificativo diminutivo",MA:"Misto aumentativo",MD:"Misto diminutivo"};
+function initFatos(){let k=0,ok=0;const draw=()=>{if(k>=FAT.length){$("#fatoBox").innerHTML=`<div class="out">Você acertou <b>${ok} de ${FAT.length}</b>. <button class="btn" id="fr">Refazer</button></div>`;$("#fr").onclick=()=>{k=0;ok=0;draw()};return}
+const f=FAT[k];$("#fatoBox").innerHTML=`<div class="out"><b>${k+1}/${FAT.length}:</b> ${f[0]}</div><div class="row">${Object.keys(FN).map(c=>`<button class="btn" data-c="${c}">${FN[c]}</button>`).join("")}</div><div class="fb" id="ff"></div>`;
+$("#fatoBox").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const r=b.dataset.c===f[1];if(r)ok++;$("#ff").innerHTML=(r?'<b style="color:var(--ok)">Certo!</b> ':'<b style="color:var(--bad)">Era '+FN[f[1]]+'.</b> ')+f[2]+' <button class="btn p" id="fn">Próximo</button>';$("#fatoBox").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);$("#fn").onclick=()=>{k++;draw()}})};draw()}
+L.labLanc=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Faça o lançamento e veja os razonetes</h3><p class="sm muted" style="margin:0">Escolha a conta de débito e a de crédito. Se acertar, o lançamento entra no Razão e no balancete.</p><div id="lcBox"></div><div class="row"><button class="btn" id="lundo">Desfazer último lançamento</button></div><div class="tw" id="raz" style="margin-top:10px"></div><div class="out" id="bal"></div></section>`;
+const ACC=["Caixa","Bancos","Estoque","Clientes","Veículos","Fornecedores","Empréstimos","Capital social","Receita de vendas","Despesa de aluguel","Despesa de salários"];
+const LC=[["Sócios depositam R$ 50.000 no banco como capital",50000,"Bancos","Capital social"],["Compra de estoque a prazo, R$ 12.000",12000,"Estoque","Fornecedores"],["Venda a prazo, R$ 18.000",18000,"Clientes","Receita de vendas"],["Pagamento de aluguel por PIX, R$ 3.000",3000,"Despesa de aluguel","Bancos"],["Pagamento de parte dos fornecedores, R$ 7.000, por TED",7000,"Fornecedores","Bancos"],["Recebimento de clientes em dinheiro, R$ 10.000",10000,"Caixa","Clientes"],["Empréstimo bancário creditado na conta, R$ 20.000",20000,"Bancos","Empréstimos"],["Pagamento de salários em dinheiro, R$ 4.000",4000,"Despesa de salários","Caixa"]];
+const NAT={Caixa:"D",Bancos:"D",Estoque:"D",Clientes:"D",Veículos:"D","Despesa de aluguel":"D","Despesa de salários":"D",Fornecedores:"C",Empréstimos:"C","Capital social":"C","Receita de vendas":"C"};
+function initLanc(){let k=0,R={},H=[];const draw=()=>{const box=$("#lcBox");if(k<LC.length){const f=LC[k];box.innerHTML=`<div class="out"><b>Fato ${k+1}/${LC.length}:</b> ${f[0]}</div><div class="row"><label class="f">Débito (D)<select id="ld"><option value="">escolha…</option>${ACC.map(a=>`<option>${a}</option>`).join("")}</select></label><label class="f">Crédito (C)<select id="lc"><option value="">escolha…</option>${ACC.map(a=>`<option>${a}</option>`).join("")}</select></label><button class="btn p" id="lgo">Lançar</button></div><div class="fb" id="lfb"></div>`;
+$("#lgo").onclick=()=>{const d=$("#ld").value,c=$("#lc").value;if(d===f[2]&&c===f[3]){(R[d]=R[d]||{d:[],c:[]}).d.push(f[1]);(R[c]=R[c]||{d:[],c:[]}).c.push(f[1]);H.push([d,c]);k++;draw()}else $("#lfb").innerHTML=`<b style="color:var(--bad)">Ainda não.</b> Dica: ${f[2]} ${NAT[f[2]]==="D"?"aumenta":"diminui"} → débito; ${f[3]} ${NAT[f[3]]==="C"?"aumenta":"diminui"} → crédito. <button class="btn" id="lsh">Mostrar</button>`,$("#lsh")&&($("#lsh").onclick=()=>{$("#ld").value=f[2];$("#lc").value=f[3]})}}else box.innerHTML=`<div class="out"><span class="score">Todos os lançamentos feitos!</span> <button class="btn" id="lr">Recomeçar</button></div>`,$("#lr").onclick=()=>{k=0;R={};H=[];draw()};
+$("#raz").innerHTML=Object.keys(R).map(a=>{const D=R[a].d.reduce((s,v)=>s+v,0),C=R[a].c.reduce((s,v)=>s+v,0),sd=D-C;return `<div><h4>${a}</h4><div class="tc"><div>${R[a].d.map(v=>fm(v)).join("<br>")||"&nbsp;"}</div><div>${R[a].c.map(v=>fm(v)).join("<br>")||"&nbsp;"}</div></div><div class="sm" style="text-align:center;margin-top:4px">Saldo ${sd>=0?"devedor":"credor"} <b>${fm(Math.abs(sd))}</b></div></div>`}).join("");
+$("#lundo").onclick=()=>{const l=H.pop();if(!l)return;R[l[0]].d.pop();R[l[1]].c.pop();[l[0],l[1]].forEach(a=>{if(!R[a].d.length&&!R[a].c.length)delete R[a]});k--;draw()};$("#lundo").disabled=!H.length;let TD=0,TC=0;Object.keys(R).forEach(a=>{const s=R[a].d.reduce((x,v)=>x+v,0)-R[a].c.reduce((x,v)=>x+v,0);if(s>=0)TD+=s;else TC-=s});$("#bal").innerHTML=Object.keys(R).length?`<b>Balancete:</b> saldos devedores ${fm(TD)} · saldos credores ${fm(TC)} ${TD===TC?'<span class="score">→ fechou</span>':""}`:"Os razonetes aparecem aqui."};draw()}
+L.labDRE=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Monte a DRE e veja os índices</h3><p class="sm muted" style="margin:0">Mude os números: a DRE e a leitura se recalculam.</p>
+<div class="row">${[["rb","Receita bruta",200000],["ded","Deduções/impostos s/ vendas",30000],["ei","Estoque inicial",20000],["co","Compras",100000],["ef","Estoque final",25000],["dv","Despesas com vendas",15000],["da","Despesas administrativas",20000],["df","Despesas financeiras",5000],["ir","IR e CSLL (%)",34]].map(([i,n,v])=>`<label class="f">${n}<input type="number" id="${i}" value="${v}"></label>`).join("")}</div>
+<div class="grid2"><div class="dre" id="dreOut"></div><div><div class="row"><label class="f">Ativo circulante<input type="number" id="ac" value="90000"></label><label class="f">Estoques<input type="number" id="es" value="25000"></label><label class="f">Passivo circulante<input type="number" id="pcc" value="60000"></label></div><div class="out" id="idx"></div>
+<div class="out"><b>Caixa × competência:</b> vendeu R$ <input type="number" id="vv" value="30000" style="width:100px"> em dezembro e recebeu em janeiro.<div id="cc"></div></div></div></div></section>`;
+function initDRE(){const g=i=>+($("#"+i).value)||0,run=()=>{const RL=g("rb")-g("ded"),CMV=g("ei")+g("co")-g("ef"),LB=RL-CMV,RO=LB-g("dv")-g("da")-g("df"),IR=RO>0?RO*g("ir")/100:0,LL=RO-IR;
+$("#dreOut").innerHTML=[["Receita bruta",g("rb")],["(−) Deduções",-g("ded")],["= Receita líquida",RL,1],["(−) CMV (EI + C − EF)",-CMV],["= Lucro bruto",LB,1],["(−) Despesas com vendas",-g("dv")],["(−) Despesas administrativas",-g("da")],["(−) Despesas financeiras",-g("df")],["= Resultado antes do IR/CSLL",RO,1],["(−) IR e CSLL",-IR],["= Lucro líquido",LL,1]].map(([n,v,t])=>`<div class="${t?"t":""}"><span>${n}</span><span style="color:${v<0?"var(--bad)":"inherit"}">${fm(v)}</span></div>`).join("")+`<div><span>Margem bruta · líquida</span><span>${RL?pc(LB/RL):"–"} · ${RL?pc(LL/RL):"–"}</span></div>`;
+const lc=g("pcc")?g("ac")/g("pcc"):0,ls=g("pcc")?(g("ac")-g("es"))/g("pcc"):0;$("#idx").innerHTML=`Liquidez corrente <b>${lc.toFixed(2).replace(".",",")}</b> ${lc>=1?"(paga as dívidas de curto prazo)":"(falta folga no curto prazo)"}<br>Liquidez seca <b>${ls.toFixed(2).replace(".",",")}</b> ${ls>=1?"(paga mesmo sem vender estoque)":"(depende de vender estoque)"}`;
+$("#cc").innerHTML=`Competência: receita de <b>dezembro</b> ${fm(g("vv"))}. Caixa: receita de <b>janeiro</b> ${fm(g("vv"))}.`};document.querySelectorAll("#m-dem input").forEach(i=>i.oninput=run);run()}
+L.labMF=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Simples × composto, descontos e percentuais</h3>
+<div class="row"><label class="f">Capital (R$)<input type="number" id="mc" value="10000"></label><label class="f">Taxa (% por período)<input type="number" id="mi" value="5" step="0.1"></label><label class="f">Períodos<input type="number" id="mn" value="8"></label></div>
+<div class="out" id="mo"></div><div class="bars" id="mb"></div><div class="leg"><span><i style="background:var(--gold)"></i>Simples</span><span><i style="background:var(--acc)"></i>Composto</span></div>
+<div class="grid2" style="margin-top:12px"><div class="out"><b>Desconto de título</b><div class="row"><label class="f">Valor nominal<input type="number" id="dn" value="5000"></label><label class="f">Taxa % a.m.<input type="number" id="di" value="3"></label><label class="f">Meses<input type="number" id="dt" value="2"></label></div><div id="do"></div></div>
+<div class="out"><b>Percentuais sucessivos</b><div class="row"><label class="f">1ª variação %<input type="number" id="p1" value="20"></label><label class="f">2ª variação %<input type="number" id="p2" value="-20"></label></div><div id="po"></div><div class="row" style="margin-top:6px"><label class="f">Taxa mensal %<input type="number" id="te" value="1"></label></div><div id="to"></div></div></div></section>`;
+function initMF(){const g=i=>+($("#"+i).value)||0,run=()=>{const C=g("mc"),i=g("mi")/100,n=Math.max(0,Math.min(36,Math.round(g("mn"))));const S=C*(1+i*n),M=C*Math.pow(1+i,n);
+$("#mo").innerHTML=`Simples: M = C(1 + i·n) = <b>${fm(S)}</b> (juros ${fm(S-C)}) · Composto: M = C(1 + i)ⁿ = <b>${fm(M)}</b> (juros ${fm(M-C)}) · Diferença <b>${fm(M-S)}</b>`;
+let h="",mx=Math.max(M,S,1);for(let k=0;k<=n;k++){const s=C*(1+i*k),m=C*Math.pow(1+i,k);h+=`<div title="período ${k}"><span style="display:flex;gap:2px;width:100%;align-items:flex-end;height:110px"><i style="height:${s/mx*100}%;background:var(--gold)"></i><i style="height:${m/mx*100}%;background:var(--acc)"></i></span>${k}</div>`}$("#mb").innerHTML=h;
+const N=g("dn"),di=g("di")/100,dt=g("dt"),Dc=N*di*dt,Dr=Dc/(1+di*dt);$("#do").innerHTML=`Comercial (por fora): desconto <b>${fm(Dc)}</b>, recebe ${fm(N-Dc)}<br>Racional (por dentro): desconto <b>${fm(Dr)}</b>, recebe ${fm(N-Dr)}`;
+const f=(1+g("p1")/100)*(1+g("p2")/100);$("#po").innerHTML=`Fatores: ${(1+g("p1")/100).toFixed(2)} × ${(1+g("p2")/100).toFixed(2)} = <b>${f.toFixed(4)}</b> → variação total <b>${pc(f-1)}</b>`;
+const te=g("te")/100;$("#to").innerHTML=`Proporcional ao ano (simples): <b>${pc(te*12)}</b> · Equivalente ao ano (composta): <b>${pc(Math.pow(1+te,12)-1)}</b>`};document.querySelectorAll("#m-mf input").forEach(x=>x.oninput=run);run()}
+L.labExt=()=>`<section class="c lab"><span class="k">Laboratório</span><h3>Leia o extrato e calcule o saldo</h3><p class="sm muted" style="margin:0">Marque se cada linha é crédito (C) ou débito (D). O saldo de cada linha aparece quando você acerta.</p><div style="overflow-x:auto"><table class="tt" id="ext"></table></div><div class="out" id="exo"></div></section>`;
+const EXT=[["01/11","Saldo anterior","",0,1500],["02/11","PIX RECEBIDO · MARIA S. · CPF ***.123.***-**",2500,"C"],["03/11","PAGTO BOLETO · ENERGIA",-320,"D"],["05/11","TED ENVIADA · LOJA X LTDA · CNPJ 12.***",-1800,"D"],["06/11","DEP. ESPÉCIE · AG 1234",900,"C"],["06/11","TARIFA PACOTE",-35,"D"],["08/11","SAQUE CAIXA 24H",-600,"D"],["10/11","PIX RECEBIDO · EMPRESA Y",1200,"C"]];
+function initExt(){const st={};const draw=()=>{let sal=EXT[0][4],h=`<tr><th>Data</th><th>Histórico</th><th class="v">Valor</th><th>Tipo</th><th class="v">Saldo</th></tr><tr><td>${EXT[0][0]}</td><td>${EXT[0][1]}</td><td></td><td></td><td class="v">${fm(sal)}</td></tr>`,all=true;
+EXT.slice(1).forEach((r,k)=>{const ok=st[k]===r[3];if(ok)sal+=r[2];else all=false;h+=`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="v">${fm(Math.abs(r[2]))}</td><td>${ok?`<span class="${r[3]==="C"?"cr":"db"}">${r[3]}</span>`:`<button class="btn" data-k="${k}" data-t="C">C</button> <button class="btn" data-k="${k}" data-t="D">D</button>`}</td><td class="v">${ok?fm(sal):"?"}</td></tr>`});
+$("#ext").innerHTML=h;const cr=EXT.slice(1).filter(r=>r[2]>0).reduce((s,r)=>s+r[2],0),db=EXT.slice(1).filter(r=>r[2]<0).reduce((s,r)=>s-r[2],0);$("#exo").innerHTML=all?`Saldo final = 1.500 + créditos ${fm(cr)} − débitos ${fm(db)} = <b>${fm(1500+cr-db)}</b>. Origens de recursos: Maria S., depósito em espécie, Empresa Y. Destinos: concessionária de energia, Loja X Ltda, saque.`:"Classifique todas as linhas."};
+$("#ext").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const r=EXT[+b.dataset.k+1];if(b.dataset.t===r[3]){st[b.dataset.k]=r[3];draw()}else{b.classList.add("no");b.style.borderColor="var(--bad)";$("#exo").innerHTML=`<b style="color:var(--bad)">Errado:</b> "${r[1]}" ${r[3]==="C"?"é entrada de dinheiro: crédito (C).":"é saída de dinheiro: débito (D)."} Tente de novo.`}};draw()}
+L.labMov=()=>`<section class="c lab"><span class="k">Laboratório do investigador</span><h3>Analise a conta de Carlos (renda declarada: R$ 3.200/mês)</h3><p class="sm muted" style="margin:0">Use os filtros para achar padrões. Depois responda o diagnóstico.</p>
+<div class="row"><button class="btn" data-f="all">Tudo por data</button><button class="btn" data-f="frac">Fracionadas</button><button class="btn" data-f="rec">Recorrentes</button><button class="btn" data-f="conc">Concentração por origem/destino</button><button class="btn" data-f="pass">Entra e sai no mesmo dia</button></div>
+<div style="overflow-x:auto"><table class="tt" id="mvT"></table></div><div class="out" id="mvO"></div>
+<div class="out"><b>Diagnóstico:</b> marque o que você encontrou.<div class="row">${[["frac","Fracionamento"],["rec","Transferências recorrentes"],["pass","Conta de passagem"],["inc","Movimentação incompatível com a renda"],["sal","Salário normal"]].map(([v,n])=>`<label class="sm"><input type="checkbox" value="${v}"> ${n}</label>`).join("")}<button class="btn p" id="mvC">Conferir</button></div><div id="mvR"></div></div></section>`;
+const MV=[["01/10","C",3200,"Empresa Alfa (salário)"],["03/10","C",4900,"Depósito em espécie · Ag 0101"],["03/10","C",4800,"Depósito em espécie · Ag 0220"],["03/10","C",4950,"Depósito em espécie · Ag 0315"],["03/10","C",4900,"Depósito em espécie · Ag 0101"],["03/10","D",19000,"TED → Beta Comércio Ltda (aberta há 2 meses)"],["05/10","D",1500,"PIX → Ana (irmã)"],["10/10","C",2000,"PIX ← Pedro R."],["10/10","D",2000,"PIX → Beta Comércio Ltda"],["15/10","D",1500,"PIX → Ana (irmã)"],["17/10","C",4900,"Depósito em espécie · Ag 0401"],["17/10","C",4900,"Depósito em espécie · Ag 0118"],["17/10","D",9500,"TED → Beta Comércio Ltda"],["25/10","D",1500,"PIX → Ana (irmã)"],["28/10","D",850,"Boleto · aluguel"]];
+function initMov(){const T=$("#mvT"),O=$("#mvO");const show=(f)=>{let rows=MV.map((r,i)=>({r,i})),fl=new Set(),fl2=new Set(),msg="";
+if(f==="frac"){rows.forEach(o=>{if(o.r[3].includes("espécie")&&o.r[2]>=4500&&o.r[2]<5000)fl.add(o.i)});msg=`<b>${fl.size} depósitos em espécie entre R$ 4.500 e R$ 4.999</b>, em agências diferentes e no mesmo dia: valor alto quebrado em partes. Total ${fm([...fl].reduce((s,i)=>s+MV[i][2],0))}.`}
+if(f==="rec"){rows.forEach(o=>{if(o.r[3].includes("Ana"))fl2.add(o.i)});msg=`PIX de <b>R$ 1.500 para Ana nos dias 5, 15 e 25</b>: recorrente. Sozinho não é crime, mas precisa de explicação (mesada? divisão de dinheiro?).`}
+if(f==="conc"){const by={};MV.forEach(r=>{const k=r[3].split(" (")[0].replace(/ · Ag \d+/,"");by[k]=(by[k]||0)+(r[1]==="C"?r[2]:-r[2])});msg="<b>Saldo por origem/destino:</b><br>"+Object.entries(by).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([k,v])=>`${k}: ${v>=0?'<span class="cr">+':'<span class="db">−'}${fm(Math.abs(v))}</span>`).join("<br>")+"<br>Destino concentrado: <b>Beta Comércio Ltda</b>."}
+if(f==="pass"){const days={};MV.forEach((r,i)=>{(days[r[0]]=days[r[0]]||[]).push(i)});Object.values(days).forEach(ix=>{const c=ix.filter(i=>MV[i][1]==="C").reduce((s,i)=>s+MV[i][2],0),d=ix.filter(i=>MV[i][1]==="D").reduce((s,i)=>s+MV[i][2],0);if(c&&d&&d/c>.8)ix.forEach(i=>fl.add(i))});msg="Dias em que <b>mais de 80% do que entrou saiu no mesmo dia</b> (03/10, 10/10 e 17/10): conta de passagem."}
+const tc=MV.filter(r=>r[1]==="C").reduce((s,r)=>s+r[2],0);
+T.innerHTML=`<tr><th>Data</th><th>Tipo</th><th class="v">Valor</th><th>Origem / destino</th></tr>`+rows.map(o=>`<tr class="${fl.has(o.i)?"flag":fl2.has(o.i)?"flag2":""}"><td>${o.r[0]}</td><td class="${o.r[1]==="C"?"cr":"db"}">${o.r[1]==="C"?"Entrada":"Saída"}</td><td class="v">${fm(o.r[2])}</td><td>${o.r[3]}</td></tr>`).join("");
+O.innerHTML=msg||`Entradas no mês: <b>${fm(tc)}</b>, cerca de <b>${(tc/3200).toFixed(1).replace(".",",")} vezes</b> a renda declarada. Use os filtros acima.`};
+document.querySelectorAll("#m-mov [data-f]").forEach(b=>b.onclick=()=>show(b.dataset.f));show("all");
+$("#mvC").onclick=()=>{const ch=[...document.querySelectorAll("#m-mov input[type=checkbox]:checked")].map(x=>x.value).sort().join(),ok="frac,inc,pass,rec";$("#mvR").innerHTML=ch===ok?'<span class="score">Diagnóstico completo!</span> Fracionamento, recorrência, conta de passagem e incompatibilidade com a renda. Próximo passo: cruzar a Beta Comércio (sócios, CNPJ, faturamento) e pedir os extratos dela (7.6).':'<b style="color:var(--bad)">Ainda falta ou sobra algo.</b> Dica: o salário de R$ 3.200 é normal; todos os outros quatro padrões aparecem.'}}
+const INIT={labPat:initPat,labFatos:initFatos,labLanc:initLanc,labDRE:initDRE,labMF:initMF,labExt:initExt,labMov:initMov};
+const SIM={"dem": ["(IDECAN, estilo) Uma empresa apresentou: receita bruta de R$ 200.000; impostos sobre vendas de R$ 30.000; estoque inicial de R$ 20.000; compras de R$ 100.000; estoque final de R$ 25.000; despesas com vendas de R$ 15.000, administrativas de R$ 20.000 e financeiras de R$ 5.000. O lucro bruto e o resultado antes do IR são, respectivamente:", "Os valores do enunciado já estão no laboratório abaixo. Siga a DRE linha a linha: receita líquida → CMV → lucro bruto → despesas.", "Receita líquida = 200.000 − 30.000 = 170.000. CMV = 20.000 + 100.000 − 25.000 = 95.000. Lucro bruto = 170.000 − 95.000 = <b>R$ 75.000</b>. Resultado antes do IR = 75.000 − 15.000 − 20.000 − 5.000 = <b>R$ 35.000</b>."], "mf": ["(IDECAN, estilo) Um capital de R$ 10.000 é aplicado a 5% ao mês por 8 meses. A diferença entre o montante a juros compostos e o montante a juros simples é, aproximadamente:", "Digite 10000, 5 e 8 no laboratório e leia a linha da diferença. Depois tente fazer à mão: simples = C(1 + i·n); composto = C(1 + i)ⁿ.", "Simples: 10.000 × (1 + 0,40) = 14.000. Composto: 10.000 × 1,05⁸ ≈ 14.774,55. Diferença ≈ <b>R$ 774,55</b>."], "conc": ["(IDECAN, estilo) Uma entidade possui caixa de R$ 8.000, estoque de R$ 22.000, clientes de R$ 15.000, veículos de R$ 45.000 e software de R$ 5.000; deve R$ 26.000 a fornecedores, R$ 7.000 de salários, R$ 30.000 de empréstimo e R$ 4.000 de impostos. A situação líquida é:", "Classifique os itens no laboratório. O ativo, o passivo e o PL aparecem sozinhos.", "Ativo = 95.000. Passivo = 67.000. PL = 95.000 − 67.000 = <b>R$ 28.000, situação líquida positiva</b>."], "contas": ["(IDECAN, estilo) A empresa pagou uma duplicata de R$ 2.000 com juros de R$ 100, em dinheiro. Esse fato contábil é classificado como:", "Faça o laboratório: um dos fatos é exatamente este. Pergunte: o PL mudou? Houve troca também?", "Baixa da dívida (troca entre caixa e fornecedores) + despesa de juros (diminui o PL) → <b>fato misto diminutivo</b>."], "mov": ["(IDECAN, estilo) Na análise da conta de um investigado com renda de R$ 3.200, observam-se, no mesmo dia, quatro depósitos em espécie entre R$ 4.800 e R$ 4.950, em agências diferentes, seguidos de TED de R$ 19.000 para empresa aberta há dois meses. Essa movimentação caracteriza, principalmente:", "Abra o laboratório e use os filtros 'Fracionadas' e 'Entra e sai no mesmo dia'.", "<b>Fracionamento de depósitos e conta de passagem</b>, incompatíveis com a renda: indícios de ocultação de recursos (lavagem)."], "esc": ["(IDECAN, estilo) A empresa recebeu R$ 20.000 de empréstimo bancário, creditado em sua conta corrente. O lançamento correto é:", "No laboratório, faça os lançamentos até chegar ao fato 7 (empréstimo). Use a regra ADe / PaPeRe.", "Bancos (ativo) aumenta → débito; Empréstimos (passivo) aumenta → crédito: <b>D Bancos / C Empréstimos, R$ 20.000</b>."], "banco": ["(IDECAN, estilo) Um extrato tem saldo anterior de R$ 1.500 e, no mês, PIX recebidos de R$ 3.700, depósito em espécie de R$ 900, pagamentos e transferências de R$ 2.120, tarifa de R$ 35 e saque de R$ 600. O saldo final é:", "Classifique cada linha do extrato no laboratório como C ou D; o saldo aparece linha a linha.", "Créditos = 3.700 + 900 = 4.600. Débitos = 2.120 + 35 + 600 = 2.755. Saldo = 1.500 + 4.600 − 2.755 = <b>R$ 3.345</b>."], "extra": ["(IDECAN, PC-SC 2026, estilo) No processo judicial, o profissional contratado pela parte para acompanhar a perícia elabora:", "Releia a tabela de perícia logo abaixo.", "O <b>assistente técnico</b> elabora o <b>parecer técnico</b>; o laudo é do perito do juízo."]};
+const TOPS={"dem": "cont_dem", "mf": "cont_mf", "conc": "cont_conc", "contas": "cont_contas", "mov": "cont_mov", "esc": "cont_escrit", "banco": "cont_banco", "extra": "cont_pericia"};
+const trainHtml=id=>`<section class="c sec" style="border-color:var(--acc)"><h3><span class="n">▶</span>Agora treine no banco de questões</h3><p class="sm muted" style="margin:0 0 8px">Resolva mais questões deste assunto, com explicação e reforço quando errar.</p><button class="btn p" data-train="${TOPS[id]}">Treinar este assunto →</button></section>`;
+const simHtml=id=>{const x=SIM[id];return x?`<section class="c sim"><span class="k">Simule a questão de prova</span><p class="en">${x[0]}</p><p class="how"><b>Como resolver aqui:</b> ${x[1]}</p><details><summary>Ver resolução</summary><div>${x[2]}</div></details></section>`:""};
+/* ======================= MONTAGEM ======================= */
+$("#rank").innerHTML=MODS.slice().sort((a,b)=>b.ch-a.ch).map(m=>`<div class="rk" data-go="${m.id}" title="${m.t}"><span>${m.n}. ${m.t}</span><b style="color:${col(m.ch)}">${m.ch}%</b><i><u style="width:${m.ch}%;background:${col(m.ch)}"></u></i></div>`).join("");
+$("#tabs").innerHTML=MODS.map((m,k)=>`<button role="tab" data-go="${m.id}" class="${k?"":"on"}">${m.n}. ${m.t}<small>${m.ch}%</small></button>`).join("");
+$("#mods").innerHTML=MODS.map((m,k)=>`<section class="mod ${k?"":"on"}" id="m-${m.id}"><div class="mh"><div><span class="k">Item ${m.n} do edital</span><h2>${m.t}</h2><p class="sm muted" style="margin:4px 0 0">${m.ed}</p></div><span class="pill ${m.ch>=85?"hi":"md"}">Chance estimada de cair: ${m.ch}%</span></div>${T[m.id]}${simHtml(m.id)}${m.lab?L[m.lab]():""}${quiz(m.id)}${trainHtml(m.id)}</section>`).join("");
+Object.values(INIT).forEach(f=>{try{f()}catch(e){console.error(e)}});
+const open=id=>{document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===id));document.querySelectorAll(".mod").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));try{localStorage.setItem("cont-pcac-mod",id)}catch(e){}window.scrollTo({top:$("#tabs").offsetTop-4,behavior:"smooth"})};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)open(b.dataset.go)});
+try{const s=localStorage.getItem("cont-pcac-mod");if(s&&document.getElementById("m-"+s)){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.go===s));document.querySelectorAll(".mod").forEach(x=>x.classList.toggle("on",x.id==="m-"+s))}}catch(e){}
+
+/* ===== Conteúdo do edital: checklist clicável (sincronizado com o Checklist do edital) ===== */
+{const box=document.getElementById("edl"),E=window.__NC_EDL__;let fil="all",st={},prog={};
+const modOf=i=>{const n=String(i+1);const m=MODS.find(m=>String(m.n).split(/[^\d.]+/).includes(n));return m?m.id:null};
+let items;
+if(E){items=E.groups.map((g,i)=>({id:"g"+i,title:(i+1)+". "+g.title,go:modOf(i),subs:(g.subtopics.length?g.subtopics:[g.title]).map((x,j)=>({txt:x,key:`${E.block}::${E.did}::${i}`+(g.subtopics.length?`::${j}`:"")}))}));}
+else{items=MODS.map(m=>({id:m.id,title:m.n+". "+m.t,go:m.id,subs:m.ed.split(" · ").map(x=>x.trim()).filter(Boolean).map((x,k)=>({txt:x,key:m.id+"|"+k}))}));try{st=JSON.parse(localStorage.getItem("edl:"+document.title)||"{}")}catch(e){}}
+const load=()=>{if(!E)return;try{prog=JSON.parse(localStorage.getItem(E.key)||"{}")||{}}catch(e){prog={}}};
+const isOk=k=>E?prog[k]==="estudado":!!st[k];
+const setOk=(k,v)=>{if(E){load();if(v)prog[k]="estudado";else delete prog[k];const p=k.split("::");if(p.length===4)delete prog[p.slice(0,3).join("::")];try{localStorage.setItem(E.key,JSON.stringify(prog))}catch(e){}}else{if(v)st[k]=1;else delete st[k];try{localStorage.setItem("edl:"+document.title,JSON.stringify(st))}catch(e){}}};
+const draw=()=>{load();const tot=items.reduce((s,g)=>s+g.subs.length,0),done=items.reduce((s,g)=>s+g.subs.filter(x=>isOk(x.key)).length,0);const o=box.open;
+box.innerHTML=`<summary>Conteúdo do edital <span class="pb"><i style="width:${tot?done/tot*100:0}%"></i></span><span class="pt">${done} de ${tot} estudados · faltam ${tot-done}</span></summary><p class="sm muted" style="margin:6px 0 0">${E?"Mesma lista e mesmas marcações do <b>Checklist do edital</b>: marcar aqui marca lá, e vice-versa.":"Marque o que já estudou (fica salvo neste aparelho)."} Toque no assunto para abrir o estudo.</p><div class="fil"><button data-fl="all" class="${fil==="all"?"on":""}">Todos</button><button data-fl="pend" class="${fil==="pend"?"on":""}">Só o que falta</button><button data-fl="ok" class="${fil==="ok"?"on":""}">Já estudados</button></div>`+items.map(g=>{const li=g.subs.map(x=>{const ok=isOk(x.key);if(fil==="pend"&&ok||fil==="ok"&&!ok)return"";return `<li class="${ok?"ok":""}"><input type="checkbox" data-ck="${x.key}" ${ok?"checked":""} aria-label="Marcar como estudado"><span ${g.go?`data-go="${g.go}"`:""}>${x.txt}</span></li>`}).join("");if(!li)return"";const d=g.subs.filter(x=>isOk(x.key)).length;if(g.subs.length===1)return `<div class="grp one"><ul>${li.replace("<span ",`<span title="${g.title.replace(/"/g,"&quot;")}" `).replace(/(<span[^>]*>)/,`$1<em class="en">${g.title.split(". ")[0]}.</em> `)}</ul></div>`;return `<div class="grp"><b ${g.go?`data-go="${g.go}"`:""}>${g.title} <small>${d}/${g.subs.length}</small></b><ul>${li}</ul></div>`}).join("");box.open=o};
+box.addEventListener("change",e=>{const c=e.target.dataset&&e.target.dataset.ck;if(!c)return;setOk(c,e.target.checked);draw()});
+box.addEventListener("click",e=>{const f=e.target.closest("[data-fl]");if(f){e.preventDefault();fil=f.dataset.fl;draw();box.open=true}});
+window.addEventListener("storage",e=>{if(E&&e.key===E.key)draw()});window.addEventListener("focus",draw);draw()}
+window.addEventListener("message",e=>{if(e.data&&typeof e.data.ncDark==="boolean")document.documentElement.classList.toggle("dark",e.data.ncDark)});
+</script>
+<style id="ncs-css">.ncs{display:inline-flex;align-items:stretch;vertical-align:middle;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:10px;overflow:hidden;background:color-mix(in srgb,currentColor 4%,transparent);max-width:100%}.ncs input[type=number]{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;text-align:center;min-width:44px;margin:0!important;-moz-appearance:textfield;appearance:textfield;font-variant-numeric:tabular-nums}.ncs input[type=number]::-webkit-inner-spin-button,.ncs input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.ncs>button{flex:none;width:30px;border:0;margin:0;padding:0;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;font:700 17px/1 system-ui,sans-serif;cursor:pointer;transition:background .12s}.ncs>button:hover{background:color-mix(in srgb,var(--acc,#2f855a) 28%,transparent)}.ncs>button:active{background:color-mix(in srgb,var(--acc,#2f855a) 45%,transparent)}.ncs:focus-within{outline:2px solid var(--acc,#2f855a);outline-offset:1px}</style>
+<script id="ncs-js">(function(){function bump(i,d){try{d>0?i.stepUp():i.stepDown()}catch(e){var s=parseFloat(i.step)||1,v=parseFloat(i.value)||0;i.value=v+d*s}i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}))}function wrap(i){if(i.closest(".ncs")||i.dataset.ncs)return;i.dataset.ncs="1";var w=document.createElement("span");w.className="ncs";var m=document.createElement("button");m.type="button";m.textContent="\u2212";m.setAttribute("aria-label","Diminuir");var p=document.createElement("button");p.type="button";p.textContent="+";p.setAttribute("aria-label","Aumentar");i.parentNode.insertBefore(w,i);w.appendChild(m);w.appendChild(i);w.appendChild(p);m.onclick=function(){bump(i,-1)};p.onclick=function(){bump(i,1)}}function scan(){document.querySelectorAll("input[type=number]").forEach(wrap)}document.addEventListener("DOMContentLoaded",scan);scan();new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
+<style id="nc-guide-v5">/* ===== nc-guide-v5: cabeçalho compacto, ranking retrátil, índice lateral e largura total ===== */
+html body .wrap{max-width:min(1560px,100%)!important;padding:12px clamp(12px,2vw,28px) 20px!important}
+html body .hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin-bottom:10px!important}
+html body .hero>.c:first-child{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:8px 28px;align-items:center;padding:12px 18px!important}
+html body .gh-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin:0}
+html body .gh-back{font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+html body .gh-back:hover{text-decoration:underline}
+html body .hero .k{font-size:10.5px;letter-spacing:.1em}
+html body .hero h1{font-size:clamp(20px,2vw,25px);margin:3px 0 4px}
+html body .gh-d{margin:0!important;font-size:13px;line-height:1.45}
+html body .gh-r{display:grid;gap:6px;min-width:0}
+html body .gh-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;counter-reset:s}
+html body .gh-steps li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:color-mix(in srgb,var(--acc) 6%,var(--card));font-size:12.5px;line-height:1.3;counter-increment:s}
+html body .gh-steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--bg);font:700 11px var(--tx)}
+html.dark body .gh-steps li::before{color:#0f1418}
+html body .gh-tip{margin:0;font-size:12px;color:var(--mut)}
+@media(max-width:900px){html body .hero>.c:first-child{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){html body .gh-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* ranking retrátil */
+html body .hero .rank{padding:10px 14px!important}
+html body .hero .rank h2{font-size:14px;margin:0 0 8px}
+html body .hero .rank>p.sm{margin:8px 0 0!important;font-size:12px}
+html body #rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:6px 10px;align-items:start}
+.rk2{--rc:var(--acc);border:1px solid color-mix(in srgb,var(--rc) 26%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--rc) 5%,var(--card));overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.rk2:hover{border-color:color-mix(in srgb,var(--rc) 55%,var(--line))}
+.rk2[open]{box-shadow:0 8px 20px -14px var(--rc);border-color:var(--rc)}
+.rk2>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr) auto 12px;grid-template-areas:"n t p c" "b b b b";align-items:center;gap:4px 8px;padding:7px 10px 8px}
+.rk2>summary::-webkit-details-marker{display:none}
+.rk2 .rn{grid-area:n;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:color-mix(in srgb,var(--rc) 18%,transparent);color:var(--rc);font:700 11.5px var(--tx)}
+.rk2 .rt{grid-area:t;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk2 .rp{grid-area:p;font-size:13px;font-weight:700;color:var(--rc);font-variant-numeric:tabular-nums}
+.rk2>summary::after{content:"";grid-area:c;width:7px;height:7px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+.rk2[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.rk2 .rb{grid-area:b;height:4px;border-radius:3px;background:var(--line);overflow:hidden}
+.rk2 .rb u{display:block;height:100%;background:var(--rc);border-radius:inherit}
+.rk2 .rs{display:grid;gap:2px;padding:2px 8px 8px;border-top:1px solid color-mix(in srgb,var(--rc) 20%,var(--line))}
+.rk2 .rs button{display:flex;align-items:flex-start;gap:7px;width:100%;padding:5px 8px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:500 12.5px/1.35 var(--tx);text-align:left;cursor:pointer;transition:background .12s}
+.rk2 .rs button::before{content:"↳";color:var(--rc);flex:none}
+.rk2 .rs button:hover{background:color-mix(in srgb,var(--rc) 13%,transparent)}
+.rk2 .rs button.go{font-weight:700;color:var(--rc);margin-top:6px}
+.rk2 .rs button.go::before{content:"▶"}
+.rk2 .rs button.tr{font-weight:600;color:var(--acc)}
+.rk2 .rs button.tr::before{content:"✎";color:var(--acc)}
+.rk2 .rs button.nm{opacity:.78}
+
+/* conteúdo do edital compacto */
+html body .edl{padding:9px 16px!important;margin-bottom:8px!important}
+html body .edl>summary{font-size:14px}
+
+/* abas + índice lateral */
+html body nav.tabs{margin-bottom:6px}
+@media(min-width:1180px){
+html body #mods{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+html body #mods>.mod{grid-column:1}
+html body #nc-toc{grid-column:2;grid-row:1;position:sticky;top:58px;max-height:calc(100dvh - 72px);overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:1179px){html body #nc-toc{display:none}}
+#nc-toc{padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#nc-toc h4{margin:0 0 6px;padding:0 4px;font:700 11px var(--hd);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+#nc-toc button{display:flex;align-items:flex-start;gap:8px;width:100%;padding:6px 8px;border:0;border-left:2px solid transparent;border-radius:6px;background:transparent;color:var(--mut);font:500 12.5px/1.35 var(--tx);text-align:left;cursor:pointer;transition:background .12s,color .12s}
+#nc-toc button i{flex:none;min-width:18px;font-style:normal;font-weight:700;color:var(--acc)}
+#nc-toc button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--ink)}
+#nc-toc button.on{border-left-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink);font-weight:600}
+.mod .sec,.mod .sim,.mod .lab{scroll-margin-top:62px}
+@keyframes ncflash{0%{box-shadow:0 0 0 0 var(--acc)}30%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.nc-flash{animation:ncflash 1.4s ease-out 1}
+@media(prefers-reduced-motion:reduce){.rk2,.rk2>summary::after,#nc-toc button{transition:none!important}.nc-flash{animation:none!important;outline:2px solid var(--acc)}}
+
+/* estudo e questões resolvidas */
+.mod .sec,.mod .sim,.mod .lab{position:relative}
+.ncg-chip{position:absolute;top:12px;right:14px;z-index:2;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--mut);font:600 11.5px var(--tx);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ncg-chip:hover{border-color:var(--acc);color:var(--acc)}
+.ncg-chip.on{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok);color:var(--ok)}
+.mod .sec:has(>.ncg-chip) h3{padding-right:150px}
+@media(max-width:640px){.ncg-chip{position:static;margin:8px 0 0}.mod .sec:has(>.ncg-chip) h3{padding-right:0}}
+.ncg-qs{margin:0 0 4px;font-size:12.5px;color:var(--mut)}.ncg-qs b{color:var(--ink)}.ncg-qs.full{color:var(--ok)}
+.ncg-redo,.ncg-redoall{margin-left:6px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--acc);font:600 11.5px var(--tx);cursor:pointer}
+.ncg-redo:hover,.ncg-redoall:hover{border-color:var(--acc)}
+.qz.ncg-ok{border-left:3px solid var(--ok);padding-left:12px}.qz.ncg-no{border-left:3px solid var(--bad);padding-left:12px}
+#nc-toc h4 small{margin-left:6px;color:var(--mut);font-weight:600;letter-spacing:0}
+.ncg-bar{height:4px;margin:0 4px 8px;border-radius:3px;background:var(--line);overflow:hidden}.ncg-bar u{display:block;height:100%;background:var(--ok);border-radius:inherit;transition:width .3s}
+#nc-toc button.done{color:var(--ink)}#nc-toc button.done i{color:var(--ok)}
+nav.tabs button .ncg-tab{margin-left:6px;font-style:normal;font-size:11px;font-weight:700;color:var(--mut)}nav.tabs button .ncg-tab.full{color:var(--ok)}
+.rk2.ncg-full{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}.rk2.ncg-full .rn{background:var(--ok);color:#fff}
+html body .gh-prog{display:grid;gap:5px;font-size:12px;color:var(--mut)}.gh-prog b{color:var(--ink)}
+.gh-prog i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gh-prog u{display:block;height:100%;background:var(--ok);border-radius:inherit;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.ncg-bar u,.gh-prog u,.ncg-chip{transition:none}}
+</style>
+<style id="nc-guide-v6">/* v6: índice vira barra interativa fixa no topo do módulo — conteúdo usa 100% da largura */
+html body #mods:not(#_){display:block!important}
+html body #nc-toc:not(#_):not(#__){display:flex!important;align-items:center;gap:4px;position:sticky;top:6px;z-index:6;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 0 12px;padding:6px 8px;border-radius:12px;scrollbar-width:none;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);box-shadow:0 8px 18px -14px #000;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#nc-toc::-webkit-scrollbar{display:none}
+html body #nc-toc:not(#_) h4{flex:none;margin:0 6px 0 2px;white-space:nowrap}
+html body #nc-toc:not(#_) .ncg-bar{display:none!important}
+html body #nc-toc:not(#_) button{flex:none;width:auto;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line);border-left-width:1px;border-radius:999px;white-space:nowrap;font-size:12.5px}
+html body #nc-toc:not(#_) button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
+html body #nc-toc:not(#_) button.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+@media(max-width:1179px){html body #nc-toc:not(#_):not(#__){display:flex!important}}
+@media(max-width:640px){html,body{overflow-x:clip}html body .rk2 .rt:not(#_):not(#__){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}html body .rk2>summary:not(#_){align-items:flex-start}}
+</style>
+<script id="nc-guide-v6-js">(function(){function go(){var t=document.getElementById("nc-toc");if(!t)return setTimeout(go,200);new MutationObserver(function(){var b=t.querySelector("button.on");if(b){var l=b.offsetLeft-t.clientWidth/2+b.clientWidth/2;if(Math.abs(t.scrollLeft-l)>40)t.scrollTo({left:l,behavior:"smooth"})}}).observe(t,{attributes:true,subtree:true,attributeFilter:["class"]})}go()})();</script>
+<script id="nc-guide-v5-js">(function(){
+if(typeof MODS==="undefined")return;
+var $=function(s,r){return(r||document).querySelector(s)};
+var norm=function(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};
+var STOP="por com uma uns que dos das nos nas aos como mais entre sobre sem seus suas pelo pela ser sao seu sua tipos tipo basica basico geral gerais".split(" ");
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var cc=function(p){return p>=85?"#f26d6d":p>=60?"#e5b85e":"#3ccf7f"};
+/* ---------- seção que corresponde a um subassunto ---------- */
+var cache={};
+function secs(id){
+  if(cache[id])return cache[id];
+  var m=document.getElementById("m-"+id);if(!m)return[];
+  return cache[id]=[].slice.call(m.querySelectorAll(".sec")).map(function(el){var h=el.querySelector("h3");return{el:el,h:norm(h?h.textContent.replace(/^\s*\d+\s*/,""):""),b:norm(el.textContent)}});
+}
+function stems(label){
+  return norm(label).replace(/^[\d.+\s]+/,"").split(/[^a-z0-9]+/).filter(function(t){return t.length>=3&&STOP.indexOf(t)<0}).map(function(t){return t.slice(0,6)});
+}
+function target(id,label){
+  var st=stems(label),list=secs(id);if(!st.length||!list.length)return null;
+  var best=null,bs=0;
+  list.forEach(function(s){
+    var h=st.filter(function(t){return s.h.indexOf(t)>=0}).length,dist=0,occ=0;
+    st.forEach(function(t){var c=s.b.split(t).length-1;if(c>0){dist++;occ+=c}});
+    var ok=h>=1||(dist>=Math.ceil(st.length*.6)&&occ>=2);
+    var sc=h*6+occ;if(ok&&sc>bs){bs=sc;best=s.el}
+  });
+  return best;
+}
+function flash(el){el.classList.remove("nc-flash");void el.offsetWidth;el.classList.add("nc-flash")}
+function jump(id,label){
+  if(typeof open==="function")open(id);
+  var el=target(id,label);
+  setTimeout(function(){if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});flash(el)},80);
+}
+/* ---------- cabeçalho compacto ---------- */
+var card=$(".hero>.c:first-child");
+if(card&&!card.dataset.v5){
+  card.dataset.v5="1";
+  var a=card.querySelector("a"),k=card.querySelector(".k"),h1=card.querySelector("h1"),d=card.querySelector("p.muted"),how=card.querySelector("p.sm");
+  var steps=[];var txt=how?how.textContent:"";var i=txt.indexOf("Em cada um:");
+  if(i>=0)steps=txt.slice(i+11).split("→").map(function(x){return x.trim().replace(/\.$/,"")}).filter(Boolean);
+  var tipTxt=i>0?txt.slice(0,i).replace(/^Como usar:\s*/,"").replace(/\(ao lado\)/,"(logo abaixo)").trim().replace(/\.$/,""):"";
+  if(a&&k&&h1&&d&&steps.length>1){
+    card.innerHTML='<div class="gh-l"><p class="gh-top"><a class="gh-back" href="'+esc(a.getAttribute("href"))+'" target="_parent">'+esc(a.textContent)+'</a><span class="k">'+esc(k.textContent)+'</span></p><h1>'+esc(h1.textContent)+'</h1><p class="muted gh-d">'+esc(d.textContent)+'</p></div><div class="gh-r"><ol class="gh-steps">'+steps.map(function(s){return"<li>"+esc(s.charAt(0).toUpperCase()+s.slice(1))+"</li>"}).join("")+'</ol>'+(tipTxt?'<p class="gh-tip">'+esc(tipTxt.charAt(0).toUpperCase()+tipTxt.slice(1))+'.</p>':"")+'</div>';
+  }
+}
+/* ---------- ranking retrátil com subassuntos clicáveis ---------- */
+var rank=$("#rank");
+if(rank){
+  var tops=(typeof TOPS!=="undefined")?TOPS:{};
+  rank.innerHTML=MODS.slice().sort(function(x,y){return y.ch-x.ch}).map(function(m){
+    var subs=String(m.ed||"").split(" · ").map(function(x){return x.trim()}).filter(Boolean);
+    return '<details class="rk2" style="--rc:'+cc(m.ch)+'"><summary title="Toque para ver os subassuntos"><span class="rn">'+esc(m.n)+'</span><span class="rt">'+esc(m.t)+'</span><b class="rp">'+m.ch+'%</b><i class="rb"><u style="width:'+m.ch+'%"></u></i></summary><div class="rs"><button type="button" class="go" data-go="'+m.id+'">Abrir o módulo completo</button>'+subs.map(function(s){var ok=!!target(m.id,s);return'<button type="button" class="'+(ok?"":"nm")+'" data-jump="'+m.id+'" data-sub="'+esc(s)+'" title="'+(ok?"Ir direto a este assunto":"Abre o módulo")+'">'+esc(s)+'</button>'}).join("")+(tops[m.id]?'<button type="button" class="tr" data-train="'+tops[m.id]+'">Treinar este assunto</button>':"")+'</div></details>';
+  }).join("");
+  rank.addEventListener("toggle",function(e){if(e.target.open)[].forEach.call(rank.querySelectorAll("details[open]"),function(o){if(o!==e.target)o.open=false})},true);
+}
+document.addEventListener("click",function(e){var j=e.target.closest("[data-jump]");if(!j)return;e.preventDefault();jump(j.dataset.jump,j.dataset.sub)});
+/* checklist do edital: o assunto leva direto à seção */
+var edl=$("#edl");
+if(edl)edl.addEventListener("click",function(e){
+  var s=e.target.closest("li span[data-go]");if(!s)return;
+  var c=s.cloneNode(true);[].forEach.call(c.querySelectorAll("em"),function(x){x.remove()});
+  e.preventDefault();e.stopPropagation();jump(s.dataset.go,c.textContent);
+},true);
+/* ---------- índice lateral do módulo ---------- */
+var mods=$("#mods"),toc=document.createElement("aside");toc.id="nc-toc";toc.setAttribute("aria-label","Neste módulo");
+if(mods)mods.appendChild(toc);
+var spy=[];
+function build(){ensureIds();
+  var m=$(".mod.on");if(!m){toc.innerHTML="";return}
+  var n=0;spy=[];
+  var items=[].slice.call(m.children).filter(function(c){return c.matches(".sec,.sim,.lab")}).map(function(el,ix){
+    var label,num="";
+    if(el.matches(".sec")){var h=el.querySelector("h3");if(h){var c=h.cloneNode(true);var nn=c.querySelector(".n");if(nn){num=nn.textContent.trim();nn.remove()}label=c.textContent.trim()}else label="Seção"}
+    else if(el.matches(".sim"))label="Questão de prova";
+    else{var hh=el.querySelector("h3,h4,.k");label=hh?hh.textContent.trim():"Laboratório interativo";num="⚗"}
+    if(!el.id)el.id="nc-s-"+m.id+"-"+ix;
+    spy.push(el);
+    return'<button type="button" data-el="'+el.id+'">'+(num?"<i>"+esc(num)+"</i>":"")+"<span>"+esc(label)+"</span></button>";
+  });
+  toc.innerHTML="<h4>Neste módulo</h4>"+items.join("");
+  mark();
+}
+function mark(){
+  var cur=null;spy.forEach(function(el){if(el.getBoundingClientRect().top<=110)cur=el.id});
+  if(!cur&&spy[0])cur=spy[0].id;
+  [].forEach.call(toc.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.el===cur)});
+}
+toc.addEventListener("click",function(e){var b=e.target.closest("button[data-el]");if(!b)return;var el=document.getElementById(b.dataset.el);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});flash(el)}});
+var raf=0;window.addEventListener("scroll",function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;mark()})},{passive:true});
+if(mods)new MutationObserver(function(rs){if(rs.some(function(r){return r.target.classList&&r.target.classList.contains("mod")}))build()}).observe(mods,{attributes:true,attributeFilter:["class"],subtree:true});
+
+/* ===== Detecção de estudo e de questões resolvidas (salvo neste aparelho) ===== */
+var SK="ncg5:"+document.title,ST={r:{},q:{}};
+try{var raw=JSON.parse(localStorage.getItem(SK)||"{}");if(raw&&raw.r)ST.r=raw.r;if(raw&&raw.q)ST.q=raw.q}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
+function ensureIds(){MODS.forEach(function(m){var mm=document.getElementById("m-"+m.id);if(!mm)return;[].slice.call(mm.children).filter(function(c){return c.matches(".sec,.sim,.lab")}).forEach(function(el,ix){if(!el.id)el.id="nc-s-"+m.id+"-"+ix})})}
+function kind(el){if(el.matches(".sim"))return"sim";if(el.matches(".lab"))return"lab";if(el.querySelector(".qz"))return"quiz";if(el.querySelector("[data-train]"))return"train";return"sec"}
+function items(modId){var mm=document.getElementById("m-"+modId);if(!mm)return[];return[].slice.call(mm.children).filter(function(c){return c.matches(".sec,.sim,.lab")}).map(function(el){return{el:el,k:kind(el)}}).filter(function(o){return o.k!=="train"})}
+function quizDone(el){var qs=[].slice.call(el.querySelectorAll(".qz"));return qs.length&&qs.every(function(q){return ST.q[q.dataset.m+"|"+q.dataset.k]!==undefined})}
+function isDone(o){return o.k==="quiz"?!!quizDone(o.el):!!ST.r[o.el.id]}
+function stats(modId){var it=items(modId),d=it.filter(isDone).length;return{done:d,total:it.length}}
+function secDone(modId){var it=items(modId).filter(function(o){return o.k==="sec"});return it.length&&it.every(isDone)}
+function syncEdl(modId){
+  var E=window.__NC_EDL__;if(!E||!E.groups)return;
+  try{var prog=JSON.parse(localStorage.getItem(E.key)||"{}")||{},ch=false;
+    E.groups.forEach(function(g,i){var m=MODS.filter(function(m){return String(m.n).split(/[^\d.]+/).indexOf(String(i+1))>=0})[0];if(!m||m.id!==modId)return;
+      var n=g.subtopics.length;if(n){for(var j=0;j<n;j++){var k=E.block+"::"+E.did+"::"+i+"::"+j;if(prog[k]!=="estudado"){prog[k]="estudado";ch=true}}}
+      else{var k2=E.block+"::"+E.did+"::"+i;if(prog[k2]!=="estudado"){prog[k2]="estudado";ch=true}}});
+    if(ch){localStorage.setItem(E.key,JSON.stringify(prog));window.dispatchEvent(new Event("focus"))}}catch(e){}
+}
+function mark(id,v){if(v)ST.r[id]=1;else delete ST.r[id];save();refresh()}
+/* chips nas seções */
+function chips(){
+  MODS.forEach(function(m){items(m.id).forEach(function(o){
+    if(o.k==="quiz")return;
+    var c=o.el.querySelector(":scope > .ncg-chip");
+    if(!c){c=document.createElement("button");c.type="button";c.className="ncg-chip";c.dataset.ncg=o.el.id;o.el.appendChild(c)}
+    var d=!!ST.r[o.el.id];c.classList.toggle("on",d);c.textContent=d?"✓ Estudado":"Marcar como estudado";c.title=d?"Toque para desmarcar":"Toque para marcar como estudado";
+  })});
+  [].forEach.call(document.querySelectorAll(".mod .sec"),function(s){var q=s.querySelectorAll(".qz");if(!q.length)return;var a=0,ok=0;[].forEach.call(q,function(w){var j=ST.q[w.dataset.m+"|"+w.dataset.k];if(j!==undefined){a++;if(+j===Q[w.dataset.m][+w.dataset.k][2])ok++}});
+    var b=s.querySelector(":scope > .ncg-qs");if(!b){b=document.createElement("p");b.className="ncg-qs";var h=s.querySelector("h3");h.insertAdjacentElement("afterend",b)}
+    b.innerHTML="<b>"+a+" de "+q.length+"</b> respondidas"+(a?" · <b>"+ok+"</b> "+(ok===1?"acerto":"acertos"):"")+(a===q.length?' · <button type="button" class="ncg-redoall">Refazer todas</button>':"");b.classList.toggle("full",a===q.length)});
+  [].forEach.call(document.querySelectorAll(".qz"),function(w){var j=ST.q[w.dataset.m+"|"+w.dataset.k];var ok=j!==undefined&&+j===Q[w.dataset.m][+w.dataset.k][2];w.classList.toggle("ncg-ok",!!(j!==undefined&&ok));w.classList.toggle("ncg-no",!!(j!==undefined&&!ok))});
+}
+function tabs(){
+  [].forEach.call(document.querySelectorAll("#tabs button[data-go]"),function(b){var s=stats(b.dataset.go),full=s.total&&s.done===s.total;var i=b.querySelector(".ncg-tab");if(!i){i=document.createElement("i");i.className="ncg-tab";b.appendChild(i)}i.textContent=full?"✓":(s.done?s.done+"/"+s.total:"");i.classList.toggle("full",!!full);i.style.display=s.done?"":"none"});
+  [].forEach.call(document.querySelectorAll(".rk2"),function(d){var m=MODS.filter(function(x){return x.t===d.querySelector(".rt").textContent})[0];if(!m)return;var s=stats(m.id),full=s.total&&s.done===s.total;d.classList.toggle("ncg-full",!!full);d.querySelector(".rn").textContent=full?"✓":m.n})
+}
+function hero(){
+  var all=0,dn=0,qa=0,qt=0;MODS.forEach(function(m){var s=stats(m.id);all+=s.total;dn+=s.done;[].forEach.call(document.querySelectorAll("#m-"+m.id+" .qz"),function(w){qt++;if(ST.q[w.dataset.m+"|"+w.dataset.k]!==undefined)qa++})});
+  var host=$(".gh-r");if(!host)return;var p=host.querySelector(".gh-prog");if(!p){p=document.createElement("div");p.className="gh-prog";host.appendChild(p)}
+  var pc=all?Math.round(100*dn/all):0;p.innerHTML='<span><b>'+dn+' de '+all+'</b> partes estudadas · <b>'+qa+' de '+qt+'</b> questões do guia respondidas</span><i><u style="width:'+pc+'%"></u></i>';
+}
+var tocBuild=build;
+build=function(){tocBuild();var m=$(".mod.on");if(!m)return;var mid=m.id.replace(/^m-/,"");var s=stats(mid);var h=toc.querySelector("h4");if(h)h.innerHTML="Neste módulo <small>"+s.done+"/"+s.total+"</small>";var its=items(mid);[].forEach.call(toc.querySelectorAll("button[data-el]"),function(b){var o=its.filter(function(x){return x.el.id===b.dataset.el})[0];if(o&&o.k==="quiz"&&!isDone(o)){var qi=b.querySelector("i");if(qi)qi.textContent="✎"}if(o&&isDone(o)){b.classList.add("done");var i=b.querySelector("i");if(i)i.textContent="✓";else b.insertAdjacentHTML("afterbegin","<i>✓</i>")}});
+  if(h){var bar=toc.querySelector(".ncg-bar");if(!bar){bar=document.createElement("div");bar.className="ncg-bar";h.insertAdjacentElement("afterend",bar)}bar.innerHTML='<u style="width:'+(s.total?Math.round(100*s.done/s.total):0)+'%"></u>'}
+};
+var refreshing=false;
+function refresh(){if(refreshing)return;refreshing=true;try{chips();tabs();hero();build();var m=$(".mod.on");if(m){var mid=m.id.replace(/^m-/,"");if(secDone(mid))syncEdl(mid)}}finally{refreshing=false}}
+/* cliques: chip, refazer */
+document.addEventListener("click",function(e){
+  var c=e.target.closest(".ncg-chip");if(c){e.preventDefault();mark(c.dataset.ncg,!ST.r[c.dataset.ncg]);return}
+  var all=e.target.closest(".ncg-redoall");if(all){var sec=all.closest(".sec");[].forEach.call(sec.querySelectorAll(".qz"),reset);save();refresh();return}
+  var rd=e.target.closest(".ncg-redo");if(rd){reset(rd.closest(".qz"));save();refresh();return}
+  var b=e.target.closest(".opt");if(!b)return;var w=b.closest(".qz");if(!w)return;
+  setTimeout(function(){var key=w.dataset.m+"|"+w.dataset.k;if(!w.dataset.done||ST.q[key]!==undefined)return;ST.q[key]=+b.dataset.j;save();var fb=w.querySelector(".fb");if(fb&&!fb.querySelector(".ncg-redo"))fb.insertAdjacentHTML("beforeend",' <button type="button" class="ncg-redo">Refazer</button>');refresh()},0);
+});
+function reset(w){delete ST.q[w.dataset.m+"|"+w.dataset.k];delete w.dataset.done;[].forEach.call(w.querySelectorAll(".opt"),function(o){o.classList.remove("r","w")});var fb=w.querySelector(".fb");if(fb)fb.innerHTML=""}
+/* sim: abriu a resolução; laboratório: interagiu */
+document.addEventListener("toggle",function(e){var s=e.target.closest&&e.target.closest(".sim");if(s&&e.target.open&&s.id&&!ST.r[s.id]){ST.r[s.id]=1;save();refresh()}},true);
+["input","change","click"].forEach(function(ev){document.addEventListener(ev,function(e){var l=e.target.closest&&e.target.closest(".lab");if(l&&l.id&&!ST.r[l.id]&&!e.target.closest(".ncg-chip")){ST.r[l.id]=1;save();refresh()}},true)});
+/* leitura: tempo na tela + chegar ao fim da seção */
+var dwell={},seenEnd={};
+setInterval(function(){
+  if(document.hidden)return;var m=$(".mod.on");if(!m)return;var vh=window.innerHeight,ch=false;
+  items(m.id.replace(/^m-/,"")).forEach(function(o){if(o.k!=="sec"||ST.r[o.el.id])return;var r=o.el.getBoundingClientRect();if(r.height<20)return;
+    var vis=Math.min(r.bottom,vh)-Math.max(r.top,0);if(vis<Math.min(r.height*.5,260))return;
+    if(r.bottom<=vh+60&&r.bottom>0)seenEnd[o.el.id]=1;
+    var need=Math.max(5,Math.min(30,(o.el.textContent||"").length/45));dwell[o.el.id]=(dwell[o.el.id]||0)+1;
+    if(dwell[o.el.id]>=need&&seenEnd[o.el.id]){ST.r[o.el.id]=1;ch=true}});
+  if(ch){save();refresh()}
+},1000);
+/* restaura questões respondidas */
+Object.keys(ST.q).forEach(function(k){var p=k.split("|"),w=document.querySelector('.qz[data-m="'+p[0]+'"][data-k="'+p[1]+'"]');if(!w||w.dataset.done)return;var b=w.querySelector('.opt[data-j="'+ST.q[k]+'"]');if(b){b.click();var fb=w.querySelector(".fb");if(fb&&!fb.querySelector(".ncg-redo"))fb.insertAdjacentHTML("beforeend",' <button type="button" class="ncg-redo">Refazer</button>')}});
+ensureIds();refresh();
+})();
+</script>
+</body>
+</html>

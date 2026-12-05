@@ -1,0 +1,46 @@
+@media (max-width: 600px) {
+  .app-shell[data-area="student"] .question-catalog {
+    gap: 16px;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__filters,
+  .app-shell[data-area="student"] .question-catalog__browser {
+    border-radius: 14px;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__view-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__view-tabs [role="tab"] {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__result-row {
+    min-height: 52px;
+    gap: 8px;
+    padding: 9px 10px;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__result-row > :last-child {
+    flex: 0 0 auto;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__filters [role="group"] {
+    gap: 6px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 3px;
+  }
+
+  .app-shell[data-area="student"] .question-catalog__filters [role="group"] > button {
+    flex: 0 0 auto;
+    min-height: 44px;
+  }
+}

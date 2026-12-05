@@ -1,0 +1,1304 @@
+/* PC-AC schedule — Astryx-aligned, responsive and high-contrast.
+   Neutral slate surfaces carry the content; Acre green is reserved for selected
+   study days and the branded PDF action, while brass marks active navigation. */
+.pcac-schedule {
+  --pcac-surface: #f4f6f8;
+  --pcac-panel: #ffffff;
+  --pcac-panel-soft: #edf1f4;
+  --pcac-ink: #243342;
+  --pcac-muted: #5d6c79;
+  --pcac-line: #d3dce3;
+  --pcac-line-strong: #aebbc6;
+  --pcac-green: #24694d;
+  --pcac-green-hover: #1c573f;
+  --pcac-green-soft: #e5f1e9;
+  --pcac-brass: #a77a32;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+  color: var(--pcac-ink);
+  background: var(--pcac-surface);
+  border: 1px solid var(--pcac-line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(20 37 52 / 6%);
+}
+:root.dark .pcac-schedule {
+  --pcac-surface: #202b36;
+  --pcac-panel: #263542;
+  --pcac-panel-soft: #2d3c49;
+  --pcac-ink: #edf3f7;
+  --pcac-muted: #bdc9d2;
+  --pcac-line: #40515f;
+  --pcac-line-strong: #657887;
+  --pcac-green: #398363;
+  --pcac-green-hover: #469574;
+  --pcac-green-soft: #294638;
+  --pcac-brass: #e0bd78;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 18%);
+}
+.pcac-schedule *,
+.pcac-schedule *::before,
+.pcac-schedule *::after { box-sizing: border-box; min-width: 0; }
+.pcac-schedule__header {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pcac-line);
+  border-radius: 13px 13px 0 0;
+  background: var(--pcac-panel);
+}
+.pcac-schedule__header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--pcac-ink);
+  font-size: 16px;
+  font-weight: 780;
+  line-height: 1.3;
+  font-family: var(--font-family-heading, inherit);
+}
+.pcac-schedule__header h2 svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--pcac-green); }
+.pcac-schedule__header p {
+  min-width: 0;
+  color: var(--pcac-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.pcac-schedule__header nav {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+.pcac-schedule__header nav > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--pcac-line-strong);
+  border-radius: 9px;
+  color: var(--pcac-ink);
+  background: var(--pcac-panel-soft);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: normal;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.pcac-schedule__header nav > *:first-child {
+  color: var(--pcac-ink);
+  background: var(--pcac-panel-soft);
+  border-color: var(--pcac-line-strong);
+}
+.pcac-schedule__header nav > *:last-child {
+  color: #ffffff !important;
+  background: #24694d !important;
+  border-color: #24694d !important;
+  box-shadow: 0 2px 7px rgb(24 83 58 / 20%);
+}
+:root.dark .pcac-schedule__header nav > *:last-child {
+  color: #ffffff !important;
+  background: #287653 !important;
+  border-color: #4b9a75 !important;
+}
+.pcac-schedule__header nav > *:last-child:hover:not(:disabled) {
+  background: #1c573f !important;
+  border-color: #1c573f !important;
+}
+:root.dark .pcac-schedule__header nav > *:last-child:hover:not(:disabled) {
+  background: #398363 !important;
+  border-color: #55a27e !important;
+}
+.pcac-schedule__header nav > *:hover:not(:disabled) { transform: translateY(-1px); }
+.pcac-schedule__header nav > *:disabled { opacity: .55; cursor: not-allowed; }
+.pcac-schedule__header nav svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.pcac-schedule__body {
+  display: flex;
+  flex: initial;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+  gap: 12px;
+  padding: 12px 16px 16px;
+}
+.pcac-schedule__body > .astryx-tab-list {
+  position: static;
+  z-index: auto;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid var(--pcac-line);
+  border-radius: 11px;
+  background: var(--pcac-panel-soft);
+  box-shadow: none;
+}
+.pcac-schedule .astryx-tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 5px;
+}
+.pcac-schedule .astryx-tab {
+  flex: 1 1 130px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--pcac-muted);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 720;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.pcac-schedule .astryx-tab[data-selected="true"],
+.pcac-schedule .astryx-tab[aria-selected="true"] {
+  color: #302718;
+  background: #e7c77f;
+  border-color: #c9a65c;
+  box-shadow: inset 0 -2px 0 #a77a32;
+}
+:root.dark .pcac-schedule .astryx-tab[data-selected="true"],
+:root.dark .pcac-schedule .astryx-tab[aria-selected="true"] {
+  color: #241f16;
+  background: #e0bd78;
+  border-color: #e0bd78;
+}
+.pcac-schedule__panel {
+  flex: initial;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  padding: 4px 0 10px;
+  overflow: visible;
+  color: var(--pcac-ink);
+  overflow-wrap: anywhere;
+}
+.pcac-schedule__panel :is(p, li, label, h3, strong, span) { overflow-wrap: anywhere; }
+.pcac-schedule label,
+.pcac-schedule #schedule-days-label {
+  display: block;
+  color: var(--pcac-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.pcac-schedule input {
+  width: 100%;
+  max-width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--pcac-line-strong);
+  border-radius: 9px;
+  background: var(--pcac-panel);
+  color: var(--pcac-ink);
+  box-shadow: none;
+}
+.pcac-schedule input:focus-visible,
+.pcac-schedule button:focus-visible,
+.pcac-schedule__panel:focus-visible {
+  outline: 2px solid var(--pcac-brass);
+  outline-offset: 2px;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 58px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--pcac-line-strong);
+  border-radius: 9px;
+  color: var(--pcac-ink);
+  background: var(--pcac-panel-soft);
+  font-size: 12px;
+  font-weight: 720;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] button[aria-pressed="true"] {
+  color: #ffffff !important;
+  background: var(--pcac-green) !important;
+  border-color: var(--pcac-green) !important;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 12%);
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] button[aria-pressed="false"] {
+  color: var(--pcac-ink) !important;
+  background: var(--pcac-panel-soft) !important;
+  border-color: var(--pcac-line) !important;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] button:disabled { opacity: .58; }
+.pcac-schedule__table,
+.pcac-schedule .overflow-x-auto {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pcac-line-strong) transparent;
+  border: 1px solid var(--pcac-line);
+  border-radius: 10px;
+  background: var(--pcac-panel);
+}
+.pcac-schedule table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  color: var(--pcac-ink);
+}
+.pcac-schedule__table table { min-width: 690px; table-layout: fixed; }
+.pcac-schedule__table th:first-child { width: 24%; }
+.pcac-schedule__table th:nth-child(2) { width: 7%; }
+.pcac-schedule__table th:nth-child(3) { width: 17%; }
+.pcac-schedule__table th:nth-child(n+4) { width: 7.42%; }
+.pcac-schedule table th {
+  padding: 9px 7px;
+  color: var(--pcac-ink);
+  background: var(--pcac-panel-soft);
+  font-size: 11px;
+  font-weight: 760;
+  line-height: 1.35;
+}
+.pcac-schedule table td {
+  padding: 8px 7px;
+  border-bottom: 1px solid var(--pcac-line);
+  color: var(--pcac-ink);
+  font-size: 11px;
+  line-height: 1.5;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pcac-schedule table tbody tr:nth-child(even) { background: var(--pcac-panel-soft); }
+.pcac-schedule table tbody tr:hover { background: var(--pcac-green-soft); }
+.pcac-schedule .text-muted-foreground { color: var(--pcac-muted) !important; }
+.pcac-schedule .text-primary { color: var(--pcac-green) !important; }
+:root.dark .pcac-schedule .text-primary { color: #9bd3b4 !important; }
+.pcac-schedule .pcac-week-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-block: 8px;
+  padding: 12px;
+  border: 1px solid var(--pcac-line);
+  border-inline-start: 3px solid var(--pcac-brass);
+  border-radius: 10px;
+  background: var(--pcac-panel);
+  color: var(--pcac-ink);
+  box-shadow: 0 2px 8px rgb(20 37 52 / 5%);
+}
+.pcac-schedule .pcac-week-card > p { color: var(--pcac-brass); }
+.pcac-schedule [data-slot="accordion-item"],
+.pcac-schedule [data-radix-accordion-item] { min-width: 0; border-color: var(--pcac-line); }
+.pcac-schedule [data-slot="accordion-trigger"],
+.pcac-schedule [data-radix-accordion-trigger] {
+  min-width: 0;
+  color: var(--pcac-ink);
+  white-space: normal;
+  text-align: left;
+}
+.pcac-schedule [data-slot="accordion-content"],
+.pcac-schedule [data-radix-accordion-content] {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--pcac-ink);
+  overflow-wrap: anywhere;
+}
+.pcac-schedule [role="alert"] {
+  margin: 8px 16px;
+  padding: 9px 12px;
+  border: 1px solid #d79a9a;
+  border-radius: 8px;
+  color: #8f3030;
+  background: #fff0f0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+:root.dark .pcac-schedule [role="alert"] {
+  color: #ffd8d8;
+  background: #482c31;
+  border-color: #8e5159;
+}
+@media (max-width: 760px) {
+  .pcac-schedule__header,
+  .pcac-schedule__body { padding-inline: 12px; }
+  .pcac-schedule__header { align-items: flex-start; }
+  .pcac-schedule__header nav { width: 100%; margin-left: 0; }
+  .pcac-schedule__header nav > * { flex: 1 1 145px; }
+  .pcac-schedule .astryx-tab-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .pcac-schedule .astryx-tab { width: 100%; min-height: 40px; }
+  .pcac-schedule__table table { min-width: 660px; }
+  .pcac-schedule .pcac-week-card { padding: 9px; }
+}
+@media (max-width: 420px) {
+  .pcac-schedule__header,
+  .pcac-schedule__body { padding-inline: 9px; }
+  .pcac-schedule__header nav > * { flex-basis: 100%; }
+  .pcac-schedule .astryx-tab { font-size: 11px; padding-inline: 6px; }
+  .pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] button { flex: 1 1 58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcac-schedule * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media print {
+  .pcac-schedule,
+  .pcac-schedule__body,
+  .pcac-schedule__panel { height: auto; max-height: none; overflow: visible; }
+}
+
+/* Final contrast pass — keep the schedule controls legible over the charcoal
+   student workspace, including Astryx buttons that do not forward aria-pressed. */
+.pcac-schedule {
+  --pcac-surface: #262d34;
+  --pcac-panel: #303a44;
+  --pcac-panel-soft: #37434e;
+  --pcac-ink: #f1f5f8;
+  --pcac-muted: #c0cbd4;
+  --pcac-line: #46535e;
+  --pcac-line-strong: #71808b;
+  --pcac-green: #287653;
+  --pcac-green-hover: #348965;
+  --pcac-green-soft: #294638;
+  --pcac-brass: #e0bd78;
+}
+:root:not(.dark) .pcac-schedule {
+  --pcac-surface: #f3f5f7;
+  --pcac-panel: #ffffff;
+  --pcac-panel-soft: #edf1f4;
+  --pcac-ink: #243342;
+  --pcac-muted: #526474;
+  --pcac-line: #d3dce3;
+  --pcac-line-strong: #9aaab6;
+  --pcac-green: #24694d;
+  --pcac-green-hover: #1c573f;
+  --pcac-green-soft: #e5f1e9;
+  --pcac-brass: #946b2d;
+}
+.pcac-schedule .pcac-schedule__panel,
+.pcac-schedule .pcac-schedule__panel :is(p, li, label, h3, h4, strong, span, small, legend) {
+  color: var(--pcac-ink);
+}
+.pcac-schedule .pcac-schedule__panel :is(.text-muted-foreground, [data-muted="true"]) {
+  color: var(--pcac-muted) !important;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] :is(button, [role="button"]) {
+  color: var(--pcac-ink) !important;
+  background: var(--pcac-panel-soft) !important;
+  border: 1px solid var(--pcac-line-strong) !important;
+  box-shadow: none !important;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] :is(
+  button[aria-pressed="true"],
+  button[data-state="on"],
+  button[data-selected="true"],
+  [role="button"][aria-pressed="true"],
+  [role="button"][data-state="on"],
+  [role="button"][data-selected="true"],
+  button:has(> svg),
+  [role="button"]:has(> svg)
+) {
+  color: #ffffff !important;
+  background: #287653 !important;
+  border-color: #55a27e !important;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 16%), 0 2px 7px rgb(0 0 0 / 12%) !important;
+}
+:root:not(.dark) .pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] :is(
+  button[aria-pressed="true"],
+  button[data-state="on"],
+  button[data-selected="true"],
+  [role="button"][aria-pressed="true"],
+  [role="button"][data-state="on"],
+  [role="button"][data-selected="true"],
+  button:has(> svg),
+  [role="button"]:has(> svg)
+) {
+  color: #ffffff !important;
+  background: #24694d !important;
+  border-color: #24694d !important;
+}
+.pcac-schedule [role="group"][aria-labelledby="schedule-days-label"] :is(button, [role="button"]) :is(svg, span) {
+  color: inherit !important;
+  stroke: currentColor;
+}
+.pcac-schedule .astryx-tab:not([data-selected="true"]):not([aria-selected="true"]) {
+  color: var(--pcac-muted) !important;
+  background: transparent !important;
+}
+.pcac-schedule .astryx-tab:is([data-selected="true"], [aria-selected="true"]) {
+  color: #292317 !important;
+  background: #e0bd78 !important;
+  border-color: #c49c50 !important;
+  box-shadow: inset 0 -2px 0 #946b2d !important;
+}
+.pcac-schedule :is(input, select, textarea) {
+  color: var(--pcac-ink) !important;
+  background: var(--pcac-panel) !important;
+  border-color: var(--pcac-line-strong) !important;
+}
+.pcac-schedule :is(input, select, textarea)::placeholder {
+  color: var(--pcac-muted) !important;
+  opacity: 1;
+}
+.pcac-schedule :is(.pcac-week-card, .pcac-week-card *) {
+  max-inline-size: 100%;
+}
+.pcac-schedule .pcac-week-card :is(p, li, td, th, span, strong) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pcac-schedule .pcac-week-card table {
+  width: 100%;
+  table-layout: fixed;
+}
+.pcac-schedule .pcac-week-card :is(td, th) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.pcac-schedule :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--pcac-brass) !important;
+  outline-offset: 2px;
+}
+
+/* Personalized planner preferences and timeline — neutral surfaces, semantic accents. */
+.pcac-schedule__preferences {
+  border-color: var(--pcac-line) !important;
+  background: var(--pcac-panel) !important;
+  color: var(--pcac-ink) !important;
+}
+.pcac-schedule__preferences > summary {
+  color: var(--pcac-ink);
+  list-style-position: inside;
+}
+.pcac-schedule__preferences > p {
+  color: var(--pcac-muted) !important;
+}
+.pcac-schedule__preferences :is(label, p, summary) {
+  overflow-wrap: anywhere;
+}
+.pcac-schedule__preferences input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  accent-color: var(--pcac-green);
+}
+.pcac-schedule__preferences > div {
+  border-color: var(--pcac-line);
+}
+.pcac-schedule .pcac-schedule__day {
+  margin-block-end: 8px;
+}
+.pcac-schedule .pcac-schedule__day:last-child {
+  margin-block-end: 0;
+}
+.pcac-schedule .pcac-schedule__today {
+  margin-block-end: 14px;
+}
+
+/* Inline material shortcuts stay inside the discipline cell and never change row sizing. */
+.pcac-material-shortcuts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.pcac-material-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 20px;
+  max-width: 100%;
+  padding: 2px 5px;
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: 5px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.pcac-material-shortcut:hover,
+.pcac-material-shortcut:focus-visible {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  outline: none;
+}
+.pcac-material-shortcut__icon { width: 12px; height: 12px; }
+.pcac-material-shortcut__external { width: 9px; height: 9px; opacity: .65; }
+.pcac-material-shortcut--secondary { color: var(--muted-foreground); border-style: dashed; }
+.pcac-material-shortcut--unavailable {
+  color: var(--muted-foreground);
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+  cursor: help;
+  opacity: 0.75;
+}
+@media (max-width: 720px) {
+  .pcac-material-shortcuts { display: flex; margin: 3px 0 0; }
+}
+
+/* Selo de atividade do resumo "Hoje" (Videoaula, Teoria, Questões, Simulado, Redação) quando
+   leva para a área correspondente: mantém a aparência do badge, só ganha affordance de clique. */
+.pcac-today-badge-link {
+  display: inline-flex;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pcac-today-badge-link:hover { filter: brightness(0.96); }
+.pcac-today-badge-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.pcac-today-badge-link--unavailable {
+  cursor: help;
+  opacity: 0.7;
+}
+
+/* Tema claro: o texto secundário e os selos neutros (Rotina/Pausa) do card "Hoje" ficavam com
+   contraste baixo sobre o fundo verde-água (Card variant="teal" da Astryx usa um texto cinza
+   pensado para fundos neutros). Escurecido só dentro deste cartão, sem mexer no tema global. */
+:root:not(.dark) .pcac-schedule__today {
+  --color-text-secondary: #1f3b33;
+}
+:root:not(.dark) .pcac-schedule__today .astryx-badge[data-variant="neutral"] {
+  background-color: #ffffff;
+  color: #1b1b1b;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
+}
+
+/* Navegação por semanas: cada semana recebe um acento próprio (ciclo de 5 tons). */
+.pcac-schedule .pcac-week--1 { --pcac-week-accent: #c79a45; }
+.pcac-schedule .pcac-week--2 { --pcac-week-accent: #3f9a72; }
+.pcac-schedule .pcac-week--3 { --pcac-week-accent: #4a8fd0; }
+.pcac-schedule .pcac-week--4 { --pcac-week-accent: #8f7bd6; }
+.pcac-schedule .pcac-week--5 { --pcac-week-accent: #2fa3a8; }
+.pcac-schedule .pcac-week {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--pcac-line);
+  border-block-start: 3px solid var(--pcac-week-accent);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--pcac-week-accent) 7%, var(--pcac-panel));
+}
+.pcac-schedule .pcac-week__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pcac-schedule .pcac-week__title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.pcac-schedule .pcac-week__title strong {
+  color: var(--pcac-ink);
+  font-size: 16px;
+  line-height: 1.2;
+}
+.pcac-schedule .pcac-week__title span {
+  color: var(--pcac-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.pcac-schedule .pcac-week__strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pcac-schedule .pcac-week__pip {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid color-mix(in oklab, var(--pcac-week-accent) 55%, var(--pcac-line));
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--pcac-week-accent) 12%, var(--pcac-panel));
+  color: var(--pcac-ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.pcac-schedule .pcac-week__pip:hover { background: color-mix(in oklab, var(--pcac-week-accent) 28%, var(--pcac-panel)); }
+.pcac-schedule .pcac-week__pip:active { transform: scale(.94); }
+.pcac-schedule .pcac-week__pip[aria-current="true"] {
+  border-color: var(--pcac-week-accent);
+  background: var(--pcac-week-accent);
+  color: #10161c;
+}
+.pcac-schedule .pcac-week__days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pcac-schedule .pcac-day-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border: 1px solid var(--pcac-line);
+  border-inline-start: 3px solid var(--pcac-week-accent);
+  border-radius: 10px;
+  background: var(--pcac-panel);
+  color: var(--pcac-ink);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.pcac-schedule .pcac-day-card:hover {
+  border-color: var(--pcac-week-accent);
+  background: color-mix(in oklab, var(--pcac-week-accent) 10%, var(--pcac-panel));
+}
+.pcac-schedule .pcac-day-card:active { transform: scale(.985); }
+.pcac-schedule .pcac-day-card[data-rest="true"] {
+  border-inline-start-color: var(--pcac-line-strong);
+  background: var(--pcac-panel-soft);
+}
+.pcac-schedule .pcac-day-card[data-today="true"] {
+  box-shadow: 0 0 0 2px var(--pcac-week-accent);
+}
+.pcac-schedule .pcac-day-card__date {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.pcac-schedule .pcac-day-card__date strong { font-size: 14px; line-height: 1.2; }
+.pcac-schedule .pcac-day-card__date span { color: var(--pcac-muted); font-size: 12px; }
+.pcac-schedule .pcac-day-card__date em {
+  margin-top: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--pcac-week-accent);
+  color: #10161c;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+.pcac-schedule .pcac-day-card__body { display: grid; gap: 3px; min-width: 0; }
+.pcac-schedule .pcac-day-card__load {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pcac-schedule .pcac-day-card__subjects {
+  overflow: hidden;
+  color: var(--pcac-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pcac-schedule .pcac-day-card__taf {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--pcac-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pcac-schedule .pcac-day-card svg { width: 14px; height: 14px; flex: none; }
+.pcac-schedule .pcac-day-card__go { color: var(--pcac-muted); }
+.pcac-schedule .pcac-week__hint {
+  margin: 10px 0 0;
+  color: var(--pcac-muted);
+  font-size: 12px;
+}
+
+/* Janela do dia: cronologia com trilho de horário. */
+.pcac-schedule .pcac-day-timeline {
+  margin: 0;
+  padding: 16px 18px;
+  list-style: none;
+}
+.pcac-schedule .pcac-day-timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px 30px minmax(0, 1fr);
+  gap: 10px;
+  padding-block-end: 14px;
+}
+.pcac-schedule .pcac-day-timeline__item:last-child { padding-block-end: 0; }
+.pcac-schedule .pcac-day-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 30px 0;
+  inset-inline-start: 76px;
+  width: 2px;
+  background: var(--pcac-line);
+}
+.pcac-schedule .pcac-day-timeline__time {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  padding-top: 5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.pcac-schedule .pcac-day-timeline__time strong { color: var(--pcac-ink); font-size: 13px; }
+.pcac-schedule .pcac-day-timeline__time span { color: var(--pcac-muted); font-size: 11px; }
+.pcac-schedule .pcac-day-timeline__dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--pcac-line-strong);
+  border-radius: 50%;
+  background: var(--pcac-panel-soft);
+  color: var(--pcac-muted);
+}
+.pcac-schedule .pcac-day-timeline__item[data-kind="study"] .pcac-day-timeline__dot {
+  border-color: var(--pcac-week-accent);
+  background: color-mix(in oklab, var(--pcac-week-accent) 22%, var(--pcac-panel));
+  color: var(--pcac-ink);
+}
+.pcac-schedule .pcac-day-timeline__dot svg { width: 15px; height: 15px; }
+.pcac-schedule .pcac-day-timeline__content {
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--pcac-line);
+  border-radius: 10px;
+  background: var(--pcac-panel);
+}
+.pcac-schedule .pcac-day-timeline__item:not([data-kind="study"]) .pcac-day-timeline__content {
+  border-style: dashed;
+  background: transparent;
+}
+.pcac-schedule .pcac-day-timeline__content p { margin: 0; overflow-wrap: anywhere; }
+.pcac-schedule .pcac-day-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--pcac-ink);
+  font-size: 13px;
+}
+.pcac-schedule .pcac-day-timeline__head > span:last-child {
+  margin-inline-start: auto;
+  color: var(--pcac-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pcac-schedule .pcac-day-timeline__topic {
+  margin-top: 6px !important;
+  color: var(--pcac-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pcac-schedule .pcac-day-timeline__detail {
+  margin-top: 4px !important;
+  color: var(--pcac-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.pcac-schedule .pcac-day-timeline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px !important;
+}
+.pcac-schedule .pcac-day-timeline__actions a {
+  padding: 5px 10px;
+  border: 1px solid var(--pcac-green);
+  border-radius: 7px;
+  color: var(--pcac-ink);
+  background: var(--pcac-green-soft);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pcac-schedule .pcac-day-timeline__actions a:hover { background: color-mix(in oklab, var(--pcac-green) 30%, var(--pcac-panel)); }
+.pcac-schedule .pcac-day-dialog__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Corpo da janela do dia: painel lateral com os totais por tipo + a cronologia, lado a lado em
+ * telas largas, para a janela usar a largura disponível de um jeito didático (não só esticar a
+ * coluna única de cards). Em telas estreitas os dois empilham, painel primeiro. */
+.pcac-schedule .pcac-day-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pcac-schedule .pcac-day-timeline .pcac-day-timeline__content { max-width: 760px; }
+@media (min-width: 760px) {
+  .pcac-schedule .pcac-day-window { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+  .pcac-schedule .pcac-day-sidebar {
+    position: sticky;
+    top: 0;
+    padding-inline-end: 16px;
+    border-inline-end: 1px solid var(--pcac-line);
+  }
+}
+.pcac-schedule .pcac-day-sidebar { padding: 2px 18px 14px; }
+.pcac-schedule .pcac-day-sidebar__title {
+  margin: 0 0 8px;
+  color: var(--pcac-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.pcac-schedule .pcac-day-sidebar__types {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pcac-schedule .pcac-day-sidebar__type {
+  --kind: #3b8fe0;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 8px;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid var(--pcac-line);
+  border-inline-start: 3px solid var(--kind);
+  border-radius: 9px;
+  background: var(--pcac-panel);
+}
+.pcac-schedule .pcac-day-sidebar__type[data-type="video"] { --kind: #8b6cf0; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="questoes"] { --kind: #e08a1e; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="redacao"] { --kind: #d9558a; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="revisao"] { --kind: #22a873; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="simulado"] { --kind: #d99a1c; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="exercicio"] { --kind: #e2607a; }
+.pcac-schedule .pcac-day-sidebar__type[data-type="compromisso"] { --kind: #6b7f95; }
+.pcac-schedule .pcac-day-sidebar__type:is([data-type="pausa"], [data-type="rotina"], [data-type="descanso"]) { --kind: #8a97a6; }
+.pcac-schedule .pcac-day-sidebar__type-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--kind);
+}
+.pcac-schedule .pcac-day-sidebar__type-icon svg { width: 14px; height: 14px; }
+.pcac-schedule .pcac-day-sidebar__type-label {
+  grid-column: 2;
+  color: var(--pcac-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pcac-schedule .pcac-day-sidebar__type-meta {
+  grid-column: 2;
+  color: var(--pcac-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 759px) {
+  .pcac-schedule .pcac-day-sidebar {
+    padding: 2px 18px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--pcac-line);
+  }
+  .pcac-schedule .pcac-day-sidebar__types { flex-direction: row; flex-wrap: wrap; }
+  .pcac-schedule .pcac-day-sidebar__type { flex: 1 1 150px; }
+}
+
+@media (max-width: 560px) {
+  .pcac-schedule .pcac-week { padding: 10px; }
+  .pcac-schedule .pcac-week__nav { flex-wrap: wrap; }
+  .pcac-schedule .pcac-week__title { order: -1; flex-basis: 100%; }
+  .pcac-schedule .pcac-week__nav > :not(.pcac-week__title) { flex: 1 1 0; }
+  .pcac-schedule .pcac-week__days { grid-template-columns: 1fr; }
+  .pcac-schedule .pcac-day-timeline { padding: 12px 10px; }
+  .pcac-schedule .pcac-day-timeline__item { grid-template-columns: 42px 26px minmax(0, 1fr); gap: 7px; }
+  .pcac-schedule .pcac-day-timeline__item:not(:last-child)::before { inset-inline-start: 61px; }
+  .pcac-schedule .pcac-day-timeline__dot { width: 26px; height: 26px; }
+  .pcac-schedule .pcac-day-sidebar__types { flex-direction: column; }
+  .pcac-schedule .pcac-day-sidebar__type { flex: 1 1 auto; }
+}
+
+
+/* Blocos recolhíveis da aba "Personalizar" (compromissos e lógica do plano). */
+.pcac-schedule .pcac-schedule__details {
+  border: 1px solid var(--pcac-line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--pcac-panel);
+  color: var(--pcac-ink);
+}
+.pcac-schedule .pcac-schedule__details > summary {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pcac-ink);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.pcac-schedule .pcac-schedule__details :is(label, p, summary, li) { overflow-wrap: anywhere; }
+.pcac-schedule .pcac-schedule__details input[type="checkbox"] { accent-color: var(--pcac-green); }
+/* Compromissos do aluno e explicação da lógica do plano (aba "Personalizar"). */
+.pcac-schedule .pcac-commitments__list {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.pcac-schedule .pcac-commitments__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--pcac-line);
+  border-radius: 10px;
+  background: var(--pcac-panel-soft);
+}
+.pcac-schedule .pcac-commitments__time {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pcac-ink);
+  white-space: nowrap;
+}
+.pcac-schedule .pcac-commitments__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pcac-ink);
+}
+.pcac-schedule .pcac-commitments__name small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--pcac-muted);
+}
+.pcac-schedule .pcac-commitments__form {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  align-items: end;
+}
+.pcac-schedule .pcac-commitments__days,
+.pcac-schedule .pcac-commitments__submit { grid-column: 1 / -1; }
+.pcac-schedule .pcac-commitments__select {
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 13px;
+}
+.pcac-schedule .pcac-commitments__error {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--destructive);
+}
+.pcac-schedule .pcac-commitments__hint {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--pcac-muted);
+}
+.pcac-schedule .pcac-logic { font-size: 12.5px; line-height: 1.55; color: var(--pcac-muted); }
+.pcac-schedule .pcac-logic strong { color: var(--pcac-ink); }
+.pcac-schedule .pcac-logic__blocks {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pcac-schedule .pcac-logic__blocks li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 7px 10px;
+  border: 1px solid var(--pcac-line);
+  border-left: 1px solid var(--pcac-brass);
+  border-radius: 8px;
+  background: var(--pcac-panel-soft);
+}
+.pcac-schedule .pcac-logic__rules { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.pcac-schedule .pcac-logic__note { margin: 12px 0 0; font-size: 11.5px; }
+
+.pcac-schedule__save-feedback { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; color: #2f9b6f; font-size: 12px; font-weight: 700; }
+.pcac-schedule__save-feedback svg { width: 15px; height: 15px; }
+.pcac-schedule__save-feedback--error { color: #d98b72; }
+.pcac-commitments__lock { width: 14px; height: 14px; color: #75d0a8; margin-left: auto; }
+.pcac-commitments__item .pcac-commitments__lock + button { margin-left: 4px; }
+.pcac-commitments__calculated { display: block; margin-top: 3px; color: var(--muted-foreground); font-size: 10px; }
+.pcac-delete-dialog__body { padding: 18px; }
+.pcac-delete-dialog__body p { margin: 0; }
+.pcac-delete-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.pcac-delete-dialog { overflow: hidden; }
+.pcac-delete-dialog__illustration { display: grid; place-items: center; width: 42px; height: 42px; margin: 16px 18px 0; border: 1px solid color-mix(in srgb, #e58d7b 40%, transparent); border-radius: 12px; color: #e58d7b; background: color-mix(in srgb, #e58d7b 12%, transparent); }
+.pcac-delete-dialog__illustration svg { width: 21px; height: 21px; }
+.pcac-delete-dialog__body { padding: 12px 18px 16px; }
+.pcac-delete-dialog__item { font-size: 14px; font-weight: 750; }
+.pcac-delete-dialog__meta { margin-top: 3px !important; font-size: 12px; color: var(--muted-foreground); }
+.pcac-delete-dialog__actions { margin-top: 16px; }
+.pcac-delete-dialog__summary { display: flex; align-items: center; gap: 11px; }
+.pcac-delete-dialog__illustration { flex: 0 0 auto; width: 40px; height: 40px; margin: 0; border-radius: 11px; }
+.pcac-delete-dialog { overflow: hidden; background: color-mix(in srgb, var(--background) 96%, #23443d); }
+.pcac-delete-dialog__header { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 8px 10px 8px 18px; border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent); }
+.pcac-delete-dialog__eyebrow { color: var(--muted-foreground); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.pcac-delete-dialog__content { padding: 18px 20px 20px; }
+.pcac-delete-dialog__hero { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border: 1px solid color-mix(in srgb, #e89a83 55%, transparent); border-radius: 15px; color: #f0a18c; background: linear-gradient(145deg, color-mix(in srgb, #e89a83 22%, transparent), color-mix(in srgb, #e89a83 7%, transparent)); box-shadow: 0 8px 20px color-mix(in srgb, #e89a83 12%, transparent); }
+.pcac-delete-dialog__hero svg { width: 23px; height: 23px; }
+.pcac-delete-dialog__content h2 { margin: 0; color: var(--foreground); font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+.pcac-delete-dialog__description { max-width: 310px; margin: 5px 0 14px; color: var(--muted-foreground); font-size: 12px; line-height: 1.45; }
+.pcac-delete-dialog__record { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+.pcac-delete-dialog__record strong { color: var(--foreground); font-size: 13px; }
+.pcac-delete-dialog__record span { color: var(--muted-foreground); font-size: 11px; }
+.pcac-delete-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+@media (max-width: 480px) { .pcac-delete-dialog__actions { flex-direction: column-reverse; } .pcac-delete-dialog__actions button { width: 100%; } }
+
+/* ===== Montagem do plano em três passos, largura total e janela do dia didática ===== */
+.pcac-schedule {
+  max-width: none;
+}
+.pcac-setup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+.pcac-setup__card {
+  --tone: #d99a1c;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, var(--pcac-line));
+  border-top: 3px solid var(--tone);
+  border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tone) 8%, var(--pcac-panel)), var(--pcac-panel) 60%);
+}
+.pcac-setup__card[data-tone="blue"] { --tone: #2f80d0; }
+.pcac-setup__card[data-tone="green"] { --tone: #1f9d6b; }
+.pcac-setup__card > header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pcac-setup__card > header b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--tone);
+  font-size: 15px;
+  font-weight: 900;
+}
+.pcac-setup__card h3 {
+  margin: 0;
+  color: var(--pcac-ink);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.pcac-setup__card > header p {
+  margin: 4px 0 0;
+  color: var(--pcac-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.pcac-setup__presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.pcac-setup__presets > button {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, var(--pcac-line));
+  border-radius: 12px;
+  color: var(--pcac-ink);
+  background: var(--pcac-panel);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.pcac-setup__presets > button:hover:not(:disabled) {
+  border-color: var(--tone);
+}
+.pcac-setup__presets > button[aria-pressed="true"] {
+  border-color: var(--tone);
+  color: #fff;
+  background: var(--tone);
+}
+.pcac-setup__presets > button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.pcac-setup__custom {
+  display: grid;
+  gap: 3px;
+  width: 104px;
+  color: var(--pcac-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.pcac-setup__result {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--pcac-ink);
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.pcac-setup__hint {
+  margin: 0;
+  color: var(--pcac-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Resumo no topo da janela do dia */
+.pcac-day-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px 4px;
+}
+.pcac-day-summary > span {
+  --tone: #d99a1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+  font-size: 13px;
+}
+.pcac-day-summary > span[data-tone="blue"] { --tone: #3b8fe0; }
+.pcac-day-summary > span[data-tone="green"] { --tone: #22a873; }
+.pcac-day-summary > span[data-tone="rose"] { --tone: #e2607a; }
+.pcac-day-summary svg {
+  width: 15px;
+  height: 15px;
+  color: var(--tone);
+}
+.pcac-day-summary small {
+  flex-basis: 100%;
+  opacity: 0.75;
+  font-size: 12.5px;
+}
+
+/* Linha do tempo: uma cor por tipo de atividade */
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item {
+  --kind: #3b8fe0;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="video"] { --kind: #8b6cf0; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="questoes"] { --kind: #e08a1e; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="redacao"] { --kind: #d9558a; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="revisao"] { --kind: #22a873; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="simulado"] { --kind: #d99a1c; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="exercicio"] { --kind: #e2607a; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-type="compromisso"] { --kind: #6b7f95; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item:is([data-type="pausa"], [data-type="rotina"], [data-type="descanso"]) { --kind: #8a97a6; }
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__dot {
+  border-color: var(--kind);
+  color: var(--kind);
+  background: color-mix(in srgb, var(--kind) 14%, transparent);
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item[data-kind="study"] .pcac-day-timeline__content {
+  border: 1px solid color-mix(in srgb, var(--kind) 40%, transparent);
+  border-left: 4px solid var(--kind);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--kind) 9%, transparent);
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__item:not([data-kind="study"]) .pcac-day-timeline__content {
+  border-radius: 12px;
+  opacity: 0.92;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__time strong {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__head > span:last-child {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: var(--kind);
+  background: color-mix(in srgb, var(--kind) 14%, transparent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__topic {
+  font-weight: 700;
+  text-align: left;
+  hyphens: manual;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__detail {
+  text-align: left;
+  hyphens: manual;
+}
+.pcac-day-timeline.pcac-day-timeline .pcac-day-timeline__actions a {
+  min-height: 38px;
+  border-radius: 10px;
+}

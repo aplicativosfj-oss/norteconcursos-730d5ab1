@@ -1,0 +1,580 @@
+/* ASTRYX · Meu Concurso
+   Operate surface: restrained graphite/navy, cool porcelain and teal;
+   warm gold is reserved for the active objective and the primary action. */
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window {
+  --mc-ink: #eaf1f3;
+  --mc-muted: #aabac1;
+  --mc-subtle: #7f939d;
+  --mc-surface: #172630;
+  --mc-surface-raised: #1d303a;
+  --mc-line: #344852;
+  --mc-teal: #72c2bd;
+  --mc-teal-ink: #173b3d;
+  --mc-gold: #d9b66f;
+  --mc-gold-ink: #292318;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  color: var(--mc-ink);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__heading h1 {
+  margin: 0;
+  color: var(--mc-ink);
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__heading p {
+  margin: 4px 0 0;
+  color: var(--mc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__active-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  color: var(--mc-teal);
+  font-size: 11px;
+  font-weight: 700;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__active-state svg {
+  width: 14px;
+  height: 14px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 10px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mc-line);
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-art {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #22333b;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-body {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 0;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--mc-teal);
+  font-size: 11px;
+  font-weight: 700;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__status {
+  padding: 3px 8px;
+  border: 1px solid var(--mc-line);
+  border-radius: 5px;
+  color: var(--mc-muted);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__title-group h2 {
+  margin: 0;
+  color: var(--mc-ink);
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__title-group p {
+  margin: 5px 0 0;
+  color: var(--mc-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__summary {
+  display: grid;
+  gap: 4px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__exam-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mc-muted);
+  font-size: 11px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__exam-date svg {
+  width: 14px;
+  height: 14px;
+  color: var(--mc-teal);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__exam-date strong {
+  color: var(--mc-ink);
+  font-variant-numeric: tabular-nums;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 5px 0;
+  border-block: 1px solid var(--mc-line);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__fact {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__fact dt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mc-muted);
+  font-size: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__fact dt svg {
+  width: 13px;
+  height: 13px;
+  color: var(--mc-teal);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__fact dd {
+  margin: 0;
+  color: var(--mc-ink);
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__primary-action,
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__secondary-action,
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__clear-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__primary-action {
+  color: var(--mc-gold-ink);
+  background: var(--mc-gold);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__secondary-action {
+  color: var(--mc-ink);
+  border-color: var(--mc-line);
+  background: transparent;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__clear-action {
+  color: #e5b6a0;
+  border-color: #765448;
+  background: transparent;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__official-link {
+  color: var(--mc-teal);
+  font-size: 11px;
+  text-underline-offset: 3px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__actions :is(a, button):hover {
+  transform: translateY(-1px);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__actions :is(a, button):focus-visible,
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list button:focus-visible,
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog a:focus-visible {
+  outline: 2px solid var(--mc-teal);
+  outline-offset: 3px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__others {
+  display: grid;
+  gap: 6px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__section-heading h2 {
+  margin: 0;
+  color: var(--mc-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__section-heading > span {
+  color: var(--mc-subtle);
+  font-size: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  margin: 0;
+  padding: 2px;
+  max-block-size: clamp(88px, 36dvh, 230px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  list-style: none;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--mc-line);
+  border-radius: 7px;
+  background: var(--mc-surface);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list-copy strong {
+  color: var(--mc-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list-copy span {
+  color: var(--mc-muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list.is-locked li {
+  background: var(--mc-surface-raised);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__lock-label {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--mc-muted);
+  font-size: 9px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--mc-line);
+  border-radius: 6px;
+  color: var(--mc-teal);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list button svg { width: 12px; height: 12px; }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--mc-line);
+  border-radius: 10px;
+  color: var(--mc-muted);
+  background: var(--mc-surface);
+  font-size: 12px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__empty > svg { flex: 0 0 auto; color: var(--mc-teal); }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__empty p { margin: 0; }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__empty a { color: var(--mc-teal); font-weight: 700; white-space: nowrap; }
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--mc-line);
+  border-radius: 10px;
+  color: var(--mc-ink);
+  background: var(--mc-surface);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__heading h2 {
+  margin: 0;
+  color: var(--mc-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__heading p {
+  margin: 3px 0 0;
+  color: var(--mc-muted);
+  font-size: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  max-block-size: 108px;
+  overflow-y: auto;
+  list-style: none;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--mc-line);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__edition-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__edition-info > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--mc-teal);
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__edition-info div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__edition-info strong {
+  color: var(--mc-ink);
+  font-size: 11px;
+  line-height: 1.25;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__edition-info span {
+  color: var(--mc-muted);
+  font-size: 10px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  color: var(--mc-teal);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .my-contest-expired {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #8a7145;
+  border-radius: 8px;
+  color: #e8cb8e;
+  background: #332b1c;
+  font-size: 11px;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__message {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__message button { min-height: 32px; }
+
+/* Light mode uses the same hierarchy, with porcelain canvas and ink text. */
+:root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window {
+  --mc-ink: #1c2c35;
+  --mc-muted: #526671;
+  --mc-subtle: #637782;
+  --mc-surface: #ffffff;
+  --mc-surface-raised: #f5f8f9;
+  --mc-line: #d7e0e4;
+  --mc-teal: #246f70;
+  --mc-teal-ink: #ffffff;
+  --mc-gold: #d4aa60;
+  --mc-gold-ink: #2b2418;
+}
+:root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-art { background: #e4ebee; }
+:root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__clear-action { color: #92563e; border-color: #d8b6a7; }
+:root:not(.dark) .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .my-contest-expired { color: #79551a; border-color: #e2c98f; background: #fff8e8; }
+
+
+/* Keep the planner shortcuts and role selector in the same workspace. */
+.app-shell[data-area="student"] #dashboard-content:has(.my-contest-one-window) {
+  padding-block-start: 12px !important;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav > a {
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 7px;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav > a > svg {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav > a > span > span:first-child {
+  font-size: .75rem;
+  line-height: 1.2;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav > a > span > span + span {
+  display: none;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__title-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker {
+  --role-accent: var(--mc-teal);
+  display: inline-grid;
+  flex: 0 0 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--role-accent);
+  background: color-mix(in srgb, var(--role-accent) 12%, var(--mc-surface));
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="gold"] { --role-accent: #9b681c; }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="rose"] { --role-accent: #a03958; }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="blue"] { --role-accent: #356bad; }
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="violet"] { --role-accent: #7851a1; }
+.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="gold"] { --role-accent: #e4ba75; }
+.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="rose"] { --role-accent: #e6a0b6; }
+.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="blue"] { --role-accent: #8fbbed; }
+.dark .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__role-marker[data-tone="violet"] { --role-accent: #c2afea; }
+
+.app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+@media (min-width: 980px) {
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase[data-has-options="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__heading {
+    grid-column: 1 / -1;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 7px;
+    padding: 8px;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-topline {
+    gap: 3px 6px;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__facts {
+    gap: 5px;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list,
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .edital-catalog__list {
+    grid-template-columns: 1fr;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__list {
+    max-block-size: clamp(88px, 19dvh, 132px);
+  }
+}
+
+@media (max-width: 370px) {
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .contest-showcase__featured-art {
+    display: none;
+  }
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window .study-planning-nav > a > svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell[data-area="student"] #dashboard-content .my-contest-one-window * { transition: none !important; }
+}

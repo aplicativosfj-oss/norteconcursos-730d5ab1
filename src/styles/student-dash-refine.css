@@ -1,0 +1,104 @@
+/* Área do aluno · refinamento (claro e escuro) */
+@media (min-width: 900px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi {
+    display: grid !important; grid-template-columns: 40px minmax(0, 1fr) auto !important; align-items: center !important; gap: 12px !important;
+    padding: 14px 16px !important; border-radius: 14px !important; min-height: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > svg {
+    width: 40px !important; height: 40px !important; padding: 10px !important; border-radius: 11px !important; box-sizing: border-box; stroke-width: 2 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi > span:not(.nv-spark) { display: grid !important; gap: 1px !important; min-width: 0; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi small { font-size: 11px !important; font-weight: 700 !important; letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi strong { font-size: 1.5rem !important; line-height: 1.1 !important; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi em { font-style: normal; font-size: 12px !important; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi .nv-spark { width: 72px !important; height: 28px !important; opacity: .9; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi .nv-spark svg { width: 72px !important; height: 28px !important; }
+
+  /* Acesso rápido: texto em duas linhas, sem corte; ícone discreto */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile { border-radius: 14px !important; min-height: 120px; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__body { padding: 10px 12px !important; gap: 8px !important; align-items: flex-end; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile__icon { width: 28px !important; height: 28px !important; border-radius: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile small {
+    white-space: normal !important; overflow: hidden !important; text-overflow: clip !important;
+    display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 11.5px !important; line-height: 1.3 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile strong { font-size: 14px !important; letter-spacing: -.01em; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-label { font-size: 12px !important; letter-spacing: .1em; text-transform: uppercase; }
+}
+
+/* Modo claro: cartões brancos com borda e sombra suaves, textos escuros */
+html:root:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi {
+  background: #ffffff !important; border: 1px solid #dfe5ee !important; box-shadow: 0 1px 2px rgb(16 24 40 / .05), 0 8px 20px -14px rgb(16 24 40 / .18) !important; color: #162033 !important;
+}
+html:root:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi :is(strong, small) { color: #162033 !important; }
+html:root:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpi em { color: #4b5770 !important; opacity: 1; }
+html:root:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ncx-tile { border: 1px solid #dfe5ee !important; box-shadow: 0 8px 20px -14px rgb(16 24 40 / .25) !important; }
+
+/* Seu ritmo de estudo: resumo em faixa única, gráfico mais alto, colunas com trilho */
+html body .student-home.sh2 .nv-summary { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 !important; padding: 0 !important; border: 1px solid color-mix(in oklab, currentColor 12%, transparent) !important; border-radius: 12px !important; overflow: hidden; background: color-mix(in oklab, currentColor 3%, transparent) !important; }
+html body .student-home.sh2 .nv-summary > div { display: grid !important; gap: 2px !important; padding: 10px 16px !important; border: 0 !important; border-radius: 0 !important; background: none !important; }
+html body .student-home.sh2 .nv-summary > div + div { border-left: 1px solid color-mix(in oklab, currentColor 12%, transparent) !important; }
+html body .student-home.sh2 .nv-summary dt { font-size: 10.5px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+html body .student-home.sh2 .nv-summary dd { margin: 0; font-size: 1.375rem !important; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-align: left !important; }
+html body .student-home.sh2 .nv-summary dd span { font-size: 12px; font-weight: 500; opacity: .65; }
+html body .student-home.sh2 .nv-legend { font-size: 11.5px !important; gap: 14px !important; opacity: .85; }
+html body .student-home.sh2 .nv-legend i { border-radius: 3px !important; }
+.nv-slot { fill: color-mix(in oklab, currentColor 5%, transparent); }
+.nv-chart .nv-grid { stroke-dasharray: 2 4; opacity: .6; }
+.nv-chart .nv-axis { font-size: 11px; }
+html body .student-home.sh2 .ncx-footer { border-top: 1px solid color-mix(in oklab, currentColor 10%, transparent); padding-top: 10px !important; }
+
+/* Gráficos: interação mais evidente (coluna acesa ao apontar, barra com brilho, entrada mais visível) */
+.nv-chart { cursor: crosshair; }
+.nv-chart .nv-bars .nv-slot { transition: fill .18s ease; }
+.nv-chart .nv-bars:hover .nv-slot { fill: rgb(229 184 94 / .14); }
+.nv-chart .nv-bars:hover path { filter: drop-shadow(0 0 6px currentColor) brightness(1.15); }
+.nv-chart .nv-bars { transition-duration: 900ms !important; }
+.nv-chart .nv-bars path { transition: filter .18s ease; }
+@media (prefers-reduced-motion: reduce) { .nv-chart .nv-bars:hover path { filter: none; } }
+
+/* Ritmo de estudo: cartão mais enxuto */
+html body .student-home.sh2 .nv-summary > div { padding: 7px 14px !important; }
+html body .student-home.sh2 .nv-summary dd { font-size: 1.125rem !important; }
+html body .student-home.sh2 .nv-figure { margin: 6px 0 0 !important; }
+html body .student-home.sh2 .nv-legend { margin-bottom: 2px !important; }
+html body .student-home.sh2 .ncx-panel { gap: 8px !important; }
+html body .student-home.sh2 .ncx-footer { padding-top: 8px !important; }
+html body .student-home.sh2 .ncx-footer :is(button, a) { min-height: 32px !important; padding-block: 4px !important; font-size: 12.5px !important; }
+
+/* Acertos e erros: resumo em uma faixa de 4, gráfico baixo, disciplinas em lista densa de duas colunas */
+html body .student-home.sh2 .nv-summary.nv-summary--four { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+html body .student-home.sh2 .nv-summary dt { display: flex; align-items: center; gap: 6px; }
+html body .student-home.sh2 .ncx-meters { margin-top: 4px !important; }
+html body .student-home.sh2 .ncx-meters h3, html body .student-home.sh2 .ncx-meters > p { font-size: 10.5px !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin: 0 0 4px !important; }
+@media (min-width: 1100px) {
+  html body .student-home.sh2 .ncx-meters ul, html body .student-home.sh2 .ncx-meters ol { display: grid !important; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+html body .student-home.sh2 .ncx-meters li > * { display: grid !important; grid-template-columns: minmax(0, 1fr) 90px 52px 16px !important; align-items: center !important; gap: 10px !important; padding: 6px 4px !important; min-height: 0 !important; }
+html body .student-home.sh2 .ncx-meters li { border-bottom: 1px solid color-mix(in oklab, currentColor 8%, transparent) !important; }
+html body .student-home.sh2 .ncx-meters__name { font-size: 12.5px !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+html body .student-home.sh2 .ncx-meters__bar { height: 5px !important; border-radius: 99px; }
+html body .student-home.sh2 .ncx-meters__value { display: flex !important; flex-direction: column; align-items: flex-end; font-size: 12.5px !important; line-height: 1.1; font-variant-numeric: tabular-nums; }
+html body .student-home.sh2 .ncx-meters__value small, html body .student-home.sh2 .ncx-meters__value span { font-size: 10.5px !important; opacity: .65; }
+html body .student-home.sh2 .ncx-flag { display: inline-flex !important; font-size: 0 !important; color: #f59e0b !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html body .student-home.sh2 .ncx-flag svg { width: 14px !important; height: 14px !important; }
+html body .student-home.sh2 .nv-chart .nv-tag { font-size: 10.5px; font-weight: 700; }
+
+/* Hoje: cabeçalho e rodapé mais baixos, sem vão no corpo */
+@media (min-width: 900px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-board { gap: 12px !important; align-items: stretch; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card { border-radius: 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__head { min-height: 0 !important; padding: 10px 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__head :is(h2, h3) { font-size: 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__body { padding: 10px 14px !important; gap: 8px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__foot { min-height: 0 !important; padding: 8px 14px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__foot :is(a, button) { min-height: 34px !important; padding-block: 6px !important; font-size: 13px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-stack { gap: 12px !important; }
+}
+
+/* Editais e acervo: os dias para a prova já aparecem no relógio da faixa do topo; aqui sobram */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-countdown { display: none !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest { gap: 10px !important; padding: 14px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__cover { width: 56px !important; height: auto !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action { min-height: 46px !important; padding: 6px 10px !important; border-radius: 11px !important; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-bank { border-radius: 14px !important; }

@@ -1,0 +1,47 @@
+/* Modo claro, painéis internos: acabamento único. Fundo cinza-azulado frio, cartões brancos, tinta azul-petróleo;
+   faixas escuras (banner, hero) mantêm texto claro; dourado vira âmbar escuro quando é texto sobre fundo claro (AA). */
+:root:not(.dark) {
+  --lm-amber-ink: #7a4d08;
+  --lm-on-dark: #ffffff;
+  --lm-on-dark-soft: #d3dbe6;
+}
+
+/* Faixas escuras com imagem: números e textos claros (antes herdavam tinta escura do tema). */
+:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.workspace-banner, .page-hero, .exam-simulator-hero, .mock-result-hero) :is(.hero-stat strong, .hero-stat b, h1, h2, strong.tabular) { color: var(--lm-on-dark) !important; }
+:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.workspace-banner, .page-hero) :is(.hero-stat span, p, small, .text-slate-200, .text-slate-300) { color: var(--lm-on-dark-soft) !important; }
+
+/* Texto dourado sobre fundo claro. */
+:root:not(.dark) .app-shell[data-area] #dashboard-content :is(a, button, span, b, strong).text-primary:not(:is(.workspace-banner, .page-hero, .sh2-hero, [class*="hero"]) *) { color: var(--lm-amber-ink) !important; }
+:root:not(.dark) .app-shell[data-area] #dashboard-content :is(.rka-reload, [class*="reload"], .empty-state a, .empty-state button) { color: var(--lm-amber-ink); }
+
+/* Superfícies: borda e sombra frias, em vez de bege. */
+:root:not(.dark) .app-shell[data-area="student"] :is(.card, [class*="rounded-xl"].border, [class*="rounded-2xl"].border) { border-color: #d7dce1; }
+:root:not(.dark) .app-shell[data-area] .app-content { background: #f1f3f5; }
+
+/* Barra superior do aluno no modo claro: fundo branco-frio com borda e sombra definidas, textos firmes e ícones com cor. */
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar {
+  --tb-ink: #14213a;
+  --tb-mute: #3b475c;
+  --tb-gold: #b7791f;
+  background: linear-gradient(180deg, #ffffff, #f3f6fa) !important;
+  box-shadow: 0 1px 0 #d3dae5, 0 8px 18px -14px rgb(20 33 58 / 38%) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger { color: #26324a !important; font-weight: 650 !important; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__icon-wrap { color: #b45309 !important; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger:hover,
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .student-top-navigation__trigger[aria-expanded="true"] {
+  background: linear-gradient(180deg, transparent, rgb(183 121 31 / 12%)) !important;
+}
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions { border-left-color: #cfd7e3 !important; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-scale button, button) {
+  color: #26324a;
+  background: #eef2f7 !important;
+}
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .panel-text-scale button, button):hover {
+  color: #8a4b05;
+  background: #fdebc8 !important;
+}
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-streak { background: #ffedd5 !important; color: #9a3412; }
+html:not(.dark) body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_) .app-streak svg { color: #ea580c; }

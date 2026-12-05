@@ -1,0 +1,1031 @@
+{
+  "contest_name": "PC-AC 2026",
+  "discipline": "Análise de Dados e Informações",
+  "snapshot_date": "2026-11-21",
+  "modules": 12,
+  "quiz_items": 78,
+  "authorial_not_official": true,
+  "read_only_snapshot": true,
+  "materials": [
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O relatório deve descrever fontes, método e limitações.",
+          "why": "Certo. Relatório deve informar quais bases foram usadas, datas, procedimentos de tratamento, método de cruzamento e limitações. Sem isso, a conclusão não pode ser reproduzida ou auditada."
+        },
+        {
+          "a": false,
+          "q": "Uma correspondência entre registros comprova automaticamente identidade.",
+          "why": "Errado. Mesmo identificadores parecidos podem representar pessoas ou entidades distintas. Correspondência entre campos é indício de ligação, não comprovação automática de identidade; confirme com outras fontes."
+        },
+        {
+          "a": true,
+          "q": "Uma junção um-para-muitos pode multiplicar linhas.",
+          "why": "Certo. Em relação um-para-muitos, uma linha da tabela A pode corresponder a várias linhas da B. Exemplo: uma pessoa relacionada a três ocorrências aparecerá em três linhas após o JOIN, sem significar três pessoas."
+        },
+        {
+          "a": false,
+          "q": "A hipótese analítica deve ser formulada de modo que não possa ser contrariada pelos dados.",
+          "why": "Errado. Hipótese útil deve ser testável e passível de refutação por evidências. Formular enunciado que nunca possa ser contrariado impede verificar se a explicação é boa."
+        },
+        {
+          "a": true,
+          "q": "O relatório deve distinguir resultados observados de inferências e conclusões.",
+          "why": "Certo. Dado observado, inferência e conclusão têm níveis de certeza diferentes. Exemplo: 'houve cinco transferências' é fato; 'pode haver fracionamento intencional' é hipótese a apurar."
+        }
+      ],
+      "slug": "pcac-2026-analise-dados-cruzamento-hipoteses-relatorios",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "Cruzamento de registros, hipóteses, validação e relatórios",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O relatório deve descrever fontes, método e limitações.",
+            "why": "Certo. Relatório deve informar quais bases foram usadas, datas, procedimentos de tratamento, método de cruzamento e limitações. Sem isso, a conclusão não pode ser reproduzida ou auditada."
+          },
+          {
+            "a": false,
+            "q": "Uma correspondência entre registros comprova automaticamente identidade.",
+            "why": "Errado. Mesmo identificadores parecidos podem representar pessoas ou entidades distintas. Correspondência entre campos é indício de ligação, não comprovação automática de identidade; confirme com outras fontes."
+          },
+          {
+            "a": true,
+            "q": "Uma junção um-para-muitos pode multiplicar linhas.",
+            "why": "Certo. Em relação um-para-muitos, uma linha da tabela A pode corresponder a várias linhas da B. Exemplo: uma pessoa relacionada a três ocorrências aparecerá em três linhas após o JOIN, sem significar três pessoas."
+          },
+          {
+            "a": false,
+            "q": "A hipótese analítica deve ser formulada de modo que não possa ser contrariada pelos dados.",
+            "why": "Errado. Hipótese útil deve ser testável e passível de refutação por evidências. Formular enunciado que nunca possa ser contrariado impede verificar se a explicação é boa."
+          },
+          {
+            "a": true,
+            "q": "O relatório deve distinguir resultados observados de inferências e conclusões.",
+            "why": "Certo. Dado observado, inferência e conclusão têm níveis de certeza diferentes. Exemplo: 'houve cinco transferências' é fato; 'pode haver fracionamento intencional' é hipótese a apurar."
+          }
+        ],
+        "method": "Conferência individual de 5 gabaritos, inferências e explicações com exemplos de fontes, cruzamento, temporalidade e rastreabilidade",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:09Z",
+        "review_type": "didactic_manual",
+        "source_note": "Aula alinhada ao tópico de Análise de Dados e Informações do edital. Procedimentos devem observar autorização, proteção de dados e normas institucionais.",
+        "topic_label": "Cruzamento de registros, hipóteses, validação e relatórios",
+        "material_slug": "pcac-2026-analise-dados-cruzamento-hipoteses-relatorios"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "A proximidade temporal entre dois eventos prova que um causou o outro.",
+          "why": "Errado. Um evento acontecer antes de outro não prova causa. Exemplo: dois acessos próximos no tempo podem ser independentes; é necessário avaliar contexto, mecanismo e evidências adicionais."
+        },
+        {
+          "a": true,
+          "q": "Em um grafo de vínculos, entidades podem ser representadas por nós e relações por arestas.",
+          "why": "Certo. Em grafo, nós podem representar pessoas, contas ou dispositivos; arestas representam conexões explicitamente definidas. A legenda deve explicar que vínculo cada ligação significa."
+        },
+        {
+          "a": true,
+          "q": "Um vínculo indireto entre A e C pode ocorrer por intermédio de B.",
+          "why": "Certo. Uma sequência A–B e B–C cria caminho indireto entre A e C por intermédio de B. Isso não autoriza afirmar que existe aresta direta A–C."
+        },
+        {
+          "a": false,
+          "q": "Metadados de chamadas revelam necessariamente o conteúdo da conversa.",
+          "why": "Errado. Registros de chamadas podem conter horário, duração e identificadores, mas não necessariamente a fala ou mensagem. Conteúdo requer fonte apropriada e não pode ser inferido só de metadados."
+        },
+        {
+          "a": false,
+          "q": "A distância em linha reta entre dois pontos é sempre igual ao trajeto percorrido por vias.",
+          "why": "Errado. Distância retilínea é o segmento direto entre pontos; percurso por vias depende de ruas, rios, desvios e barreiras. O trajeto real normalmente é igual ou maior que a reta."
+        },
+        {
+          "a": false,
+          "q": "A coincidência temporal e espacial, isoladamente, prova que duas entidades participaram do mesmo evento.",
+          "why": "Errado. Estar próximo no espaço e tempo pode ser coincidência ou registro impreciso; não comprova participação conjunta. Verifique precisão do local, horários, identidade e outras evidências."
+        },
+        {
+          "a": true,
+          "q": "Uma análise integrada deve identificar fontes, períodos e limitações de cada dimensão.",
+          "why": "Certo. Integrar dados temporais, espaciais e de comunicação requer registrar fonte, método, fuso, precisão e lacunas em cada dimensão. Sem isso, uma aparente convergência pode ser enganosa."
+        }
+      ],
+      "slug": "pcac-2026-analise-dados-vinculos-redes-linhas-tempo-geografia",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "Análise temporal, vínculos, comunicações e geográfica",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "A proximidade temporal entre dois eventos prova que um causou o outro.",
+            "why": "Errado. Um evento acontecer antes de outro não prova causa. Exemplo: dois acessos próximos no tempo podem ser independentes; é necessário avaliar contexto, mecanismo e evidências adicionais."
+          },
+          {
+            "a": true,
+            "q": "Em um grafo de vínculos, entidades podem ser representadas por nós e relações por arestas.",
+            "why": "Certo. Em grafo, nós podem representar pessoas, contas ou dispositivos; arestas representam conexões explicitamente definidas. A legenda deve explicar que vínculo cada ligação significa."
+          },
+          {
+            "a": true,
+            "q": "Um vínculo indireto entre A e C pode ocorrer por intermédio de B.",
+            "why": "Certo. Uma sequência A–B e B–C cria caminho indireto entre A e C por intermédio de B. Isso não autoriza afirmar que existe aresta direta A–C."
+          },
+          {
+            "a": false,
+            "q": "Metadados de chamadas revelam necessariamente o conteúdo da conversa.",
+            "why": "Errado. Registros de chamadas podem conter horário, duração e identificadores, mas não necessariamente a fala ou mensagem. Conteúdo requer fonte apropriada e não pode ser inferido só de metadados."
+          },
+          {
+            "a": false,
+            "q": "A distância em linha reta entre dois pontos é sempre igual ao trajeto percorrido por vias.",
+            "why": "Errado. Distância retilínea é o segmento direto entre pontos; percurso por vias depende de ruas, rios, desvios e barreiras. O trajeto real normalmente é igual ou maior que a reta."
+          },
+          {
+            "a": false,
+            "q": "A coincidência temporal e espacial, isoladamente, prova que duas entidades participaram do mesmo evento.",
+            "why": "Errado. Estar próximo no espaço e tempo pode ser coincidência ou registro impreciso; não comprova participação conjunta. Verifique precisão do local, horários, identidade e outras evidências."
+          },
+          {
+            "a": true,
+            "q": "Uma análise integrada deve identificar fontes, períodos e limitações de cada dimensão.",
+            "why": "Certo. Integrar dados temporais, espaciais e de comunicação requer registrar fonte, método, fuso, precisão e lacunas em cada dimensão. Sem isso, uma aparente convergência pode ser enganosa."
+          }
+        ],
+        "method": "Conferência individual de 7 gabaritos, inferências e explicações com exemplos de fontes, cruzamento, temporalidade e rastreabilidade",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:09Z",
+        "review_type": "didactic_manual",
+        "source_note": "Complemento didático autoral do Anexo III do Edital PC-AC 2026. Questões autorais, não oficiais.",
+        "topic_label": "Análise temporal, vínculos, comunicações e geográfica",
+        "material_slug": "pcac-2026-analise-dados-vinculos-redes-linhas-tempo-geografia"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Dados estruturados seguem um esquema de campos previamente definido.",
+          "why": "Certo. Dados estruturados seguem campos e tipos em esquema definido, como tabela com colunas para data, município e código. Isso facilita consultas e validação."
+        },
+        {
+          "a": false,
+          "q": "Um arquivo JSON é necessariamente não estruturado.",
+          "why": "Errado. JSON é semiestruturado: usa chaves e valores para organizar conteúdo, sem exigir estrutura tabular rígida. Não é necessariamente dado não estruturado."
+        },
+        {
+          "a": false,
+          "q": "A aparência oficial garante que todos os registros sejam exatos e atuais.",
+          "why": "Errado. Registro com aparência oficial pode conter erro, campo desatualizado ou inserção incorreta. Verifique origem, método de atualização, data e consistência antes de utilizá-lo."
+        },
+        {
+          "a": true,
+          "q": "A avaliação de uma fonte deve considerar sua origem e sua adequação à pergunta.",
+          "why": "Certo. Uma fonte deve ser avaliada pela origem, confiabilidade, cobertura e pertinência à pergunta. Base adequada a estudo anual pode não servir para analisar eventos de determinada hora."
+        },
+        {
+          "a": true,
+          "q": "A proveniência descreve a origem e o percurso de um dado ou informação.",
+          "why": "Certo. Proveniência documenta origem e percurso de um dado, incluindo produtor, coleta e transformações. Preservar essa informação permite rastrear conclusões e detectar erros."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-01-fundamentos-ciclo-analitico",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "1. Conceitos fundamentais de dados, informação e conhecimento",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Dados estruturados seguem um esquema de campos previamente definido.",
+            "why": "Certo. Dados estruturados seguem campos e tipos em esquema definido, como tabela com colunas para data, município e código. Isso facilita consultas e validação."
+          },
+          {
+            "a": false,
+            "q": "Um arquivo JSON é necessariamente não estruturado.",
+            "why": "Errado. JSON é semiestruturado: usa chaves e valores para organizar conteúdo, sem exigir estrutura tabular rígida. Não é necessariamente dado não estruturado."
+          },
+          {
+            "a": false,
+            "q": "A aparência oficial garante que todos os registros sejam exatos e atuais.",
+            "why": "Errado. Registro com aparência oficial pode conter erro, campo desatualizado ou inserção incorreta. Verifique origem, método de atualização, data e consistência antes de utilizá-lo."
+          },
+          {
+            "a": true,
+            "q": "A avaliação de uma fonte deve considerar sua origem e sua adequação à pergunta.",
+            "why": "Certo. Uma fonte deve ser avaliada pela origem, confiabilidade, cobertura e pertinência à pergunta. Base adequada a estudo anual pode não servir para analisar eventos de determinada hora."
+          },
+          {
+            "a": true,
+            "q": "A proveniência descreve a origem e o percurso de um dado ou informação.",
+            "why": "Certo. Proveniência documenta origem e percurso de um dado, incluindo produtor, coleta e transformações. Preservar essa informação permite rastrear conclusões e detectar erros."
+          }
+        ],
+        "method": "Conferência individual de 5 gabaritos, inferências e explicações com exemplos de fontes, cruzamento, temporalidade e rastreabilidade",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:09Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "1. Conceitos fundamentais de dados, informação e conhecimento",
+        "material_slug": "pcac-2026-guia-analise-dados-01-fundamentos-ciclo-analitico"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A coleta deve considerar finalidade, período, fontes e campos necessários.",
+          "why": "Certo. Antes de coletar, defina pergunta analítica, período, fontes e campos necessários. Coletar tudo indiscriminadamente pode aumentar erros e exposição de dados pessoais."
+        },
+        {
+          "a": false,
+          "q": "A padronização deve apagar o valor original.",
+          "why": "Errado. Padronização não deve apagar valor original sem registro. Exemplo: converter '21/11/2026' em formato ISO para análise mantendo o texto de origem assegura rastreabilidade."
+        },
+        {
+          "a": true,
+          "q": "Um campo vazio pode representar situação diferente de zero ou resposta negativa.",
+          "why": "Certo. Campo vazio pode significar desconhecido, não informado ou não aplicável; não equivale necessariamente a zero ou 'não'. A interpretação depende do dicionário de dados."
+        },
+        {
+          "a": false,
+          "q": "Registros com nomes semelhantes devem ser automaticamente excluídos como duplicados.",
+          "why": "Errado. Nome parecido não basta para identificar duplicata: homônimos podem ser pessoas diferentes e grafias divergentes podem corresponder à mesma pessoa. Valide outras chaves."
+        },
+        {
+          "a": true,
+          "q": "Registros incompletos ainda podem ser comparados quando existem identificadores confiáveis e critérios de validação documentados.",
+          "why": "Certo. Registros incompletos podem ser comparados quando há identificadores e regras confiáveis. Documente campos ausentes, critérios de pareamento e grau de incerteza."
+        },
+        {
+          "a": false,
+          "q": "Um campo vazio deve ser automaticamente tratado como valor zero.",
+          "why": "Errado. Substituir ausência por zero fabrica informação e pode distorcer médias ou totais. O tratamento de faltantes exige avaliar significado e método apropriado."
+        },
+        {
+          "a": true,
+          "q": "A padronização deve preservar o valor original para permitir rastreabilidade.",
+          "why": "Certo. Conserve valor original e documente cada transformação, como normalização de datas, telefones ou códigos. Isso permite reproduzir o resultado e corrigir eventual mapeamento equivocado."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-02-tipos-fontes-organizacao",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "2. Organização e tratamento de dados",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A coleta deve considerar finalidade, período, fontes e campos necessários.",
+            "why": "Certo. Antes de coletar, defina pergunta analítica, período, fontes e campos necessários. Coletar tudo indiscriminadamente pode aumentar erros e exposição de dados pessoais."
+          },
+          {
+            "a": false,
+            "q": "A padronização deve apagar o valor original.",
+            "why": "Errado. Padronização não deve apagar valor original sem registro. Exemplo: converter '21/11/2026' em formato ISO para análise mantendo o texto de origem assegura rastreabilidade."
+          },
+          {
+            "a": true,
+            "q": "Um campo vazio pode representar situação diferente de zero ou resposta negativa.",
+            "why": "Certo. Campo vazio pode significar desconhecido, não informado ou não aplicável; não equivale necessariamente a zero ou 'não'. A interpretação depende do dicionário de dados."
+          },
+          {
+            "a": false,
+            "q": "Registros com nomes semelhantes devem ser automaticamente excluídos como duplicados.",
+            "why": "Errado. Nome parecido não basta para identificar duplicata: homônimos podem ser pessoas diferentes e grafias divergentes podem corresponder à mesma pessoa. Valide outras chaves."
+          },
+          {
+            "a": true,
+            "q": "Registros incompletos ainda podem ser comparados quando existem identificadores confiáveis e critérios de validação documentados.",
+            "why": "Certo. Registros incompletos podem ser comparados quando há identificadores e regras confiáveis. Documente campos ausentes, critérios de pareamento e grau de incerteza."
+          },
+          {
+            "a": false,
+            "q": "Um campo vazio deve ser automaticamente tratado como valor zero.",
+            "why": "Errado. Substituir ausência por zero fabrica informação e pode distorcer médias ou totais. O tratamento de faltantes exige avaliar significado e método apropriado."
+          },
+          {
+            "a": true,
+            "q": "A padronização deve preservar o valor original para permitir rastreabilidade.",
+            "why": "Certo. Conserve valor original e documente cada transformação, como normalização de datas, telefones ou códigos. Isso permite reproduzir o resultado e corrigir eventual mapeamento equivocado."
+          }
+        ],
+        "method": "Conferência individual de 7 gabaritos, inferências e explicações com exemplos de fontes, cruzamento, temporalidade e rastreabilidade",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:09Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "2. Organização e tratamento de dados",
+        "material_slug": "pcac-2026-guia-analise-dados-02-tipos-fontes-organizacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A igualdade de identificador estável é exemplo de correspondência determinística.",
+          "why": "Certo. Correspondência determinística compara identificador estável e exato, como um ID interno único e validado. Ainda é preciso assegurar que esse identificador não foi reutilizado ou corrompido."
+        },
+        {
+          "a": false,
+          "q": "Um escore alto de correspondência probabilística comprova identidade.",
+          "why": "Errado. Escore elevado de pareamento probabilístico indica semelhança, mas não comprova identidade; homônimos e dados desatualizados podem gerar falsos positivos."
+        },
+        {
+          "a": false,
+          "q": "Duas fontes que reproduzem a mesma base constituem necessariamente confirmações independentes.",
+          "why": "Errado. Duas fontes que copiaram a mesma base não fornecem evidências independentes. Confirmação exige origens ou métodos realmente distintos, não apenas nomes diferentes de sites."
+        },
+        {
+          "a": true,
+          "q": "Uma relação um-para-muitos pode aumentar o número de linhas após uma junção.",
+          "why": "Certo. Junção um-para-muitos pode criar várias linhas para uma única entidade. Exemplo: uma pessoa e três ocorrências geram três linhas no resultado, sem representar três pessoas."
+        },
+        {
+          "a": true,
+          "q": "A deduplicação deve registrar os critérios utilizados e preservar rastreabilidade das decisões.",
+          "why": "Certo. Registrar critérios, valores antes/depois, decisões e responsáveis na deduplicação preserva rastreabilidade. Isso permite desfazer fusões erradas e reproduzir o tratamento."
+        },
+        {
+          "a": false,
+          "q": "Um nome semelhante, isoladamente, comprova que dois registros pertencem à mesma pessoa.",
+          "why": "Errado. Semelhança de nomes isoladamente não prova identidade. Deve-se cruzar informações adicionais autorizadas, como identificadores confiáveis, data e contexto."
+        },
+        {
+          "a": true,
+          "q": "Uma junção um-para-muitos pode aumentar a quantidade de linhas do resultado.",
+          "why": "Certo. Se a chave A encontra três correspondências em B, um JOIN pode aumentar o número total de linhas. A cardinalidade precisa ser considerada antes de contar pessoas ou eventos."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-03-qualidade-limpeza-padronizacao",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "3. Cruzamento e comparação de informações",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A igualdade de identificador estável é exemplo de correspondência determinística.",
+            "why": "Certo. Correspondência determinística compara identificador estável e exato, como um ID interno único e validado. Ainda é preciso assegurar que esse identificador não foi reutilizado ou corrompido."
+          },
+          {
+            "a": false,
+            "q": "Um escore alto de correspondência probabilística comprova identidade.",
+            "why": "Errado. Escore elevado de pareamento probabilístico indica semelhança, mas não comprova identidade; homônimos e dados desatualizados podem gerar falsos positivos."
+          },
+          {
+            "a": false,
+            "q": "Duas fontes que reproduzem a mesma base constituem necessariamente confirmações independentes.",
+            "why": "Errado. Duas fontes que copiaram a mesma base não fornecem evidências independentes. Confirmação exige origens ou métodos realmente distintos, não apenas nomes diferentes de sites."
+          },
+          {
+            "a": true,
+            "q": "Uma relação um-para-muitos pode aumentar o número de linhas após uma junção.",
+            "why": "Certo. Junção um-para-muitos pode criar várias linhas para uma única entidade. Exemplo: uma pessoa e três ocorrências geram três linhas no resultado, sem representar três pessoas."
+          },
+          {
+            "a": true,
+            "q": "A deduplicação deve registrar os critérios utilizados e preservar rastreabilidade das decisões.",
+            "why": "Certo. Registrar critérios, valores antes/depois, decisões e responsáveis na deduplicação preserva rastreabilidade. Isso permite desfazer fusões erradas e reproduzir o tratamento."
+          },
+          {
+            "a": false,
+            "q": "Um nome semelhante, isoladamente, comprova que dois registros pertencem à mesma pessoa.",
+            "why": "Errado. Semelhança de nomes isoladamente não prova identidade. Deve-se cruzar informações adicionais autorizadas, como identificadores confiáveis, data e contexto."
+          },
+          {
+            "a": true,
+            "q": "Uma junção um-para-muitos pode aumentar a quantidade de linhas do resultado.",
+            "why": "Certo. Se a chave A encontra três correspondências em B, um JOIN pode aumentar o número total de linhas. A cardinalidade precisa ser considerada antes de contar pessoas ou eventos."
+          }
+        ],
+        "method": "Revisão individual de 7 questões de análise de registros, vínculos e comunicações, com gabaritos, limitações e exemplos validados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "3. Cruzamento e comparação de informações",
+        "material_slug": "pcac-2026-guia-analise-dados-03-qualidade-limpeza-padronizacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A data de recebimento pode ser diferente da data de ocorrência.",
+          "why": "Certo. O evento pode ocorrer no dia 10 e só ser registrado no dia 12. Data de ocorrência e data de recebimento são campos diferentes que não devem ser intercambiados."
+        },
+        {
+          "a": true,
+          "q": "Uma linha do tempo pode indicar lacunas e horários aproximados.",
+          "why": "Certo. Linha do tempo ajuda a localizar intervalos e lacunas; eventos com horários aproximados devem permanecer indicados como aproximados, não convertidos em hora exata inventada."
+        },
+        {
+          "a": true,
+          "q": "Comparar horários de sistemas diferentes pode exigir conferência de fuso e sincronização.",
+          "why": "Certo. Dois sistemas podem usar fusos distintos, horários de verão históricos ou relógios dessincronizados. Antes de ordenar eventos, normalize a referência e registre a precisão."
+        },
+        {
+          "a": false,
+          "q": "Se um evento antecede outro, a relação causal está comprovada.",
+          "why": "Errado. Sequência temporal não prova relação causal. Um acesso ocorrer antes de uma transferência não demonstra que provocou a transferência sem evidências complementares."
+        },
+        {
+          "a": true,
+          "q": "A ordenação de eventos deve preservar a precisão temporal informada pela fonte, sem inventar horário ausente.",
+          "why": "Certo. Se uma fonte informa apenas a data, não atribua arbitrariamente hora de início do dia. Preservar precisão evita falsas coincidências temporais."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-04-cruzamento-registros-vinculacao",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "4. Análise temporal",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A data de recebimento pode ser diferente da data de ocorrência.",
+            "why": "Certo. O evento pode ocorrer no dia 10 e só ser registrado no dia 12. Data de ocorrência e data de recebimento são campos diferentes que não devem ser intercambiados."
+          },
+          {
+            "a": true,
+            "q": "Uma linha do tempo pode indicar lacunas e horários aproximados.",
+            "why": "Certo. Linha do tempo ajuda a localizar intervalos e lacunas; eventos com horários aproximados devem permanecer indicados como aproximados, não convertidos em hora exata inventada."
+          },
+          {
+            "a": true,
+            "q": "Comparar horários de sistemas diferentes pode exigir conferência de fuso e sincronização.",
+            "why": "Certo. Dois sistemas podem usar fusos distintos, horários de verão históricos ou relógios dessincronizados. Antes de ordenar eventos, normalize a referência e registre a precisão."
+          },
+          {
+            "a": false,
+            "q": "Se um evento antecede outro, a relação causal está comprovada.",
+            "why": "Errado. Sequência temporal não prova relação causal. Um acesso ocorrer antes de uma transferência não demonstra que provocou a transferência sem evidências complementares."
+          },
+          {
+            "a": true,
+            "q": "A ordenação de eventos deve preservar a precisão temporal informada pela fonte, sem inventar horário ausente.",
+            "why": "Certo. Se uma fonte informa apenas a data, não atribua arbitrariamente hora de início do dia. Preservar precisão evita falsas coincidências temporais."
+          }
+        ],
+        "method": "Revisão individual de 5 questões de análise de registros, vínculos e comunicações, com gabaritos, limitações e exemplos validados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "4. Análise temporal",
+        "material_slug": "pcac-2026-guia-analise-dados-04-cruzamento-registros-vinculacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Uma conexão indireta pode ocorrer por intermédio de uma terceira entidade.",
+          "why": "Certo. Grafo pode mostrar A ligado a B e B ligado a C, formando caminho indireto A–C. A existência do caminho depende das duas relações informadas."
+        },
+        {
+          "a": false,
+          "q": "Se A está ligado a B e B a C, está demonstrado que A manteve contato direto com C.",
+          "why": "Errado. A–B e B–C não implicam aresta direta A–C. Uma rede de contatos não prova que pessoas conectadas por intermediário conversaram diretamente."
+        },
+        {
+          "a": true,
+          "q": "A legenda deve explicar o significado dos símbolos e das relações.",
+          "why": "Certo. Legenda define o que nós, cores, linhas, pesos e setas representam. Sem esses significados, o diagrama pode ser interpretado de modo errôneo."
+        },
+        {
+          "a": false,
+          "q": "A centralidade de um nó comprova participação em infração.",
+          "why": "Errado. Alta centralidade indica posição na rede segundo métrica definida; não demonstra participação em infração nem intenção. A relação entre nós precisa ser contextualizada."
+        },
+        {
+          "a": true,
+          "q": "Um diagrama de vínculos deve diferenciar a direção e o peso das relações quando esses dados estiverem disponíveis.",
+          "why": "Certo. Setas podem indicar direção de chamadas ou transações e pesos podem indicar frequência ou valor. Se esses dados existem, representá-los explicitamente reduz ambiguidade."
+        },
+        {
+          "a": false,
+          "q": "O horário de processamento de um registro é necessariamente o horário em que o fato ocorreu.",
+          "why": "Errado. Horário de processamento corresponde ao registro no sistema e pode diferir de quando o fato ocorreu. Confundir as datas altera a reconstrução temporal."
+        },
+        {
+          "a": true,
+          "q": "Comparar taxas por dia pode ser mais adequado que comparar totais quando os períodos têm durações diferentes.",
+          "why": "Certo. Se um grupo foi observado por 5 dias e outro por 20, totais absolutos não são diretamente comparáveis; taxas por dia podem ajustar a diferença de duração, desde que a coleta seja comparável."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-05-analise-temporal-padroes",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "5. Análise de vínculos",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Uma conexão indireta pode ocorrer por intermédio de uma terceira entidade.",
+            "why": "Certo. Grafo pode mostrar A ligado a B e B ligado a C, formando caminho indireto A–C. A existência do caminho depende das duas relações informadas."
+          },
+          {
+            "a": false,
+            "q": "Se A está ligado a B e B a C, está demonstrado que A manteve contato direto com C.",
+            "why": "Errado. A–B e B–C não implicam aresta direta A–C. Uma rede de contatos não prova que pessoas conectadas por intermediário conversaram diretamente."
+          },
+          {
+            "a": true,
+            "q": "A legenda deve explicar o significado dos símbolos e das relações.",
+            "why": "Certo. Legenda define o que nós, cores, linhas, pesos e setas representam. Sem esses significados, o diagrama pode ser interpretado de modo errôneo."
+          },
+          {
+            "a": false,
+            "q": "A centralidade de um nó comprova participação em infração.",
+            "why": "Errado. Alta centralidade indica posição na rede segundo métrica definida; não demonstra participação em infração nem intenção. A relação entre nós precisa ser contextualizada."
+          },
+          {
+            "a": true,
+            "q": "Um diagrama de vínculos deve diferenciar a direção e o peso das relações quando esses dados estiverem disponíveis.",
+            "why": "Certo. Setas podem indicar direção de chamadas ou transações e pesos podem indicar frequência ou valor. Se esses dados existem, representá-los explicitamente reduz ambiguidade."
+          },
+          {
+            "a": false,
+            "q": "O horário de processamento de um registro é necessariamente o horário em que o fato ocorreu.",
+            "why": "Errado. Horário de processamento corresponde ao registro no sistema e pode diferir de quando o fato ocorreu. Confundir as datas altera a reconstrução temporal."
+          },
+          {
+            "a": true,
+            "q": "Comparar taxas por dia pode ser mais adequado que comparar totais quando os períodos têm durações diferentes.",
+            "why": "Certo. Se um grupo foi observado por 5 dias e outro por 20, totais absolutos não são diretamente comparáveis; taxas por dia podem ajustar a diferença de duração, desde que a coleta seja comparável."
+          }
+        ],
+        "method": "Revisão individual de 7 questões de análise de registros, vínculos e comunicações, com gabaritos, limitações e exemplos validados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "5. Análise de vínculos",
+        "material_slug": "pcac-2026-guia-analise-dados-05-analise-temporal-padroes"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Frequência corresponde à quantidade de eventos em intervalo definido.",
+          "why": "Certo. Frequência é quantidade de eventos por período definido. Exemplo: 15 chamadas em cinco dias equivalem a média de três chamadas por dia, se o período e o critério estiverem claros."
+        },
+        {
+          "a": false,
+          "q": "Metadados sempre revelam o conteúdo integral da comunicação.",
+          "why": "Errado. Metadados de uma chamada podem conter origem, destino, horário e duração, mas não necessariamente áudio ou transcrição. Conteúdo depende de fonte distinta."
+        },
+        {
+          "a": true,
+          "q": "Comparar horários exige conhecer fuso e significado do campo temporal.",
+          "why": "Certo. Comparar logs requer saber fuso, sincronização do relógio e se o campo representa início, fim ou processamento. Erros de interpretação podem criar sequências artificiais."
+        },
+        {
+          "a": false,
+          "q": "Um identificador de aparelho comprova, isoladamente, quem utilizou o dispositivo.",
+          "why": "Errado. Identificador de aparelho não comprova sozinho quem o operou. Dispositivos podem ser emprestados, compartilhados ou utilizados por terceiros; são necessárias outras evidências."
+        },
+        {
+          "a": true,
+          "q": "A interpretação de uma sequência de comunicações deve considerar a completude dos registros e o significado dos campos.",
+          "why": "Certo. Sequência de chamadas deve ser interpretada conforme cobertura, campos e falhas da base. Registros ausentes ou horários incompletos limitam a força das conclusões."
+        },
+        {
+          "a": false,
+          "q": "Metadados de chamadas revelam automaticamente o conteúdo e a intenção da conversa.",
+          "why": "Errado. Metadados de comunicação não revelam automaticamente conteúdo, contexto ou intenção. Duas chamadas próximas podem ter propósitos muito diferentes."
+        },
+        {
+          "a": true,
+          "q": "Em um grafo, nós e arestas devem ter seus significados definidos antes da interpretação.",
+          "why": "Certo. Nós e arestas só têm sentido quando definidos: nó pode ser número telefônico ou pessoa; aresta pode significar chamada, mensagem ou relação declarada. A legenda evita misturar entidades."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-06-vinculos-comunicacoes-redes",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "6. Análise de registros de comunicação",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Frequência corresponde à quantidade de eventos em intervalo definido.",
+            "why": "Certo. Frequência é quantidade de eventos por período definido. Exemplo: 15 chamadas em cinco dias equivalem a média de três chamadas por dia, se o período e o critério estiverem claros."
+          },
+          {
+            "a": false,
+            "q": "Metadados sempre revelam o conteúdo integral da comunicação.",
+            "why": "Errado. Metadados de uma chamada podem conter origem, destino, horário e duração, mas não necessariamente áudio ou transcrição. Conteúdo depende de fonte distinta."
+          },
+          {
+            "a": true,
+            "q": "Comparar horários exige conhecer fuso e significado do campo temporal.",
+            "why": "Certo. Comparar logs requer saber fuso, sincronização do relógio e se o campo representa início, fim ou processamento. Erros de interpretação podem criar sequências artificiais."
+          },
+          {
+            "a": false,
+            "q": "Um identificador de aparelho comprova, isoladamente, quem utilizou o dispositivo.",
+            "why": "Errado. Identificador de aparelho não comprova sozinho quem o operou. Dispositivos podem ser emprestados, compartilhados ou utilizados por terceiros; são necessárias outras evidências."
+          },
+          {
+            "a": true,
+            "q": "A interpretação de uma sequência de comunicações deve considerar a completude dos registros e o significado dos campos.",
+            "why": "Certo. Sequência de chamadas deve ser interpretada conforme cobertura, campos e falhas da base. Registros ausentes ou horários incompletos limitam a força das conclusões."
+          },
+          {
+            "a": false,
+            "q": "Metadados de chamadas revelam automaticamente o conteúdo e a intenção da conversa.",
+            "why": "Errado. Metadados de comunicação não revelam automaticamente conteúdo, contexto ou intenção. Duas chamadas próximas podem ter propósitos muito diferentes."
+          },
+          {
+            "a": true,
+            "q": "Em um grafo, nós e arestas devem ter seus significados definidos antes da interpretação.",
+            "why": "Certo. Nós e arestas só têm sentido quando definidos: nó pode ser número telefônico ou pessoa; aresta pode significar chamada, mensagem ou relação declarada. A legenda evita misturar entidades."
+          }
+        ],
+        "method": "Revisão individual de 7 questões de análise de registros, vínculos e comunicações, com gabaritos, limitações e exemplos validados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:33:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "6. Análise de registros de comunicação",
+        "material_slug": "pcac-2026-guia-analise-dados-06-vinculos-comunicacoes-redes"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Latitude indica posição ao norte ou ao sul do Equador.",
+          "why": "Certo. Latitude é distância angular em relação ao Equador, expressa em graus ao norte ou sul. Longitude é outra coordenada, referida ao meridiano de Greenwich."
+        },
+        {
+          "a": false,
+          "q": "A distância em linha reta é sempre igual à distância percorrida por uma via.",
+          "why": "Errado. A distância em linha reta entre pontos não considera ruas, rios ou barreiras; trajeto viário pode ser muito maior. Não confunda proximidade geográfica com tempo de deslocamento."
+        },
+        {
+          "a": true,
+          "q": "A geocodificação de endereço incompleto pode resultar em posição aproximada.",
+          "why": "Certo. Geocodificação transforma endereço em coordenadas. Se a referência estiver incompleta, o sistema pode usar centro de bairro ou município, com incerteza que precisa ser registrada."
+        },
+        {
+          "a": true,
+          "q": "Um mapa de calor pode ajudar a visualizar concentrações espaciais.",
+          "why": "Certo. Mapa de calor representa concentrações espaciais de ocorrências, permitindo identificar regiões de maior densidade de registros, mas não explica sozinho as causas do padrão."
+        },
+        {
+          "a": true,
+          "q": "Longitude indica posição a leste ou a oeste do meridiano de Greenwich.",
+          "why": "Certo. Longitude informa posição angular a leste ou oeste de Greenwich. Junto à latitude, permite localizar pontos, desde que se respeite o sistema de coordenadas usado."
+        },
+        {
+          "a": false,
+          "q": "Distância em linha reta e distância por trajeto viário são sempre iguais.",
+          "why": "Errado. Distância retilínea é medida geométrica direta; a percorrida por vias depende da rede de ruas e acessos. Uma ponte ou desvio pode aumentar significativamente o trajeto."
+        },
+        {
+          "a": true,
+          "q": "A precisão e o sistema de coordenadas devem acompanhar a interpretação de dados geográficos.",
+          "why": "Certo. Dados espaciais exigem sistema de referência, resolução e precisão. Dois pontos sobrepostos em mapa com zoom distante podem não estar no mesmo local real."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-07-analise-geografica-espacial",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "7. Análise geográfica básica",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Latitude indica posição ao norte ou ao sul do Equador.",
+            "why": "Certo. Latitude é distância angular em relação ao Equador, expressa em graus ao norte ou sul. Longitude é outra coordenada, referida ao meridiano de Greenwich."
+          },
+          {
+            "a": false,
+            "q": "A distância em linha reta é sempre igual à distância percorrida por uma via.",
+            "why": "Errado. A distância em linha reta entre pontos não considera ruas, rios ou barreiras; trajeto viário pode ser muito maior. Não confunda proximidade geográfica com tempo de deslocamento."
+          },
+          {
+            "a": true,
+            "q": "A geocodificação de endereço incompleto pode resultar em posição aproximada.",
+            "why": "Certo. Geocodificação transforma endereço em coordenadas. Se a referência estiver incompleta, o sistema pode usar centro de bairro ou município, com incerteza que precisa ser registrada."
+          },
+          {
+            "a": true,
+            "q": "Um mapa de calor pode ajudar a visualizar concentrações espaciais.",
+            "why": "Certo. Mapa de calor representa concentrações espaciais de ocorrências, permitindo identificar regiões de maior densidade de registros, mas não explica sozinho as causas do padrão."
+          },
+          {
+            "a": true,
+            "q": "Longitude indica posição a leste ou a oeste do meridiano de Greenwich.",
+            "why": "Certo. Longitude informa posição angular a leste ou oeste de Greenwich. Junto à latitude, permite localizar pontos, desde que se respeite o sistema de coordenadas usado."
+          },
+          {
+            "a": false,
+            "q": "Distância em linha reta e distância por trajeto viário são sempre iguais.",
+            "why": "Errado. Distância retilínea é medida geométrica direta; a percorrida por vias depende da rede de ruas e acessos. Uma ponte ou desvio pode aumentar significativamente o trajeto."
+          },
+          {
+            "a": true,
+            "q": "A precisão e o sistema de coordenadas devem acompanhar a interpretação de dados geográficos.",
+            "why": "Certo. Dados espaciais exigem sistema de referência, resolução e precisão. Dois pontos sobrepostos em mapa com zoom distante podem não estar no mesmo local real."
+          }
+        ],
+        "method": "Revisão individual de 7 exercícios, gabaritos, interpretação de gráficos, geografia e governança de dados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:34:02Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "7. Análise geográfica básica",
+        "material_slug": "pcac-2026-guia-analise-dados-07-analise-geografica-espacial"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Uma hipótese deve ser confrontável com evidências que possam confirmá-la ou enfraquecê-la.",
+          "why": "Certo. Hipótese científica ou analítica deve admitir confronto com dados e eventual refutação. Exemplo: supor que aumentos se concentram no fim de semana e verificar se registros suportam o padrão."
+        },
+        {
+          "a": false,
+          "q": "Uma lacuna deve ser preenchida com a suposição mais provável.",
+          "why": "Errado. Preencher lacuna com suposição cria informação que a fonte não forneceu. Registre como ausente e, se necessário, use método explícito de imputação com avaliação de incerteza."
+        },
+        {
+          "a": false,
+          "q": "Consistência entre registros garante, por si só, que sejam verdadeiros.",
+          "why": "Errado. Registros podem ser mutuamente consistentes e ainda reproduzir erro de origem comum. A consistência não comprova veracidade sem conferência independente."
+        },
+        {
+          "a": true,
+          "q": "Uma correlação pode existir sem relação causal direta entre as variáveis.",
+          "why": "Certo. Correlação descreve associação entre variáveis; uma pode não causar a outra. Fatores de confusão, causalidade inversa ou coincidência podem explicar relação observada."
+        },
+        {
+          "a": true,
+          "q": "A análise deve buscar também evidências que contrariem a hipótese inicial.",
+          "why": "Certo. Buscar evidências contrárias reduz viés de confirmação. Uma hipótese forte precisa sobreviver a testes que poderiam enfraquecê-la, não apenas acumular exemplos favoráveis."
+        },
+        {
+          "a": false,
+          "q": "Correlação positiva comprova que uma variável causa a outra.",
+          "why": "Errado. Correlação positiva pode resultar de influência de terceira variável ou de coincidência. Sem análise causal, não se conclui que uma mudança provoca a outra."
+        },
+        {
+          "a": true,
+          "q": "Testar hipóteses exige procurar também evidências que possam enfraquecê-las.",
+          "why": "Certo. Teste de hipótese deve considerar observações que a contradizem, precisão e fontes alternativas. Só repetir registros favoráveis não demonstra que a explicação é correta."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-08-estatistica-outliers-hipoteses",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "8. Métodos de análise de informações",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Uma hipótese deve ser confrontável com evidências que possam confirmá-la ou enfraquecê-la.",
+            "why": "Certo. Hipótese científica ou analítica deve admitir confronto com dados e eventual refutação. Exemplo: supor que aumentos se concentram no fim de semana e verificar se registros suportam o padrão."
+          },
+          {
+            "a": false,
+            "q": "Uma lacuna deve ser preenchida com a suposição mais provável.",
+            "why": "Errado. Preencher lacuna com suposição cria informação que a fonte não forneceu. Registre como ausente e, se necessário, use método explícito de imputação com avaliação de incerteza."
+          },
+          {
+            "a": false,
+            "q": "Consistência entre registros garante, por si só, que sejam verdadeiros.",
+            "why": "Errado. Registros podem ser mutuamente consistentes e ainda reproduzir erro de origem comum. A consistência não comprova veracidade sem conferência independente."
+          },
+          {
+            "a": true,
+            "q": "Uma correlação pode existir sem relação causal direta entre as variáveis.",
+            "why": "Certo. Correlação descreve associação entre variáveis; uma pode não causar a outra. Fatores de confusão, causalidade inversa ou coincidência podem explicar relação observada."
+          },
+          {
+            "a": true,
+            "q": "A análise deve buscar também evidências que contrariem a hipótese inicial.",
+            "why": "Certo. Buscar evidências contrárias reduz viés de confirmação. Uma hipótese forte precisa sobreviver a testes que poderiam enfraquecê-la, não apenas acumular exemplos favoráveis."
+          },
+          {
+            "a": false,
+            "q": "Correlação positiva comprova que uma variável causa a outra.",
+            "why": "Errado. Correlação positiva pode resultar de influência de terceira variável ou de coincidência. Sem análise causal, não se conclui que uma mudança provoca a outra."
+          },
+          {
+            "a": true,
+            "q": "Testar hipóteses exige procurar também evidências que possam enfraquecê-las.",
+            "why": "Certo. Teste de hipótese deve considerar observações que a contradizem, precisão e fontes alternativas. Só repetir registros favoráveis não demonstra que a explicação é correta."
+          }
+        ],
+        "method": "Revisão individual de 7 exercícios, gabaritos, interpretação de gráficos, geografia e governança de dados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:34:02Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "8. Métodos de análise de informações",
+        "material_slug": "pcac-2026-guia-analise-dados-08-estatistica-outliers-hipoteses"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Um histograma é adequado para visualizar a distribuição de uma variável numérica.",
+          "why": "Certo. Histograma mostra a distribuição de variável quantitativa agrupada em classes numéricas. Barras geralmente contíguas representam intervalos, não categorias nominais arbitrárias."
+        },
+        {
+          "a": true,
+          "q": "Um relatório analítico pode apresentar hipóteses e explicações alternativas.",
+          "why": "Certo. Relatório responsável pode apresentar hipóteses e alternativas explicativas, distinguindo evidências de suposições. A transparência ajuda o leitor a avaliar o alcance das conclusões."
+        },
+        {
+          "a": false,
+          "q": "Limitações podem ser omitidas quando o relatório apresenta gráficos claros.",
+          "why": "Errado. Gráficos claros não substituem informações sobre cobertura, dados ausentes, erros de medição e vieses. Limitações precisam ser descritas para interpretar corretamente resultados."
+        },
+        {
+          "a": false,
+          "q": "A conclusão deve ser mais forte que os dados para ser decisiva.",
+          "why": "Errado. A conclusão não pode ultrapassar a força dos dados. Ser categórico diante de evidência fraca transforma hipótese em afirmação indevida e prejudica confiabilidade."
+        },
+        {
+          "a": true,
+          "q": "Um relatório analítico deve explicitar método e limitações relevantes.",
+          "why": "Certo. Método e limitações permitem reproduzir e avaliar resultados. É importante indicar fonte, critérios de inclusão, período, tratamentos e incerteza."
+        },
+        {
+          "a": true,
+          "q": "O gráfico de linhas costuma ser adequado para mostrar evolução de valores ao longo do tempo.",
+          "why": "Certo. Gráfico de linhas acompanha valores em sequência temporal, facilitando perceber mudanças e oscilações. Um único aumento não prova tendência nem causa."
+        },
+        {
+          "a": false,
+          "q": "Uma escala truncada nunca interfere na interpretação de um gráfico.",
+          "why": "Errado. Escala truncada altera a percepção visual de diferenças, como eixos começando acima de zero. Confira números e intervalos antes de comparar a altura de barras."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-09-relatorios-visualizacao-rastreabilidade-protecao",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "9. Produção de informações analíticas",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Um histograma é adequado para visualizar a distribuição de uma variável numérica.",
+            "why": "Certo. Histograma mostra a distribuição de variável quantitativa agrupada em classes numéricas. Barras geralmente contíguas representam intervalos, não categorias nominais arbitrárias."
+          },
+          {
+            "a": true,
+            "q": "Um relatório analítico pode apresentar hipóteses e explicações alternativas.",
+            "why": "Certo. Relatório responsável pode apresentar hipóteses e alternativas explicativas, distinguindo evidências de suposições. A transparência ajuda o leitor a avaliar o alcance das conclusões."
+          },
+          {
+            "a": false,
+            "q": "Limitações podem ser omitidas quando o relatório apresenta gráficos claros.",
+            "why": "Errado. Gráficos claros não substituem informações sobre cobertura, dados ausentes, erros de medição e vieses. Limitações precisam ser descritas para interpretar corretamente resultados."
+          },
+          {
+            "a": false,
+            "q": "A conclusão deve ser mais forte que os dados para ser decisiva.",
+            "why": "Errado. A conclusão não pode ultrapassar a força dos dados. Ser categórico diante de evidência fraca transforma hipótese em afirmação indevida e prejudica confiabilidade."
+          },
+          {
+            "a": true,
+            "q": "Um relatório analítico deve explicitar método e limitações relevantes.",
+            "why": "Certo. Método e limitações permitem reproduzir e avaliar resultados. É importante indicar fonte, critérios de inclusão, período, tratamentos e incerteza."
+          },
+          {
+            "a": true,
+            "q": "O gráfico de linhas costuma ser adequado para mostrar evolução de valores ao longo do tempo.",
+            "why": "Certo. Gráfico de linhas acompanha valores em sequência temporal, facilitando perceber mudanças e oscilações. Um único aumento não prova tendência nem causa."
+          },
+          {
+            "a": false,
+            "q": "Uma escala truncada nunca interfere na interpretação de um gráfico.",
+            "why": "Errado. Escala truncada altera a percepção visual de diferenças, como eixos começando acima de zero. Confira números e intervalos antes de comparar a altura de barras."
+          }
+        ],
+        "method": "Revisão individual de 7 exercícios, gabaritos, interpretação de gráficos, geografia e governança de dados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:34:02Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "9. Produção de informações analíticas",
+        "material_slug": "pcac-2026-guia-analise-dados-09-relatorios-visualizacao-rastreabilidade-protecao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Um usuário autenticado está automaticamente autorizado a acessar qualquer informação.",
+          "why": "Errado. Autenticação identifica usuário, mas não autoriza acesso indiscriminado. Quem entra com credenciais válidas ainda depende das permissões atribuídas para cada recurso."
+        },
+        {
+          "a": true,
+          "q": "O menor privilégio concede apenas permissões necessárias à função.",
+          "why": "Certo. Menor privilégio limita permissões ao necessário para a tarefa. Exemplo: usuário de consulta não deve poder apagar registros ou acessar informações sigilosas sem atribuição."
+        },
+        {
+          "a": true,
+          "q": "Uma função hash pode ajudar a detectar alteração entre arquivos.",
+          "why": "Certo. Hash criptográfico auxilia a detectar alterações ao comparar resumos calculados antes e depois de manipulação. O procedimento exige referência inicial confiável."
+        },
+        {
+          "a": false,
+          "q": "Um hash comprova sozinho autoria, veracidade e legalidade da obtenção.",
+          "why": "Errado. Hash sozinho não prova autoria, veracidade nem legalidade da coleta. Ele representa um resumo do conteúdo, e cadeia de custódia e contexto continuam necessários."
+        },
+        {
+          "a": true,
+          "q": "A autenticação e a autorização são controles diferentes e complementares.",
+          "why": "Certo. Autenticação e autorização são controles complementares: uma verifica identidade e outra define recursos e operações permitidos."
+        },
+        {
+          "a": false,
+          "q": "Autenticação e autorização são conceitos equivalentes.",
+          "why": "Errado. Autenticação responde 'quem é?', enquanto autorização responde 'o que pode fazer?'. São operações distintas e precisam ser aplicadas em conjunto."
+        },
+        {
+          "a": true,
+          "q": "Um hash pode ajudar a detectar alterações, mas não comprova sozinho a veracidade do conteúdo.",
+          "why": "Certo. Comparar hashes pode indicar se o conteúdo mudou, mas não demonstra que as informações documentadas sejam verdadeiras. Um arquivo falso pode manter hash íntegro desde sua coleta."
+        }
+      ],
+      "slug": "pcac-2026-guia-analise-dados-10-protecao-qualidade-rastreabilidade",
+      "discipline": "Análise de Dados e Informações",
+      "topic_label": "10. Proteção e qualidade das informações",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Um usuário autenticado está automaticamente autorizado a acessar qualquer informação.",
+            "why": "Errado. Autenticação identifica usuário, mas não autoriza acesso indiscriminado. Quem entra com credenciais válidas ainda depende das permissões atribuídas para cada recurso."
+          },
+          {
+            "a": true,
+            "q": "O menor privilégio concede apenas permissões necessárias à função.",
+            "why": "Certo. Menor privilégio limita permissões ao necessário para a tarefa. Exemplo: usuário de consulta não deve poder apagar registros ou acessar informações sigilosas sem atribuição."
+          },
+          {
+            "a": true,
+            "q": "Uma função hash pode ajudar a detectar alteração entre arquivos.",
+            "why": "Certo. Hash criptográfico auxilia a detectar alterações ao comparar resumos calculados antes e depois de manipulação. O procedimento exige referência inicial confiável."
+          },
+          {
+            "a": false,
+            "q": "Um hash comprova sozinho autoria, veracidade e legalidade da obtenção.",
+            "why": "Errado. Hash sozinho não prova autoria, veracidade nem legalidade da coleta. Ele representa um resumo do conteúdo, e cadeia de custódia e contexto continuam necessários."
+          },
+          {
+            "a": true,
+            "q": "A autenticação e a autorização são controles diferentes e complementares.",
+            "why": "Certo. Autenticação e autorização são controles complementares: uma verifica identidade e outra define recursos e operações permitidos."
+          },
+          {
+            "a": false,
+            "q": "Autenticação e autorização são conceitos equivalentes.",
+            "why": "Errado. Autenticação responde 'quem é?', enquanto autorização responde 'o que pode fazer?'. São operações distintas e precisam ser aplicadas em conjunto."
+          },
+          {
+            "a": true,
+            "q": "Um hash pode ajudar a detectar alterações, mas não comprova sozinho a veracidade do conteúdo.",
+            "why": "Certo. Comparar hashes pode indicar se o conteúdo mudou, mas não demonstra que as informações documentadas sejam verdadeiras. Um arquivo falso pode manter hash íntegro desde sua coleta."
+          }
+        ],
+        "method": "Revisão individual de 7 exercícios, gabaritos, interpretação de gráficos, geografia e governança de dados",
+        "status": "reviewed",
+        "subject": "Análise de Dados e Informações",
+        "version": 1,
+        "checked_at": "2026-11-21T18:34:02Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral alinhado ao Anexo III do Edital nº 001 SEAD/PCAC, de 05/11/2026, item Análise de Dados e Informações. Conteúdo para estudo; não constitui questão oficial da banca.",
+        "topic_label": "10. Proteção e qualidade das informações",
+        "material_slug": "pcac-2026-guia-analise-dados-10-protecao-qualidade-rastreabilidade"
+      }
+    }
+  ]
+}

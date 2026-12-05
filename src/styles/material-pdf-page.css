@@ -1,0 +1,1205 @@
+/* Material de estudo como página de PDF.
+   Uma única "folha" de papel, igual em todas as disciplinas: largura de página A4 limitada
+   pela janela, altura ajustada à janela (a folha rola por dentro, como um leitor de PDF),
+   margens, hierarquia de títulos e tipografia padronizadas. Vale para o leitor da biblioteca,
+   da sala de estudo e dos anexos dos cursos de lei. */
+
+.library-body {
+  --sheet-bg: #fffefa;
+  --sheet-ink: #25282c;
+  --sheet-muted: #5b6168;
+  --sheet-line: #dedbd4;
+  --sheet-accent: var(--ak-tone, oklch(0.55 0.12 70));
+  --sheet-w: 70rem; /* usa a área útil da janela; o texto cresce junto */
+}
+.dark .library-body {
+  --sheet-bg: #171d26;
+  --sheet-ink: #e8edf4;
+  --sheet-muted: #aab4c2;
+  --sheet-line: #354252;
+}
+
+html body .app-shell[data-area] .library-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: min(100%, var(--sheet-w));
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.1rem, 4vw, 3rem);
+  border: 1px solid var(--sheet-line);
+  border-radius: 0.375rem;
+  background: var(--sheet-bg);
+  color: var(--sheet-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 12px 32px -18px rgb(0 0 0 / 35%);
+  font-size: 1.15rem; /* ≈17px: leitura confortável em tela larga */
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+/* Altura: a folha acompanha o conteúdo e a página rola (como um PDF contínuo); o cabeçalho é uma
+   faixa baixa para a leitura começar logo no topo da janela. */
+html body .app-shell[data-area] .library-body .study-prose {
+  font-size: inherit;
+  width: 100%;
+}
+
+/* Conteúdo ocupa toda a largura útil da folha */
+html body .app-shell[data-area] .library-body .study-prose,
+html body .app-shell[data-area] .library-body .study-prose > * {
+  max-width: none;
+  margin-inline: 0;
+}
+html body .app-shell[data-area] .library-body .study-prose :is(p, li) {
+  max-width: none;
+  font-size: 1em;
+  line-height: 1.7;
+  color: var(--sheet-ink);
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Hierarquia única de títulos */
+html body .app-shell[data-area] .library-body .study-prose :is(h2, h3) {
+  color: var(--sheet-ink);
+  text-align: left;
+  text-wrap: balance;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+html body .app-shell[data-area] .library-body .study-prose h2 {
+  margin: 2em 0 0.7em;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--sheet-accent);
+  font-size: 1.3em;
+  font-weight: 800;
+}
+html body .app-shell[data-area] .library-body .study-prose h3 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+html body .app-shell[data-area] .library-body .study-prose > :first-child { margin-top: 0; }
+html body .app-shell[data-area] .library-body .study-prose p + p { margin-top: 0.8em; }
+html body .app-shell[data-area] .library-body .study-prose :is(ul, ol) { margin-block: 0.8em; padding-inline-start: 1.5em; }
+html body .app-shell[data-area] .library-body .study-prose li + li { margin-top: 0.35em; }
+
+/* Citações, exemplos e tabelas dentro da mesma folha */
+html body .app-shell[data-area] .library-body .study-prose blockquote {
+  margin-block: 1.1em;
+  padding: 0.75em 1em;
+  border: 0;
+  border-left: 4px solid var(--sheet-accent);
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: color-mix(in srgb, var(--sheet-accent) 9%, transparent);
+  color: var(--sheet-ink);
+}
+html body .app-shell[data-area] .library-body .study-prose .study-table {
+  margin-block: 1.1em;
+  overflow-x: auto;
+  border: 1px solid var(--sheet-line);
+  border-radius: 0.375rem;
+}
+html body .app-shell[data-area] .library-body .study-prose table { width: 100%; font-size: 0.9em; border-collapse: collapse; }
+html body .app-shell[data-area] .library-body .study-prose :is(th, td) { padding: 0.5em 0.75em; border-bottom: 1px solid var(--sheet-line); vertical-align: top; }
+html body .app-shell[data-area] .library-body .study-prose th { background: color-mix(in srgb, var(--sheet-accent) 12%, transparent); font-weight: 700; }
+html body .app-shell[data-area] .library-body .study-prose strong { color: var(--sheet-ink); }
+
+/* Celular: a página de leitura usa a tela inteira, de ponta a ponta, sem moldura de papel nem
+   rolagem aninhada. O espaçamento lateral do painel (12px) é anulado só nesta tela. */
+@media (max-width: 899px) {
+  html body .app-shell[data-area] .library-reading-workspace {
+    margin-inline: -12px;
+  }
+  html body .app-shell[data-area] .library-body {
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 1rem 0.9rem 1.5rem;
+    border-width: 1px 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 1rem;
+  }
+  html body .app-shell[data-area] .library-body .study-prose :is(p, li) {
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+  /* Cabeçalho do material: só disciplina, título e progresso, sem foto nem etiquetas */
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero {
+    margin-inline: 0;
+    padding: 0.6rem 0.9rem;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    gap: 0.4rem;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero > img,
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-meta {
+    display: none;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-study-status {
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* Faixa de título compacta (desktop): título, assunto e progresso em uma linha só */
+@media (min-width: 900px) {
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    min-height: 0;
+    padding: 0.55rem 1rem;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero > img { display: none; }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .ak-hero__copy { flex: 1 1 18rem; }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .ak-hero__copy > p { display: none; }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero h1 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-meta { margin: 0; flex-wrap: nowrap; }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-study-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.35rem 0.7rem;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-study-status > div { gap: 0.5rem; }
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-study-status progress { width: 7rem; }
+}
+
+@media print {
+  html body .app-shell[data-area] .library-body {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+/* Leitura: só o texto. Sem barra do dashboard, rodapé de autoria, assinatura lateral nem o relógio
+   animado do fundo (animação em loop sob a página inteira deixava a rolagem pesada).
+   No celular a navegação inferior permanece, pois é o caminho de volta. */
+html:has(.library-reading-workspace) { scroll-behavior: auto; }
+html body .app-shell[data-area]:has(.library-reading-workspace) .app-study-backdrop { display: none !important; }
+html body .app-shell[data-area]:has(.library-reading-workspace) .app-study-backdrop * { animation: none !important; }
+@media (min-width: 900px) {
+  /* Manter a barra superior visível na leitura: ocultá-la preservava um espaço vazio no layout. */
+  html body .app-shell[data-area]:has(.library-reading-workspace) .app-topbar { display: flex !important; }
+  html body:has(.library-reading-workspace) :is(.dev-strip, .platform-signature) { display: none !important; }
+  html body .app-shell[data-area]:has(.library-reading-workspace) :is(#dashboard-content, .app-content, .app-content__inner) {
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+    min-height: 0;
+  }
+  /* Abas mais baixas */
+  html body .app-shell[data-area] .library-reading-workspace [role="tablist"] { min-height: 0; padding: 3px; }
+  html body .app-shell[data-area] .library-reading-workspace [role="tablist"] [role="tab"] { min-height: 2rem; padding-block: 0.25rem; }
+}
+
+/* Língua Portuguesa: o mesmo papel das demais disciplinas. Índice e tópicos viram seções da folha
+   (sem caixas dentro de caixa); os tópicos continuam abrindo e fechando. */
+html body .app-shell[data-area] .library-body .portuguese-reader { gap: 0; }
+html body .app-shell[data-area] .library-body .portuguese-reader__index {
+  margin-bottom: 1.25rem;
+  padding: 0 0 1rem;
+  border: 0;
+  border-bottom: 2px solid var(--sheet-accent);
+  border-radius: 0;
+  background: transparent;
+}
+html body .app-shell[data-area] .library-body .portuguese-reader__index :is(h2, p) { color: var(--sheet-ink); }
+html body .app-shell[data-area] .library-body .portuguese-reader__index a {
+  background: color-mix(in srgb, var(--sheet-accent) 8%, transparent);
+  color: var(--sheet-ink);
+}
+html body .app-shell[data-area] .library-body .portuguese-reader__topic {
+  border: 0;
+  border-bottom: 1px solid var(--sheet-line);
+  border-radius: 0;
+  background: transparent;
+}
+html body .app-shell[data-area] .library-body .portuguese-reader__topic > summary { padding: 0.9rem 0; min-height: 0; }
+html body .app-shell[data-area] .library-body .portuguese-reader__topic > summary h2 { color: var(--sheet-ink); font-size: 1.15em; }
+html body .app-shell[data-area] .library-body .portuguese-reader__topic[open] > summary { border-bottom: 1px solid var(--sheet-line); }
+html body .app-shell[data-area] .library-body .portuguese-reader__body { padding: 0.5rem 0 1.25rem; }
+html body .app-shell[data-area] .library-body .portuguese-reader .study-prose { max-width: none; margin-inline: 0; font-size: inherit; line-height: 1.7; }
+
+/* Cabeçalho do material igual em todas as disciplinas: a etiqueta longa de assunto sai (o índice já mostra) */
+@media (min-width: 900px) {
+  html body .app-shell[data-area] .library-reading-workspace .ak-hero.lr-hero .lr-meta li:first-child:not(:last-child) { display: none; }
+}
+
+/* Papel fixo, nos dois temas: a folha é uma página, então tem cores de papel impresso, não do tema.
+   A área ao redor continua no tema escuro, como um leitor de PDF. Texto escuro sobre papel claro dá
+   contraste alto e leitura longa mais confortável. As regras antigas do leitor escuro são vencidas aqui. */
+html body .app-shell[data-area] .library-reading-workspace .library-body,
+html body .app-shell[data-area] .library-reading-workspace .library-body:not(.library-body--portuguese) {
+  --sheet-bg: #fbfaf6;
+  --sheet-ink: #1d2126;
+  --sheet-muted: #4b525b;
+  --sheet-line: #dcd8cf;
+  --sheet-accent: #1f4e79;
+  background: #fbfaf6 !important;
+  color: #1d2126 !important;
+  border-color: #dcd8cf !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -20px rgb(0 0 0 / 60%) !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(p, li, span, td, th, strong, em, dt, dd) {
+  color: #1d2126 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(h1, h2, h3, h4) {
+  color: #14181d !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body h2 {
+  border-bottom-color: #1f4e79 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body blockquote {
+  background: #f1efe8 !important;
+  border-left-color: #1f4e79 !important;
+  color: #1d2126 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body blockquote :is(p, strong, span) {
+  color: #1d2126 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(th) {
+  background: #eceae2 !important;
+  color: #14181d !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(td, th) {
+  border-color: #dcd8cf !important;
+}
+/* Destaques de palavra-chave: marca-texto suave, legível sobre papel */
+html body .app-shell[data-area] .library-reading-workspace .library-body mark {
+  background: #fde9b8 !important;
+  color: #1d2126 !important;
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body :is(.study-example, .study-example-cell) {
+  background: #f3f7fb !important;
+  color: #1d2126 !important;
+  border-left-color: #1f4e79 !important;
+}
+
+/* Escolha de materiais da disciplina (Estudo): contraste AA nos dois estados, claro e escuro. */
+:root body .app-shell[data-area="student"] #dashboard-content [role="tablist"][aria-label="Materiais"] [role="tab"] {
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  border: 1px solid var(--border);
+}
+:root body .app-shell[data-area="student"] #dashboard-content [role="tablist"][aria-label="Materiais"] [role="tab"]:hover {
+  border-color: #c9a23f;
+  color: var(--foreground);
+}
+:root body .app-shell[data-area="student"] #dashboard-content [role="tablist"][aria-label="Materiais"] [role="tab"][aria-selected="true"] {
+  color: #15181d;
+  background: #e0b44a;
+  border-color: #e0b44a;
+  font-weight: 700;
+}
+:root body .app-shell[data-area="student"] #dashboard-content [role="tablist"][aria-label="Materiais"] [role="tab"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Cartas de fixação (flashcards): texto branco sobre o fundo colorido, nos dois temas.
+   Sem isso, o cinza-muted global deixa "Pergunta · toque para virar" quase invisível. */
+:root.dark body .app-shell[data-area="student"] #dashboard-content .fc__face small,
+:root.dark body .app-shell[data-area="student"] #dashboard-content .fc__face p,
+:root.dark body .app-shell[data-area="student"] #dashboard-content .fc__face strong,
+:root body .app-shell[data-area="student"] #dashboard-content .fc__face small,
+:root body .app-shell[data-area="student"] #dashboard-content .fc__face p,
+:root body .app-shell[data-area="student"] #dashboard-content .fc__face strong {
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 1;
+}
+
+
+/* Leitor responsivo — corrigir a folha estreita e a leitura comprimida.
+   Em telas menores, a folha deve ocupar toda a largura útil do painel; em desktop,
+   não pode ficar limitada por um max-width herdado de componentes internos. */
+html body .app-shell[data-area] .library-reading-workspace {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: min(100%, 70rem) !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose,
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose > * {
+  width: 100%;
+  max-width: none !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h2,h3,h4) {
+  color: #17324d !important;
+  font-weight: 800 !important;
+}
+@media (max-width: 899px) {
+  html body .app-shell[data-area] .app-content__inner:has(.library-reading-workspace) {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding: 8px 12px 24px !important;
+  }
+  html body .app-shell[data-area] .library-reading-workspace {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .library-body {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding: 16px 14px 22px !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    border: 1px solid #dcd8cf !important;
+    border-radius: 10px !important;
+    box-shadow: 0 2px 12px rgb(0 0 0 / 12%) !important;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(p,li) {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+  }
+  html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h2,h3) {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+
+/* Revisão visual da folha de estudo — desafio, títulos e ritmo vertical.
+   O callout de abertura estava herdando uma superfície navy de .study-example,
+   enquanto regras globais mantinham o texto escuro; títulos também herdavam
+   tons esmaecidos. Fixar pares de cores e hierarquia dentro da folha. */
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(
+  blockquote.study-example,
+  .study-example:where(section, div, p, li)
+) {
+  background: #eef3f8 !important;
+  background-color: #eef3f8 !important;
+  color: #202a35 !important;
+  border: 1px solid #c8d5e2 !important;
+  border-left: 4px solid #244f78 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(
+  blockquote.study-example,
+  .study-example:where(section, div, p, li)
+) * {
+  color: #202a35 !important;
+  opacity: 1 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(
+  blockquote.study-example, blockquote.study-example p
+) {
+  margin-block: 0.35em !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h2,h3,h4),
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h2,h3,h4) * {
+  color: #263b50 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose h2 {
+  margin: 1.15em 0 0.45em !important;
+  padding: 0 0 0.28em !important;
+  border-bottom: 1px solid #315d83 !important;
+  font-size: 1.2em !important;
+  line-height: 1.3 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose h3 {
+  margin: 0.9em 0 0.35em !important;
+  font-size: 1.08em !important;
+  line-height: 1.32 !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(p,ul,ol,blockquote) {
+  margin-block: 0.55em !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose li + li {
+  margin-top: 0.2em !important;
+}
+html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose > :first-child {
+  margin-top: 0 !important;
+}
+@media (max-width: 899px) {
+  html body .app-shell[data-area] .library-reading-workspace .library-body .study-prose h2 {
+    margin-top: 1em !important;
+    font-size: 1.1em !important;
+  }
+}
+
+/* Correção 21/11: o desafio da aula pode ser um blockquote sem classe
+   study-example; cobrir qualquer citação no texto-base. As cores do papel
+   devem vencer os estilos globais de cartões escuros, inclusive em dark mode. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose blockquote,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose blockquote.study-example {
+  background: #e9f0f7 !important;
+  background-color: #e9f0f7 !important;
+  background-image: none !important;
+  border: 1px solid #9eb4c9 !important;
+  border-left: 4px solid #24557f !important;
+  color: #172b40 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose blockquote :is(p, span, strong, em, b, i, code, a),
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose blockquote :is(p, span, strong, em, b, i, code, a) * {
+  color: #172b40 !important;
+  -webkit-text-fill-color: #172b40 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(h1,h2,h3,h4),
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(h1,h2,h3,h4) :is(span,strong,em) {
+  color: #17324d !important;
+  -webkit-text-fill-color: #17324d !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(p,li) {
+  -webkit-text-fill-color: #1d2126;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose mark {
+  color: #172b40 !important;
+  -webkit-text-fill-color: #172b40 !important;
+}
+
+/* Contraste dos cartões didáticos e das seções "Para memorizar".
+   A folha mantém fundo claro mesmo no tema escuro; neutralizar componentes
+   herdados que usavam texto cinza e fundos quase transparentes. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(.study-example, blockquote, aside, section) {
+  --foreground: #172b40;
+  --muted-foreground: #43566a;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(.study-example, blockquote, aside) {
+  border-radius: .6rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example * {
+  color: #172b40 !important;
+  -webkit-text-fill-color: #172b40 !important;
+  opacity: 1 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(.study-example, blockquote) :is(code, pre) {
+  background: #dce8f3 !important;
+  color: #123450 !important;
+  -webkit-text-fill-color: #123450 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(h2,h3,h4) {
+  background: transparent !important;
+  color: #17324d !important;
+  -webkit-text-fill-color: #17324d !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(p,li,span,strong,em) {
+  opacity: 1 !important;
+}
+
+/* Leitor acompanha o tema: no escuro, a folha, títulos, exemplos,
+   tabelas e marcações mudam juntos. Sobrescreve o antigo "papel fixo"
+   e os ajustes de contraste claro adicionados anteriormente. */
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body,
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body:not(.library-body--portuguese) {
+  --sheet-bg: #151e2b;
+  --sheet-ink: #edf3fa;
+  --sheet-muted: #c3d0df;
+  --sheet-line: #43536a;
+  --sheet-accent: #e3b45b;
+  --foreground: #edf3fa;
+  --muted-foreground: #c3d0df;
+  background: #151e2b !important;
+  color: #edf3fa !important;
+  border-color: #43536a !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose,
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(p,li,span,strong,em,dt,dd,a,code),
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(p,li,span,strong,em,dt,dd,a,code) * {
+  color: #edf3fa !important;
+  -webkit-text-fill-color: #edf3fa !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h1,h2,h3,h4),
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(h1,h2,h3,h4) * {
+  color: #f2c977 !important;
+  -webkit-text-fill-color: #f2c977 !important;
+  opacity: 1 !important;
+  border-bottom-color: #b28c45 !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) {
+  background: #24364b !important;
+  background-color: #24364b !important;
+  background-image: none !important;
+  border-color: #607b99 !important;
+  border-left: 4px solid #e3b45b !important;
+  color: #f0f5fc !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) :is(p,li,span,strong,em,b,i,code,a),
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(blockquote,blockquote.study-example,.study-example,aside) :is(p,li,span,strong,em,b,i,code,a) * {
+  color: #f0f5fc !important;
+  -webkit-text-fill-color: #f0f5fc !important;
+  opacity: 1 !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(th,td) {
+  color: #edf3fa !important;
+  -webkit-text-fill-color: #edf3fa !important;
+  border-color: #43536a !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose th {
+  background: #30445c !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(mark,blockquote mark,.study-example mark) {
+  background: #f2c977 !important;
+  color: #172231 !important;
+  -webkit-text-fill-color: #172231 !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose :is(pre,code) {
+  background: #30445c !important;
+}
+html.dark body .app-shell[data-area] .library-reading-workspace .library-body .study-prose .study-table {
+  border-color: #43536a !important;
+}
+
+
+/* Dark reader: inline study highlights use a deep amber surface with warm,
+   high-contrast lettering. Keep this at the end to override legacy mark rules. */
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(
+  mark,
+  .legal-highlight,
+  .legal-highlight-requirement,
+  .legal-highlight-exception,
+  .legal-highlight-quantity,
+  .legal-highlight-sanction,
+  .legal-highlight-prohibition,
+  .legal-highlight-obligation,
+  .study-tag-update,
+  .study-tag-example,
+  .study-tag-warning,
+  .library-search-match
+),
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(
+  mark,
+  .legal-highlight,
+  .legal-highlight-requirement,
+  .legal-highlight-exception,
+  .legal-highlight-quantity,
+  .legal-highlight-sanction,
+  .legal-highlight-prohibition,
+  .legal-highlight-obligation,
+  .study-tag-update,
+  .study-tag-example,
+  .study-tag-warning,
+  .library-search-match
+) {
+  background: #604515 !important;
+  background-color: #604515 !important;
+  color: #fff0c2 !important;
+  -webkit-text-fill-color: #fff0c2 !important;
+  border: 1px solid #b78b35 !important;
+  box-shadow: inset 0 0 0 1px rgb(255 240 194 / 7%) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+  font-weight: 750 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(
+  mark,
+  .legal-highlight,
+  .legal-highlight-requirement,
+  .legal-highlight-exception,
+  .legal-highlight-quantity,
+  .legal-highlight-sanction,
+  .legal-highlight-prohibition,
+  .legal-highlight-obligation,
+  .study-tag-update,
+  .study-tag-example,
+  .study-tag-warning,
+  .library-search-match
+) *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose :is(
+  mark,
+  .legal-highlight,
+  .legal-highlight-requirement,
+  .legal-highlight-exception,
+  .legal-highlight-quantity,
+  .legal-highlight-sanction,
+  .legal-highlight-prohibition,
+  .legal-highlight-obligation,
+  .study-tag-update,
+  .study-tag-example,
+  .study-tag-warning,
+  .library-search-match
+) * {
+  color: #fff0c2 !important;
+  -webkit-text-fill-color: #fff0c2 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+/* Questões de concurso: enunciado, alternativas e comentário com leitura em camadas. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem {
+  position: relative; margin: 1.15rem 0 .75rem !important; padding: 1rem 1.15rem 1rem 1.25rem !important;
+  border: 1px solid #c5d6e8 !important; border-left: 5px solid #3478ad !important; border-radius: 12px !important;
+  background: #edf4fb !important; color: #172d44 !important; font-size: 1.02em !important; font-weight: 560 !important;
+  line-height: 1.75 !important; box-shadow: 0 3px 12px rgb(25 55 85 / 7%) !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem strong { color: #164e7a !important; font-weight: 850 !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options-wrap { margin: .65rem 0 1rem !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .55rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
+  display: flex; align-items: flex-start; gap: .65rem; min-width: 0; padding: .7rem .8rem;
+  border: 1px solid #d5e0eb; border-radius: 9px; background: #f8fafc; color: #26384b !important; line-height: 1.55; text-align: left;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
+  display: inline-flex; flex: 0 0 1.65rem; width: 1.65rem; height: 1.65rem; align-items: center; justify-content: center;
+  border-radius: 6px; background: #dceaf7; color: #174f7c !important; font-size: .82em; font-weight: 850;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span * {
+  color: #26384b !important; -webkit-text-fill-color: #26384b !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis {
+  margin: .9rem 0 1.15rem !important; padding: .95rem 1.1rem !important; border: 1px solid #b9ddca !important;
+  border-left: 5px solid #26845b !important; border-radius: 11px !important; background: #edf8f1 !important;
+  color: #194b35 !important; line-height: 1.75 !important; box-shadow: 0 3px 12px rgb(25 80 55 / 6%) !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis strong { color: #12613e !important; font-weight: 850 !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-analysis-note {
+  margin: .85rem 0 !important; padding: .85rem 1rem !important; border: 1px solid #d8c9f0 !important;
+  border-left: 4px solid #8061b5 !important; border-radius: 10px !important; background: #f4f0fb !important; color: #392b56 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example { border-radius: 11px !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > :first-child { margin-top: 0 !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > :last-child { margin-bottom: 0 !important; }
+
+/* Modo escuro: superfícies profundas, texto claro e acentos não fluorescentes. */
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem {
+  background: #1d2d40 !important; border-color: #45617e !important; border-left-color: #75b8ee !important;
+  color: #edf5fd !important; box-shadow: 0 4px 16px rgb(0 0 0 / 16%) !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem * {
+  color: #edf5fd !important; -webkit-text-fill-color: #edf5fd !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem strong {
+  color: #a9d7ff !important; -webkit-text-fill-color: #a9d7ff !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
+  background: #24364a !important; border-color: #40566f !important; color: #e6eef8 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span,
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option span * {
+  color: #e6eef8 !important; -webkit-text-fill-color: #e6eef8 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
+  background: #31516e !important; color: #d8edff !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis {
+  background: #1b382f !important; border-color: #376b54 !important; border-left-color: #63c394 !important; color: #e0f5e9 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis * {
+  color: #e0f5e9 !important; -webkit-text-fill-color: #e0f5e9 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-analysis strong {
+  color: #9be2ba !important; -webkit-text-fill-color: #9be2ba !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-analysis-note,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-analysis-note {
+  background: #302944 !important; border-color: #594b78 !important; border-left-color: #b49ae5 !important; color: #eee7fc !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-analysis-note *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-analysis-note * {
+  color: #eee7fc !important; -webkit-text-fill-color: #eee7fc !important;
+}
+@media (max-width: 640px) {
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-stem { padding: .85rem .9rem !important; }
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options { grid-template-columns: 1fr; }
+}
+
+
+/* Gabarito oculto até a ação do estudante: prática ativa antes da correção. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal {
+  margin: 1rem 0 1.25rem;
+  border: 1px solid #c7d7e7;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f8fc;
+  box-shadow: 0 3px 12px rgb(25 55 85 / 6%);
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger {
+  display: flex;
+  width: 100%;
+  min-height: 3.25rem;
+  align-items: center;
+  gap: .7rem;
+  padding: .75rem 1rem;
+  border: 0;
+  background: #e6eff8;
+  color: #17466d !important;
+  -webkit-text-fill-color: #17466d !important;
+  font: inherit;
+  font-size: .94em;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:hover {
+  background: #d8e8f6;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:focus-visible {
+  outline: 3px solid #4c91c7;
+  outline-offset: -3px;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__icon {
+  display: inline-flex;
+  flex: 0 0 1.8rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #245d89;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-weight: 900;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__chevron {
+  margin-left: auto;
+  font-size: 1.2em;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content {
+  padding: .95rem 1rem 1rem;
+  border-top: 1px solid #d4e0eb;
+  background: #f0f7f2;
+  color: #1b3e2d;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content > :first-child {
+  margin-top: 0 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content > :last-child {
+  margin-bottom: 0 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content p {
+  color: #1b3e2d !important;
+  -webkit-text-fill-color: #1b3e2d !important;
+  text-align: left !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content strong {
+  color: #14613e !important;
+}
+
+/* Dark theme */
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal {
+  border-color: #40566e;
+  background: #1b2938;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger {
+  background: #263d54;
+  color: #d9edff !important;
+  -webkit-text-fill-color: #d9edff !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:hover,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__trigger:hover {
+  background: #304c67;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__icon,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__icon {
+  background: #3976a5;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content {
+  background: #1b382f;
+  border-top-color: #376b54;
+  color: #e0f5e9;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content p,
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content p *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content p,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content p * {
+  color: #e0f5e9 !important;
+  -webkit-text-fill-color: #e0f5e9 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-answer-reveal__content strong {
+  color: #9be2ba !important;
+  -webkit-text-fill-color: #9be2ba !important;
+}
+
+
+/* Redesign pedagógico: cards compactos, sem selo em formato de cápsula ou grandes áreas vazias.
+   Exemplo = azul; dica = verde; atenção = coral; como responder = violeta. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div) {
+  display: flow-root;
+  margin: 1rem 0 1.15rem !important;
+  padding: .95rem 1.1rem 1rem !important;
+  border: 1px solid #d5e1ec !important;
+  border-left: 4px solid #4386bd !important;
+  border-radius: 10px !important;
+  background: #f4f8fc !important;
+  background-image: none !important;
+  box-shadow: 0 2px 8px rgb(26 54 82 / 5%) !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3 {
+  display: block !important;
+  width: auto !important;
+  margin: 0 0 .65rem !important;
+  padding: 0 0 .45rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid #d8e5f0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #28618f !important;
+  font-family: var(--font-display, inherit) !important;
+  font-size: .82rem !important;
+  font-weight: 850 !important;
+  letter-spacing: .075em !important;
+  line-height: 1.35 !important;
+  text-transform: uppercase !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > :first-child { margin-top: 0 !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > :last-child { margin-bottom: 0 !important; }
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example * {
+  color: #24384b !important;
+  -webkit-text-fill-color: #24384b !important;
+  opacity: 1 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3 {
+  color: #28618f !important;
+  -webkit-text-fill-color: #28618f !important;
+}
+
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning,
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer {
+  display: flow-root;
+  margin: .9rem 0 1rem !important;
+  padding: .85rem 1rem !important;
+  border: 1px solid transparent !important;
+  border-left-width: 4px !important;
+  border-radius: 9px !important;
+  line-height: 1.7 !important;
+  box-shadow: none !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip {
+  background: #eff8f2 !important; border-color: #cce6d4 !important; border-left-color: #39865a !important;
+  color: #244b32 !important; -webkit-text-fill-color: #244b32 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip strong {
+  color: #236b40 !important; -webkit-text-fill-color: #236b40 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning {
+  background: #fff5f1 !important; border-color: #f0d6cc !important; border-left-color: #cf7158 !important;
+  color: #63382d !important; -webkit-text-fill-color: #63382d !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning strong {
+  color: #a44932 !important; -webkit-text-fill-color: #a44932 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer {
+  background: #f4f0fb !important; border-color: #ded3f0 !important; border-left-color: #8666b5 !important;
+  color: #403257 !important; -webkit-text-fill-color: #403257 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer strong {
+  color: #694a9c !important; -webkit-text-fill-color: #694a9c !important;
+}
+
+/* Dark theme: same semantic colors, surfaces muted and readable. */
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div),
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div) {
+  background: #1d2d40 !important; border-color: #405a75 !important; border-left-color: #78b9e9 !important;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 13%) !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example *,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example * {
+  color: #e7f0fa !important; -webkit-text-fill-color: #e7f0fa !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h2,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example > h3 {
+  border-bottom-color: #405a75 !important; color: #9fd2fa !important; -webkit-text-fill-color: #9fd2fa !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip {
+  background: #1b382e !important; border-color: #345d4b !important; border-left-color: #65c394 !important;
+  color: #e0f4e8 !important; -webkit-text-fill-color: #e0f4e8 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip strong {
+  color: #9be2ba !important; -webkit-text-fill-color: #9be2ba !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning {
+  background: #3a2927 !important; border-color: #65413a !important; border-left-color: #df927b !important;
+  color: #fae8e2 !important; -webkit-text-fill-color: #fae8e2 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning strong {
+  color: #ffc0a9 !important; -webkit-text-fill-color: #ffc0a9 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer {
+  background: #302944 !important; border-color: #514568 !important; border-left-color: #b49ae5 !important;
+  color: #eee7fc !important; -webkit-text-fill-color: #eee7fc !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer strong {
+  color: #cdb8f4 !important; -webkit-text-fill-color: #cdb8f4 !important;
+}
+@media (max-width: 640px) {
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-example:where(section, blockquote, div) {
+    padding: .8rem .85rem !important;
+  }
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-tip,
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-warning,
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose p.study-how-to-answer {
+    padding: .75rem .85rem !important;
+  }
+}
+
+
+/* Questões objetivas interativas no material: o aluno escolhe antes de ver a correção. */
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-interactive-question {
+  margin: 1.1rem 0 1.4rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-instruction {
+  margin: .65rem 0 .55rem !important;
+  color: #52677c !important;
+  font-size: .88rem !important;
+  font-weight: 650 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .55rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
+  display: flex !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.2rem;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .8rem !important;
+  border: 1px solid #cbd9e7 !important;
+  border-radius: 9px !important;
+  background: #f7f9fc !important;
+  color: #25384c !important;
+  -webkit-text-fill-color: #25384c !important;
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose button.study-question-option:hover:not(:disabled) {
+  border-color: #5489b6 !important;
+  background: #edf5fc !important;
+  box-shadow: 0 2px 8px rgb(36 79 120 / 9%);
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
+  display: inline-flex;
+  flex: 0 0 1.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #e1ebf5;
+  color: #28577e !important;
+  -webkit-text-fill-color: #28577e !important;
+  font-size: .83rem;
+  font-weight: 850;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option > span:nth-child(2) {
+  flex: 1;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option:disabled {
+  opacity: 1 !important;
+  cursor: default;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"] {
+  border-color: #65a981 !important;
+  background: #edf8f1 !important;
+  color: #194b35 !important;
+  -webkit-text-fill-color: #194b35 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-incorrect="true"] {
+  border-color: #d58a7a !important;
+  background: #fff2ee !important;
+  color: #71392d !important;
+  -webkit-text-fill-color: #71392d !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"] .study-question-option__label {
+  background: #28764c !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-incorrect="true"] .study-question-option__label {
+  background: #a94f3d !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__status {
+  flex: 0 0 auto;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback {
+  margin-top: .9rem;
+  padding: .95rem;
+  border: 1px solid #d2dfeb;
+  border-radius: 11px;
+  background: #f5f8fc;
+  color: #26394c;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result {
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  background: #fff2ee;
+  color: #71392d;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result[data-correct="true"] {
+  background: #eaf6ee;
+  color: #1d633d;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__general {
+  margin: .8rem 0;
+  line-height: 1.7;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback h4 {
+  margin: .9rem 0 .55rem;
+  color: #284c6b;
+  font-size: .94rem;
+  font-weight: 850;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternatives {
+  display: grid;
+  gap: .5rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative {
+  padding: .7rem .8rem;
+  border: 1px solid #d8e1ea;
+  border-radius: 8px;
+  background: #fff;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative[data-correct="true"] {
+  border-color: #a8d1b7;
+  background: #eff8f2;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative > strong {
+  color: #365c7c;
+  font-size: .84rem;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative p {
+  margin: .25rem 0 0 !important;
+  color: #34485c !important;
+  -webkit-text-fill-color: #34485c !important;
+  line-height: 1.6 !important;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative .study-question-feedback__missing {
+  color: #788696 !important;
+  -webkit-text-fill-color: #788696 !important;
+  font-size: .84rem !important;
+  font-style: italic;
+}
+html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__retry {
+  margin-top: .8rem;
+  padding: .45rem .7rem;
+  border: 1px solid #b8c9da;
+  border-radius: 7px;
+  color: #28577e;
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+/* Dark theme */
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-instruction,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-instruction {
+  color: #afc1d3 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option {
+  border-color: #40566f !important; background: #24364a !important; color: #e6eef8 !important; -webkit-text-fill-color: #e6eef8 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose button.study-question-option:hover:not(:disabled),
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose button.study-question-option:hover:not(:disabled) {
+  border-color: #75b8e8 !important; background: #2b435b !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option__label {
+  background: #365571 !important; color: #e4f2ff !important; -webkit-text-fill-color: #e4f2ff !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"],
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-correct="true"] {
+  border-color: #4d936c !important; background: #1b382e !important; color: #e0f5e9 !important; -webkit-text-fill-color: #e0f5e9 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-incorrect="true"],
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-option[data-incorrect="true"] {
+  border-color: #a65e4d !important; background: #3b2927 !important; color: #fae8e2 !important; -webkit-text-fill-color: #fae8e2 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback {
+  border-color: #40566e; background: #1b2938; color: #e5edf6;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result {
+  background: #3a2927; color: #fae8e2;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result[data-correct="true"],
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__result[data-correct="true"] {
+  background: #1b382e; color: #e0f5e9;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback h4,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback h4 {
+  color: #a9d7ff;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative {
+  border-color: #40566e; background: #24364a;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative[data-correct="true"],
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative[data-correct="true"] {
+  border-color: #376b54; background: #1b382e;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative > strong,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative > strong {
+  color: #b9dfff;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative p,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative p,
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative .study-question-feedback__missing,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__alternative .study-question-feedback__missing {
+  color: #e1eaf4 !important; -webkit-text-fill-color: #e1eaf4 !important;
+}
+html.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__retry,
+:root.dark body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-feedback__retry {
+  border-color: #506983; color: #c8e5ff;
+}
+@media (max-width: 640px) {
+  html body .app-shell[data-area="student"] .library-reading-workspace .library-body .study-prose .study-question-options {
+    grid-template-columns: 1fr;
+  }
+}

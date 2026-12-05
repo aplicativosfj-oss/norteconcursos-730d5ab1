@@ -1,0 +1,30 @@
+/* Commit the entire palette in one paint; keep normal interaction transitions afterwards.
+   CSS animations (badge motion, spinners, etc.) are deliberately left running. */
+:root[data-theme-switching],
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition-property: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+
+/* Reserve the same viewport gutter in both themes. When one palette causes a
+   vertical scrollbar and the other does not, the content no longer jumps. */
+html { scrollbar-gutter: stable; }
+html, body { min-width: 0; }
+@supports (scrollbar-gutter: stable) {
+  html { overflow-y: auto; }
+}
+/* Switching theme must never animate size, padding, fonts or layout. */
+/* Pausa (em vez de remover) as animações: remover o nome e devolvê-lo dois quadros depois fazia TODAS
+   recomeçarem do zero (entradas, brilhos, giros), o que pesava e piscava na troca de tema. */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after { animation-play-state: paused !important; }
+
+/* Na troca de tema nada anima (vence qualquer regra de transição de componente, inclusive as com !important). */
+html:root[data-theme-switching]:not(#_):not(#_):not(#_):not(#_):not(#_) :is(*, *::before, *::after) {
+  transition: none !important;
+}

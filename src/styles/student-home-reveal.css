@@ -1,0 +1,233 @@
+/* Área do aluno — acabamento final, sem mexer na estrutura nem nos componentes.
+   1) Cor da categoria sempre visível no topo do cartão/KPI (não só no hover),
+      pra área ficar organizada por cor mesmo parada.
+   2) Entrada suave (opacidade + leve subida) da faixa de boas-vindas, dos KPIs
+      e dos atalhos ao carregar a página. Curta (200ms) e só opacity/transform,
+      como pede a diretriz de movimento do projeto. Respeita prefers-reduced-motion.
+   Importado por último: precisa vencer a cascata dos arquivos anteriores. */
+
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card) {
+  position: relative;
+}
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: 999px 999px 0 0;
+  background: var(--kc, var(--brass, var(--gold-500)));
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card):hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body .app-shell[data-area] .student-home.sh2 .sh2-hero,
+  html body .app-shell[data-area] .student-home.sh2 .sh2-kpis > *,
+  html body .app-shell[data-area] .student-home.sh2 .ncx-tiles > * {
+    animation: sh2-reveal 200ms ease-out both;
+  }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-kpis > *:nth-child(1) { animation-delay: 0ms; }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-kpis > *:nth-child(2) { animation-delay: 30ms; }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-kpis > *:nth-child(3) { animation-delay: 60ms; }
+  html body .app-shell[data-area] .student-home.sh2 .sh2-kpis > *:nth-child(4) { animation-delay: 90ms; }
+  html body .app-shell[data-area] .student-home.sh2 .ncx-tiles > * {
+    animation-delay: calc(100ms + var(--i, 0) * 25ms);
+  }
+}
+@keyframes sh2-reveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------------------------
+   3) Alturas: a 3ª coluna de "Hoje" (Continue sua leitura + Treino em
+      andamento) e os dois cartões de "Ritmo e respostas" ficavam com
+      alturas diferentes dos vizinhos. O grid já estica o cartão (stretch),
+      mas o conteúdo interno não distribuía essa altura extra.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .sh2-board > .sh2-stack {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-board > .sh2-stack > :last-child {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-pair > .sh2-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------
+   4) Paleta: a cor por categoria (ícone, número) continua, mas a borda
+      superior e o brilho de fundo do cartão viravam um arco-íris sem
+      hierarquia. Uma única cor de destaque (dourado) no contorno dos
+      cartões estruturais; a cor da categoria some só no ícone/número e
+      nos indicadores do topo (onde funciona como legenda).
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .sh2-card::before {
+  background: var(--brass, var(--gold-500)) !important;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-card {
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in oklab, var(--brass, var(--gold-500)) 10%, transparent), transparent 62%),
+    var(--nv-card, var(--card)) !important;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-card:hover {
+  border-color: color-mix(in oklab, var(--brass, var(--gold-500)) 55%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--brass, var(--gold-500)) 18%, transparent), 0 12px 32px -18px var(--brass, var(--gold-500)) !important;
+}
+
+/* ---------------------------------------------------------------------
+   5) Gráfico de Acertos e erros: a linha de Aproveitamento (0–100%) e as
+      barras (contagem) são dois NvChart empilhados; o espaço entre eles
+      era pequeno demais e os dois eixos pareciam um só, confuso.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .nv-figure {
+  gap: 0.875rem;
+}
+
+/* ---------------------------------------------------------------------
+   6) Fundo com um pouco mais de vida atrás da faixa de boas-vindas (não
+      só no fundo da página inteira) e brilho contínuo e discreto na borda
+      do cartão ao passar o mouse. Claro e escuro usam os mesmos tokens
+      (--brass, --nv-card), então o contraste de texto não muda — só o
+      fundo decorativo por trás, que já tem pouca opacidade.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero {
+  position: relative;
+  isolation: isolate;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 140% at 85% 0%, color-mix(in oklab, var(--brass, var(--gold-500)) 14%, transparent), transparent 70%),
+    radial-gradient(60% 120% at 0% 100%, color-mix(in oklab, var(--cat-blue, #3b82f6) 10%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card) {
+    transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease !important;
+  }
+  html body .app-shell[data-area] .student-home.sh2 :is(.sh2-kpi, .sh2-card):hover {
+    transform: translateY(-1px) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   7) Botões: cada cartão usava uma escala diferente (.sh2-cta tinha
+      2rem de altura; o botão "Continuar" do resume-session, 40px; o
+      "Resolver questões" do PcprExamSpotlight não tinha nenhuma regra
+      própria, então herdava o estilo cru do navegador). Uma escala
+      única para os botões de ação principal e outra para os links de
+      texto secundários, nos cartões desta página.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta, .ecc-bank__cta) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.375rem !important;
+  min-height: 2.5rem !important;
+  padding: 0.5rem 1rem !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--brass, var(--gold-500)) !important;
+  color: oklch(0.2 0.03 70) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-cta, .pcpr-spot__cta, .ecc-bank__cta) svg {
+  width: 0.875rem !important;
+  height: 0.875rem !important;
+}
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-link, .pcpr-spot__link, .ncx-link) {
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  color: var(--brass, var(--gold-500)) !important;
+}
+html body .app-shell[data-area] .student-home.sh2 :is(.sh2-link, .pcpr-spot__link, .ncx-link) svg {
+  width: 0.875rem !important;
+  height: 0.875rem !important;
+}
+
+/* "Continuar"/"Fechar" do Treino em andamento: evita o botão dourado
+   sobrepor o X de fechar em cartões estreitos — quebra linha em vez
+   de encavalar. */
+html body .app-shell[data-area] .student-home.sh2 .resume-session__actions {
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  row-gap: 6px !important;
+}
+/* "Catálogo completo" (link contornado ao lado de "Treinar agora"):
+   mesma altura do botão principal, mas em contorno. */
+html body .app-shell[data-area] .student-home.sh2 .ecc-bank__more {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 2.5rem !important;
+  padding: 0.5rem 1rem !important;
+  border: 1px solid color-mix(in oklab, var(--brass, var(--gold-500)) 45%, var(--nv-line, var(--border))) !important;
+  border-radius: 10px !important;
+  color: var(--brass, var(--gold-500)) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   8) "Por disciplina": o nome da disciplina usava a mesma força visual
+      do valor/título ao lado, sem diferenciar rótulo de dado.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .ncx-meters__name {
+  color: var(--nv-dim, var(--muted-foreground)) !important;
+  font-weight: 500 !important;
+}
+html body .app-shell[data-area] .student-home.sh2 .ncx-meters__value b {
+  color: var(--foreground) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------------------------------------------------------------------
+   9) Modo claro: o cartão "Concurso ativo" e o selo da data da prova,
+      dentro da faixa de boas-vindas, usavam tokens que trocam de cor
+      com o tema (--nv-surface/--nv-card). A faixa em si é sempre escura
+      (var(--ink-deep), de propósito, por ficar sobre foto), então no
+      claro esses dois cartões viravam uma caixa cinza-clara com texto
+      claro por cima — quase ilegível. Usam agora os mesmos tokens
+      "sempre escuro" da própria faixa (--ink-deep/--on-ink), nos dois
+      temas. O brilho decorativo atrás da faixa também fica mais discreto
+      no claro, onde a mancha de cor ficava mais visível que no escuro.
+   --------------------------------------------------------------------- */
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero__contest {
+  border-color: var(--on-ink-line, rgb(255 255 255 / 14%)) !important;
+  background: color-mix(in oklab, var(--ink-deep, #15181c) 88%, transparent) !important;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero__contest :is(p, strong, span, time) {
+  color: var(--on-ink, #f5f5f5);
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero__exam {
+  border-color: color-mix(in oklab, var(--brass, var(--gold-500)) 40%, transparent) !important;
+  background: color-mix(in oklab, var(--brass, var(--gold-500)) 12%, var(--ink-deep, #15181c)) !important;
+}
+html body .app-shell[data-area] .student-home.sh2 .sh2-hero__exam :is(p, strong, span, time) {
+  color: var(--on-ink, #f5f5f5);
+}
+html:root:not(.dark) body .app-shell[data-area] .student-home.sh2 .sh2-hero::before {
+  opacity: 0.4;
+}

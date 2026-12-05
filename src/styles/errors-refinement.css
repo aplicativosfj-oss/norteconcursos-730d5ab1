@@ -1,0 +1,37 @@
+@media (max-width: 600px) {
+  .app-shell[data-area="student"] .question-errors {
+    gap: 16px;
+  }
+
+  .app-shell[data-area="student"] .question-errors .page-hero {
+    min-height: 112px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .app-shell[data-area="student"] .question-errors select,
+  .app-shell[data-area="student"] .question-errors button,
+  .app-shell[data-area="student"] .question-errors a {
+    min-height: 44px;
+  }
+
+  .app-shell[data-area="student"] .question-errors .question-workspace__toolbar {
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .app-shell[data-area="student"] .question-errors .question-workspace__toolbar .question-workspace__primary,
+  .app-shell[data-area="student"] .question-errors .question-workspace__toolbar > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .app-shell[data-area="student"] .question-errors > .grid > .rounded-xl,
+  .app-shell[data-area="student"] .question-errors > .grid > [class*="rounded"] {
+    border-radius: 14px;
+  }
+
+  .app-shell[data-area="student"] .question-errors .question-error-card {
+    padding: 12px;
+  }
+}

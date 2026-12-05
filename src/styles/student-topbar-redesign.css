@@ -1,0 +1,270 @@
+/*
+  Barra superior do aluno — redesenho final (carregado por último em DashboardLayout).
+  - Sem caixa/círculo em volta do ícone e sem formas elípticas.
+  - Botões planos e retos (cantos de 6px). Micro-interação: linha dourada que cresce do centro
+    na base do item + leve subida do ícone. Ativo = texto dourado + linha fixa.
+  - Logomarca maior SEM alterar a altura da barra.
+*/
+:root { --tbr-gold: var(--tb-gold, oklch(0.8 0.13 85)); --tbr-ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* Logomarca maior; a altura da barra não é tocada. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-top-navigation__brand { gap: 10px; }
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-top-navigation__brand-emblem {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  max-height: calc(100% - 8px);
+  object-fit: contain;
+}
+
+/* Itens do menu */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger {
+  position: relative;
+  border: 0 !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 12px !important;
+  gap: 8px !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transform: none !important;
+  transition: color 160ms var(--tbr-ease), background-color 160ms var(--tbr-ease) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:hover {
+  background: color-mix(in srgb, var(--foreground) 7%, transparent) !important;
+  transform: none !important;
+}
+/* Linha que cresce do centro (hover) e fica cheia (ativo/aberto). */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 3px 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--tbr-gold);
+  opacity: 1;
+  transform: scaleX(0);
+  transition: transform 200ms var(--tbr-ease);
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:hover::after,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger[data-state="open"]::after,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"])::after {
+  transform: scaleX(1);
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"], [data-state="open"]) {
+  color: var(--tbr-gold) !important;
+  background: color-mix(in srgb, var(--tbr-gold) 9%, transparent) !important;
+}
+
+/* Ícone: sem caixa, sem círculo, sem borda. Maior e com traço firme. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__icon-wrap {
+  width: auto !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: inherit;
+  transition: transform 200ms var(--tbr-ease), color 160ms var(--tbr-ease);
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:hover .student-top-navigation__icon-wrap {
+  transform: translateY(-1px) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__icon-wrap svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke-width: 2 !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger:is([data-active="true"], [aria-current="page"]) .student-top-navigation__icon-wrap {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--tbr-gold) !important;
+}
+
+/* Ações da direita: botões quadrados planos, ícone 20px. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 160ms var(--tbr-ease), color 160ms var(--tbr-ease) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button):hover {
+  background: color-mix(in srgb, var(--foreground) 9%, transparent) !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke-width: 2 !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .app-chips > .app-streak,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .app-streak {
+  border-radius: 6px !important;
+  height: 38px !important;
+  padding: 0 10px !important;
+}
+
+/* Nenhum controle elíptico na barra. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar :is(button, a, [role="button"], .app-streak, .student-top-navigation__active-edition) {
+  border-radius: 6px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .app-shell[data-area] .app-topbar .student-top-navigation__trigger::after,
+  html body .app-shell[data-area] .app-topbar .student-top-navigation__icon-wrap { transition: none !important; }
+}
+
+/* Linha dupla sob o cabeçalho do aluno: a borda inferior já é a linha dourada.
+   O ::after (de student-topbar-pro) desenhava uma segunda linha 2px acima dela. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero::after {
+  display: none !important;
+}
+
+/* Escala da barra na web: acompanha o tamanho do site (antes ficava pequena demais). */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) {
+  --app-topbar-h: 64px;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar {
+  height: 64px !important;
+  min-height: 64px !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-top-navigation__brand-emblem {
+  width: 50px !important;
+  height: 50px !important;
+  flex: 0 0 50px !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .student-top-navigation__brand-word {
+  font-size: 1.0625rem;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding-inline: 14px !important;
+  gap: 10px !important;
+  font-size: 1rem;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__trigger::after {
+  inset: auto 14px 4px 14px;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .student-top-navigation__icon-wrap svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar .app-chips > .app-streak,
+html body .app-shell[data-area]:not(#_):not(#_):not(#_) .app-topbar__actions .app-streak {
+  height: 44px !important;
+}
+
+/* Foto do cabeçalho do aluno (policial): alinhada ao topo para o rosto aparecer completo,
+   inclusive ao fim do zoom (que parte do topo). */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art {
+  object-position: 62% 0% !important;
+  transform-origin: 62% 0% !important;
+}
+
+/* Foto do cabeçalho nítida: sem máscara de esfumaçado, sem recorte diagonal e sem filtro. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero__art {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+  filter: none !important;
+}
+
+/* Sem "véu" cinza: a faixa de assinatura da base vira uma barra sólida e limpa
+   (antes: brilho branco, desfoque e sombra que acinzentavam o fim da página). */
+@media (min-width: 1101px) {
+  html body .dev-strip:not(#_):not(#_) {
+    background: color-mix(in srgb, var(--background) 94%, #000) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-top: 1px solid color-mix(in srgb, var(--tbr-gold, #e5b85e) 22%, transparent) !important;
+    color: color-mix(in srgb, var(--foreground) 62%, transparent) !important;
+  }
+}
+/* Cabeçalho do aluno: o degradê sobre a foto não deve apagar a imagem do lado direito. */
+html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-hero::after {
+  display: none !important;
+}
+
+/* ═══ Celular / tablet toque (iPhone e Android) ═══════════════════════════════════════════
+   A barra respeita a área segura do aparelho (relógio/entalhe), botões legíveis, e o conteúdo
+   termina acima da navegação inferior. Vale depois das regras da web acima. */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell.navigation-v2[data-area]:not(#_):not(#_):not(#_):not(#_) { --app-topbar-h: calc(56px + env(safe-area-inset-top, 0px)); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar {
+    box-sizing: border-box;
+    height: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    min-height: calc(56px + env(safe-area-inset-top, 0px)) !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    align-items: center;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-mobile-bar { gap: 6px; align-items: center; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-mobile-bar > button,
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-mobile-bar [data-slot="sheet-trigger"] {
+    width: 44px !important; height: 44px !important; min-width: 44px !important; border-radius: 8px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-mobile-bar svg { width: 24px !important; height: 24px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-location__context { font-size: 13px !important; font-weight: 600; line-height: 1.2; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions {
+    gap: 2px !important; border-radius: 10px !important; padding: 2px !important; flex: none;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) {
+    width: 40px !important; height: 40px !important; min-width: 40px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions :is(.app-top-btn, .app-top-search, .workspace-fullscreen-trigger, .app-text-size-trigger, button) svg {
+    width: 22px !important; height: 22px !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_) .app-topbar__actions .app-streak { height: 40px !important; padding: 0 8px !important; font-size: 14px; }
+
+  /* Conteúdo: sempre acima da navegação inferior. */
+  html body .app-shell.navigation-v2[data-area="student"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content:not(#_):not(#_):not(#_) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Textos e ícones da área do aluno: leitura confortável. */
+  html body .student-home.sh2 :is(small, .sh2-kpi small, .sh2-kpi em) { font-size: 0.8125rem !important; }
+  html body .student-home.sh2 .sh2-kpi strong { font-size: 1.5rem !important; }
+  html body .app-bottom-nav :is(button, a) { font-size: 12px; }
+}
+
+/* ═══ Celular: textos maiores (sem mexer no tamanho de cartões, áreas e barras) ═══════════
+   Sobe só a escala tipográfica e os textos pequenos; larguras e alturas seguem as mesmas. */
+@media screen and (max-width: 767px), screen and (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area="student"] {
+    --nc-font-xs: 0.8125rem;
+    --nc-font-sm: 0.9375rem;
+    --nc-font-base: 1.0625rem;
+    --nc-font-lg: 1.1875rem;
+  }
+  /* Piso de leitura: legendas, subtítulos, etiquetas e notas deixam de ficar em 10–12px. */
+  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) :is(
+    .sh2-kpi small, .sh2-kpi em, .sh2-card small, .sh2-row-link small, .sh2-signals small,
+    .ncx-tile span:not(.ncx-tile__icon), .sh2-label__title, .qx-chip, .qx-info__count p,
+    figcaption, .app-bottom-nav span, details > summary, [class*="__sub"], [class*="__meta"], [class*="__hint"]
+  ) { font-size: max(0.8125rem, 1em) !important; line-height: 1.35; }
+  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .sh2-kpi strong { font-size: 1.625rem !important; }
+  html body .app-shell[data-area="student"]:not(#_):not(#_):not(#_):not(#_) .app-bottom-nav span { font-size: 0.75rem !important; font-weight: 600; }
+  /* Texto corrido da explicação das questões. */
+  html body .qx :is(.qx-stem, .qx-explain__text, .qx-choice__label) { font-size: max(0.9375rem, 1em) !important; line-height: 1.55; }
+  html body .qx .qx-choices[data-count="2"] .qx-choice__label { font-size: 1.1875rem !important; }
+}

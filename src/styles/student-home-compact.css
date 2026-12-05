@@ -1,0 +1,361 @@
+/* Área do aluno — painel compacto (sh2).
+   Classes próprias para não herdar as camadas antigas de .student-hub__*.
+   Medidas em rem: com fonte ampliada as colunas quebram em vez de espremer. */
+.student-home.sh2 {
+  --sh2-gold: oklch(0.74 0.14 82);
+  --sh2-blue: oklch(0.66 0.16 255);
+  --sh2-green: oklch(0.7 0.16 150);
+  --sh2-violet: oklch(0.68 0.17 300);
+  --sh2-amber: oklch(0.74 0.16 55);
+  --sh2-rose: oklch(0.68 0.19 15);
+  --sh2-tone: var(--sh2-gold);
+  --sh2-ink: var(--foreground);
+  --sh2-dim: color-mix(in srgb, var(--foreground) 72%, transparent);
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-bottom: 0.75rem;
+}
+:root:not(.dark) .student-home.sh2 {
+  --sh2-gold: oklch(0.5 0.11 80);
+  --sh2-blue: oklch(0.45 0.17 258);
+  --sh2-green: oklch(0.45 0.13 152);
+  --sh2-violet: oklch(0.46 0.18 300);
+  --sh2-amber: oklch(0.52 0.15 50);
+  --sh2-rose: oklch(0.5 0.19 18);
+}
+.student-home.sh2 [data-tone="gold"] { --sh2-tone: var(--sh2-gold); }
+.student-home.sh2 [data-tone="blue"] { --sh2-tone: var(--sh2-blue); }
+.student-home.sh2 [data-tone="green"] { --sh2-tone: var(--sh2-green); }
+.student-home.sh2 [data-tone="violet"] { --sh2-tone: var(--sh2-violet); }
+.student-home.sh2 [data-tone="amber"] { --sh2-tone: var(--sh2-amber); }
+.student-home.sh2 [data-tone="rose"] { --sh2-tone: var(--sh2-rose); }
+.student-home.sh2 :is(h1, h2, p, small, strong, em) { margin: 0; }
+.student-home.sh2 svg { flex: none; }
+
+/* Faixa de boas-vindas com imagem (texto claro fixo sobre a foto) */
+.student-home.sh2 .sh2-hero {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+  min-height: 9.5rem;
+  margin: 0;
+  padding: 0.875rem 1.125rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sh2-gold) 45%, transparent);
+  border-radius: 1rem;
+  background: oklch(0.17 0.03 265);
+  color: oklch(0.97 0.01 90);
+  isolation: isolate;
+}
+.student-home.sh2 .sh2-hero__art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 22%; }
+.student-home.sh2 .sh2-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, oklch(0.15 0.035 265) 0%, oklch(0.15 0.035 265 / 0.92) 38%, oklch(0.2 0.06 60 / 0.35) 72%, transparent 100%); }
+.student-home.sh2 .sh2-hero__hello { display: grid; gap: 0.0625rem; min-width: 0; }
+.student-home.sh2 .sh2-hero__hello p { font-size: 0.8125rem; color: oklch(0.9 0.02 90); }
+.student-home.sh2 .sh2-hero__hello h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: #fff; }
+.student-home.sh2 .sh2-hero__date { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: oklch(0.9 0.02 90); }
+.student-home.sh2 .sh2-hero__date svg { width: 0.875rem; height: 0.875rem; color: oklch(0.82 0.15 82); }
+.student-home.sh2 .sh2-hero__contest { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; width: fit-content; max-width: 100%; min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid oklch(1 0 0 / 0.16); border-radius: 0.75rem; background: oklch(0.14 0.03 265 / 0.72); backdrop-filter: blur(6px); }
+.student-home.sh2 .sh2-hero__icon { width: 1.5rem; height: 1.5rem; color: oklch(0.82 0.15 82); }
+.student-home.sh2 .sh2-hero__contest .student-hub__acre-flag { width: 2.25rem; height: 1.5rem; flex: none; margin: 0; border-radius: 0.25rem; }
+.student-home.sh2 :is(.sh2-hero__contest-copy, .sh2-hero__exam) { display: grid; gap: 0.0625rem; min-width: 0; }
+.student-home.sh2 .sh2-hero__exam { padding-left: 1rem; border-left: 1px solid oklch(1 0 0 / 0.2); }
+.student-home.sh2 .sh2-hero small { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(0.82 0.15 82); }
+.student-home.sh2 .sh2-hero :is(h2, time, .sh2-hero__exam strong) { font-size: 0.9375rem; font-weight: 800; line-height: 1.2; color: #fff; }
+.student-home.sh2 .sh2-hero :is(.sh2-hero__contest-copy, .sh2-hero__exam) p { font-size: 0.75rem; color: oklch(0.9 0.02 90); }
+.student-home.sh2 .sh2-hero .sh2-link { color: oklch(0.85 0.15 82); }
+
+/* Indicadores */
+.student-home.sh2 .sh2-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.625rem; }
+.student-home.sh2 .sh2-kpi {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--sh2-tone) 40%, var(--border));
+  border-left-width: 0.25rem;
+  border-left-color: var(--sh2-tone);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--sh2-tone) 9%, var(--card));
+  color: var(--sh2-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.student-home.sh2 .sh2-kpi:hover { background: color-mix(in srgb, var(--sh2-tone) 16%, var(--card)); }
+.student-home.sh2 .sh2-kpi:active { transform: scale(0.985); }
+.student-home.sh2 .sh2-kpi > svg { width: 1.375rem; height: 1.375rem; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-kpi > span { display: grid; min-width: 0; }
+.student-home.sh2 .sh2-kpi small { font-size: 0.75rem; font-weight: 700; color: var(--sh2-dim); }
+.student-home.sh2 .sh2-kpi strong { font-size: 1.25rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.student-home.sh2 .sh2-kpi em { overflow: hidden; font-size: 0.75rem; font-style: normal; color: var(--sh2-dim); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Quadro principal: agenda, ritmo e revisão lado a lado */
+.student-home.sh2 .sh2-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0.625rem; align-items: stretch; min-width: 0; }
+.student-home.sh2 .sh2-stack { display: grid; gap: 0.625rem; align-content: start; min-width: 0; }
+.student-home.sh2 .sh2-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-top: 0.1875rem solid var(--sh2-tone);
+  border-radius: 0.875rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sh2-tone) 7%, var(--card)), var(--card) 60%);
+  box-shadow: 0 0.375rem 1.25rem -0.75rem color-mix(in srgb, var(--sh2-tone) 55%, transparent);
+}
+.student-home.sh2 .sh2-card__head { display: flex; align-items: center; gap: 0.5rem; min-width: 0; padding: 0.5rem 0.75rem; background: color-mix(in srgb, var(--sh2-tone) 16%, transparent); }
+.student-home.sh2 .sh2-card__head > svg { width: 1rem; height: 1rem; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-card__head h2 { flex: 1; min-width: 0; font-size: 0.875rem; font-weight: 800; line-height: 1.2; color: var(--sh2-ink); }
+.student-home.sh2 .sh2-card__head h2 button { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.student-home.sh2 .sh2-card__head h2 button svg { width: 0.875rem; height: 0.875rem; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-card__body { display: grid; gap: 0.5rem; align-content: start; flex: 1; min-width: 0; max-height: 16rem; padding: 0.625rem 0.75rem; overflow-y: auto; }
+.student-home.sh2 .sh2-stack .sh2-card__body { max-height: 10.5rem; }
+.student-home.sh2 .sh2-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-top: 1px solid var(--border); }
+.student-home.sh2 .sh2-tag { max-width: 50%; padding: 0.125rem 0.5rem; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, var(--sh2-tone) 16%, transparent); color: var(--sh2-tone); font-size: 0.75rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.student-home.sh2 .sh2-select { max-width: 55%; min-height: 1.75rem; padding: 0 0.375rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card); color: var(--sh2-ink); font-size: 0.75rem; }
+.student-home.sh2 .sh2-link { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0; border: 0; background: none; color: var(--sh2-tone); font-size: 0.8125rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.student-home.sh2 .sh2-link:hover { text-decoration: underline; }
+.student-home.sh2 :is(.sh2-link, .sh2-cta, .sh2-row-link) svg { width: 0.875rem; height: 0.875rem; color: currentColor; }
+.student-home.sh2 .sh2-cta { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem; background: var(--sh2-tone); color: var(--background); font-size: 0.8125rem; font-weight: 800; text-decoration: none; }
+.student-home.sh2 .sh2-cta:hover { filter: brightness(1.08); }
+.student-home.sh2 .sh2-note { display: block; font-size: 0.75rem; line-height: 1.4; color: var(--sh2-dim); }
+.student-home.sh2 .sh2-note strong { color: var(--sh2-ink); }
+.student-home.sh2 .sh2-note a { color: var(--sh2-tone); font-weight: 700; }
+.student-home.sh2 .sh2-note svg { display: inline; width: 0.875rem; height: 0.875rem; margin-right: 0.25rem; vertical-align: -0.125rem; }
+.student-home.sh2 .sh2-note--alert { padding: 0.375rem 0.5rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--sh2-rose) 14%, transparent); color: var(--sh2-ink); }
+.student-home.sh2 .sh2-next { display: flex; gap: 0.5rem; padding: 0.375rem 0.5rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--sh2-tone) 10%, transparent); }
+.student-home.sh2 .sh2-next[data-kind="focus"] { --sh2-tone: var(--sh2-rose); }
+.student-home.sh2 .sh2-next svg { width: 1rem; height: 1rem; margin-top: 0.125rem; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-next div { display: grid; gap: 0.0625rem; min-width: 0; }
+.student-home.sh2 .sh2-next strong { font-size: 0.8125rem; color: var(--sh2-ink); }
+.student-home.sh2 .sh2-next small { font-size: 0.75rem; line-height: 1.35; color: var(--sh2-dim); }
+.student-home.sh2 .sh2-progress { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.5rem; align-items: baseline; font-size: 0.75rem; }
+.student-home.sh2 .sh2-progress span { font-weight: 700; text-transform: capitalize; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-progress strong { color: var(--sh2-ink); font-variant-numeric: tabular-nums; }
+.student-home.sh2 .sh2-progress progress { grid-column: 1 / -1; width: 100%; height: 0.375rem; overflow: hidden; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--sh2-tone) 18%, transparent); accent-color: var(--sh2-tone); appearance: none; }
+.student-home.sh2 .sh2-progress progress::-webkit-progress-bar { background: transparent; }
+.student-home.sh2 .sh2-progress progress::-webkit-progress-value { border-radius: 999px; background: var(--sh2-tone); }
+.student-home.sh2 .sh2-progress progress::-moz-progress-bar { border-radius: 999px; background: var(--sh2-tone); }
+.student-home.sh2 :is(.sh2-blocks, .sh2-signals) { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.student-home.sh2 :is(.sh2-blocks, .sh2-signals) li { display: flex; align-items: center; gap: 0.625rem; min-width: 0; padding: 0.375rem 0.5rem; border-radius: 0.5rem; background: color-mix(in srgb, var(--sh2-tone) 7%, transparent); }
+.student-home.sh2 :is(.sh2-blocks, .sh2-signals) li > div { display: grid; flex: 1; min-width: 0; }
+.student-home.sh2 :is(.sh2-blocks, .sh2-signals, .sh2-row-link) strong { overflow: hidden; font-size: 0.8125rem; line-height: 1.25; color: var(--sh2-ink); text-overflow: ellipsis; white-space: nowrap; }
+.student-home.sh2 :is(.sh2-blocks, .sh2-signals, .sh2-row-link) small { overflow: hidden; font-size: 0.75rem; color: var(--sh2-dim); text-overflow: ellipsis; white-space: nowrap; }
+.student-home.sh2 .sh2-blocks time { display: grid; flex: none; font-size: 0.8125rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-signals li { flex-wrap: wrap; row-gap: 0.5rem; padding: 0.5rem 0.625rem; }
+.student-home.sh2 .sh2-signals li > div { flex-basis: 100%; }
+.student-home.sh2 .sh2-signals li > div strong { overflow: visible; white-space: normal; }
+.student-home.sh2 .sh2-signals a { display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 1.75rem; margin-left: auto; padding: 0.3rem 0.875rem; border: 1px solid color-mix(in srgb, var(--sh2-tone) 50%, transparent); border-radius: 0.5rem; color: var(--sh2-tone); font-size: 0.75rem; font-weight: 700; text-decoration: none; }
+.student-home.sh2 .sh2-signals a:hover { background: color-mix(in srgb, var(--sh2-tone) 16%, transparent); }
+.student-home.sh2 .sh2-row-link { display: flex; align-items: center; gap: 0.5rem; min-width: 0; color: var(--sh2-tone); text-decoration: none; }
+.student-home.sh2 .sh2-row-link div { display: grid; flex: 1; min-width: 0; }
+.student-home.sh2 .sh2-stack > .student-desk__sessions { margin: 0; }
+
+/* Atalhos com imagem */
+.student-home.sh2 .sh2-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem; }
+.student-home.sh2 .sh2-shortcuts a { position: relative; display: flex; align-items: flex-end; min-width: 0; height: 5.75rem; padding: 0.5rem 0.625rem; overflow: hidden; border: 1px solid color-mix(in srgb, var(--sh2-tone) 55%, transparent); border-radius: 0.875rem; background: oklch(0.17 0.03 265); color: #fff; text-decoration: none; isolation: isolate; }
+.student-home.sh2 .sh2-shortcuts img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.student-home.sh2 .sh2-shortcuts a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, oklch(0.15 0.03 265 / 0.1) 0%, oklch(0.15 0.03 265 / 0.55) 45%, oklch(0.13 0.03 265 / 0.95) 100%); }
+.student-home.sh2 .sh2-shortcuts a:hover img { transform: scale(1.06); }
+.student-home.sh2 .sh2-shortcuts a:hover { border-color: var(--sh2-tone); box-shadow: 0 0 0 1px var(--sh2-tone); }
+.student-home.sh2 .sh2-shortcuts span { display: grid; gap: 0.0625rem; min-width: 0; }
+.student-home.sh2 .sh2-shortcuts strong { display: flex; align-items: center; gap: 0.375rem; min-width: 0; font-size: 0.875rem; font-weight: 800; line-height: 1.2; color: #fff; }
+.student-home.sh2 .sh2-shortcuts strong svg { width: 1rem; height: 1rem; color: oklch(0.85 0.15 82); }
+.student-home.sh2 .sh2-shortcuts small { overflow: hidden; font-size: 0.75rem; color: oklch(0.92 0.02 90); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Ritmo da semana: sempre em largura total para o gráfico respirar */
+.student-home.sh2 .sh2-card--wide .sh2-card__body { max-height: none; overflow: visible; }
+.student-home.sh2 .sh2-card--wide .student-home__rhythm { margin-top: 0; }
+@media (max-width: 56rem) {
+  .student-home.sh2 .sh2-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-home.sh2 .sh2-card--wide .student-home__rhythm { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Editais e acervo */
+.student-home.sh2 .sh2-resources { display: grid; gap: 0.625rem; min-width: 0; }
+.student-home.sh2 .sh2-resources > h2 { font-size: 0.875rem; font-weight: 800; color: var(--sh2-ink); }
+
+@media (max-width: 40rem) {
+  .student-home.sh2 .sh2-hero__exam { padding-left: 0; border-left: 0; }
+  .student-home.sh2 .sh2-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-home.sh2 .sh2-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-home.sh2 .sh2-card__body { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-home.sh2 :is(.sh2-kpi, .sh2-shortcuts img) { transition: none; }
+}
+
+/* Acertos e erros: faixa ilustrada, abas de período, gráfico e disciplinas */
+.student-home.sh2 .sh2-card--photo .sh2-card__head { position: relative; min-height: 4.5rem; padding-block: 0.75rem; overflow: hidden; background: oklch(0.16 0.03 265); isolation: isolate; }
+.student-home.sh2 .sh2-card--photo .sh2-card__head::before { content: ""; position: absolute; inset: 0 0 0 auto; z-index: -2; width: min(55%, 36rem); background: var(--sh2-photo) center 35% / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, #000 50%); mask-image: linear-gradient(90deg, transparent, #000 50%); }
+.student-home.sh2 .sh2-card--photo .sh2-card__head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--sh2-tone) 30%, oklch(0.16 0.03 265)) 0%, transparent 70%); }
+.student-home.sh2 .sh2-card--photo .sh2-card__head h2 { font-size: 1.0625rem; color: #fff; }
+.student-home.sh2 .sh2-card--photo .sh2-card__head h2 button svg, .student-home.sh2 .sh2-card--photo .sh2-card__head > svg { color: #fff; }
+.student-home.sh2 .sh2-insights { display: grid; gap: 0.625rem; min-width: 0; }
+.student-home.sh2 .sh2-insights__tabs { display: flex; gap: 0.25rem; padding: 0.1875rem; overflow-x: auto; border: 1px solid var(--border); border-radius: 0.625rem; scrollbar-width: none; }
+.student-home.sh2 .sh2-insights__tabs button { flex: 1 0 auto; min-height: 2rem; padding: 0.25rem 0.75rem; border: 0; border-radius: 0.4375rem; background: none; color: var(--sh2-dim); font-size: 0.8125rem; font-weight: 700; cursor: pointer; }
+.student-home.sh2 .sh2-insights__tabs button[aria-pressed="true"] { background: var(--sh2-green); color: var(--background); }
+.student-home.sh2 .sh2-insights__kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.student-home.sh2 .sh2-insights__kpis > span { display: grid; grid-template-columns: auto 1fr; gap: 0 0.5rem; align-items: center; padding: 0.4375rem 0.625rem; border: 1px solid color-mix(in srgb, var(--sh2-tone) 40%, var(--border)); border-radius: 0.625rem; background: color-mix(in srgb, var(--sh2-tone) 10%, transparent); }
+.student-home.sh2 .sh2-insights__kpis svg { grid-row: span 2; width: 1.25rem; height: 1.25rem; color: var(--sh2-tone); }
+.student-home.sh2 .sh2-insights__kpis small { grid-column: 2; font-size: 0.75rem; font-weight: 700; color: var(--sh2-dim); }
+.student-home.sh2 .sh2-insights__kpis strong { grid-column: 2; font-size: 1.25rem; font-weight: 800; line-height: 1.1; color: var(--sh2-ink); font-variant-numeric: tabular-nums; }
+.student-home.sh2 .sh2-insights__kpis > span:not(:has(svg)) :is(small, strong) { grid-column: 1 / -1; }
+.student-home.sh2 .sh2-insights__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.75rem; min-width: 0; }
+.student-home.sh2 .sh2-insights__chart { min-width: 0; margin: 0; padding: 0.5rem 0.625rem; border: 1px solid var(--border); border-radius: 0.75rem; color: var(--sh2-ink); }
+.student-home.sh2 .sh2-insights__chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; font-size: 0.8125rem; font-weight: 800; }
+.student-home.sh2 .sh2-insights__chart figcaption span { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.75rem; font-weight: 600; color: var(--sh2-dim); }
+.student-home.sh2 .sh2-insights__chart figcaption i { width: 0.625rem; height: 0.625rem; border-radius: 0.1875rem; }
+.student-home.sh2 .sh2-insights__chart figcaption i:not(:first-child) { margin-left: 0.5rem; }
+.student-home.sh2 .sh2-insights__subjects { display: grid; gap: 0.5rem; align-content: start; min-width: 0; padding: 0.5rem 0.625rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+.student-home.sh2 .sh2-insights__subjects h3 { margin: 0; font-size: 0.8125rem; font-weight: 800; color: var(--sh2-ink); }
+.student-home.sh2 .sh2-insights__subjects ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.student-home.sh2 .sh2-insights__subjects li { display: grid; gap: 0.1875rem; min-width: 0; }
+.student-home.sh2 .sh2-insights__subjects li > div { display: flex; justify-content: space-between; gap: 0.75rem; min-width: 0; font-size: 0.75rem; }
+.student-home.sh2 .sh2-insights__subjects li strong { overflow: hidden; color: var(--sh2-ink); text-overflow: ellipsis; white-space: nowrap; }
+.student-home.sh2 .sh2-insights__subjects li > div > span { flex: none; color: var(--sh2-dim); font-variant-numeric: tabular-nums; }
+.student-home.sh2 .sh2-insights__subjects b { color: var(--sh2-ink); }
+.student-home.sh2 .sh2-insights__bar { display: block; height: 0.4375rem; overflow: hidden; border-radius: 999px; background: #f0527a; }
+.student-home.sh2 .sh2-insights__bar i { display: block; height: 100%; border-right: 2px solid var(--card); background: #34c27a; }
+.student-home.sh2 .sh2-insights__subjects p, .student-home.sh2 .sh2-insights__empty { margin: 0; font-size: 0.75rem; color: var(--sh2-dim); }
+
+/* Cartão do edital PC-AC: foto de fundo, capa e ações coloridas em linha */
+.student-home.sh2 .student-pcac-spotlight {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow: hidden;
+  border: 1px solid oklch(0.8 0.14 82 / 0.55);
+  border-radius: 1rem;
+  background: linear-gradient(90deg, oklch(0.2 0.07 155 / 0.96) 0%, oklch(0.15 0.03 265 / 0.86) 50%, oklch(0.15 0.03 265 / 0.3) 100%), url("/media/hero/faixa-tatica.webp") right center / cover no-repeat, oklch(0.15 0.03 265);
+  color: #fff;
+}
+.student-home.sh2 .student-pcac-spotlight::after { display: none; }
+.student-home.sh2 .student-pcac-spotlight__cover { flex: none; width: 3.5rem; height: auto; border-radius: 0.375rem; box-shadow: 0 0.25rem 0.75rem oklch(0 0 0 / 0.5); }
+.student-home.sh2 .student-pcac-spotlight__copy { flex: 1 1 16rem; min-width: 0; }
+.student-home.sh2 .student-pcac-spotlight__copy h3 { margin: 0; font-size: 1.125rem; font-weight: 800; color: #fff; }
+.student-home.sh2 .student-pcac-spotlight__copy p { margin: 0.125rem 0 0; font-size: 0.8125rem; color: oklch(0.92 0.02 90); }
+.student-home.sh2 .student-pcac-spotlight__flag { position: static; flex: none; width: 3.5rem; height: auto; border-radius: 0.25rem; }
+.student-home.sh2 .student-pcac-spotlight__actions { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.student-home.sh2 .student-pcac-spotlight__actions a { --t: var(--sh2-gold); display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: 0.25rem 0.875rem; border: 1px solid color-mix(in srgb, var(--t) 65%, transparent); border-radius: 0.625rem; background: color-mix(in srgb, var(--t) 20%, oklch(0.14 0.03 265 / 0.85)); color: #fff; font-size: 0.8125rem; font-weight: 700; text-decoration: none; }
+.student-home.sh2 .student-pcac-spotlight__actions a:hover { background: color-mix(in srgb, var(--t) 38%, oklch(0.14 0.03 265 / 0.85)); }
+.student-home.sh2 .student-pcac-spotlight__actions a[data-tone="green"] { --t: oklch(0.76 0.16 150); }
+.student-home.sh2 .student-pcac-spotlight__actions a[data-tone="blue"] { --t: oklch(0.72 0.15 255); }
+.student-home.sh2 .student-pcac-spotlight__actions a[data-tone="rose"] { --t: oklch(0.72 0.19 15); }
+.student-home.sh2 .student-pcac-spotlight__actions a[data-tone="gold"] { --t: oklch(0.82 0.14 82); background: oklch(0.82 0.14 82); color: oklch(0.18 0.03 265); }
+.student-home.sh2 .student-pcac-spotlight__actions svg { width: 1rem; height: 1rem; color: var(--t); }
+.student-home.sh2 .student-pcac-spotlight__actions a[data-tone="gold"] svg { color: inherit; }
+
+
+/* PC-AC spotlight: one primary study action, grouped secondary actions and clear document links. */
+.student-home.sh2 .student-pcac-spotlight__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.7rem 1.15rem;
+}
+.student-home.sh2 .student-pcac-spotlight__action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.student-home.sh2 .student-pcac-spotlight__action-label {
+  flex: 0 0 100%;
+  color: oklch(0.82 0.025 90 / 0.82);
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  line-height: 1;
+}
+.student-home.sh2 .student-pcac-spotlight__action-group a {
+  min-height: 2.35rem;
+  padding: 0.3rem 0.72rem;
+  white-space: nowrap;
+}
+.student-home.sh2 .student-pcac-spotlight__action-group a[data-tone="teal"] { --t: oklch(0.76 0.12 195); }
+.student-home.sh2 .student-pcac-spotlight__action-group--documents a {
+  background: oklch(0.15 0.03 265 / 0.72);
+  border-color: color-mix(in srgb, var(--t) 42%, transparent);
+}
+.student-home.sh2 .student-pcac-spotlight__action-group a:focus-visible {
+  outline: 2px solid oklch(0.86 0.12 86);
+  outline-offset: 3px;
+}
+@media (max-width: 1120px) {
+  .student-home.sh2 .student-pcac-spotlight__actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .student-home.sh2 .student-pcac-spotlight__action-group { gap: 0.4rem; }
+  .student-home.sh2 .student-pcac-spotlight__action-group a {
+    flex: 1 1 auto;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+
+/* Desempenho: filtros acionáveis, gráficos fluidos e listas sem overflow em telas estreitas. */
+.student-home.sh2 .sh2-insights,
+.student-home.sh2 .sh2-insights__grid,
+.student-home.sh2 .sh2-insights__chart,
+.student-home.sh2 .sh2-insights__subjects {
+  min-width: 0;
+}
+.student-home.sh2 .sh2-insights__tabs button {
+  white-space: nowrap;
+}
+.student-home.sh2 .sh2-insights__tabs button:focus-visible {
+  outline: 2px solid var(--sh2-green);
+  outline-offset: 2px;
+}
+.student-home.sh2 .sh2-insights__subjects li > div {
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.student-home.sh2 .sh2-insights__subjects li strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.student-home.sh2 .sh2-insights__chart .recharts-responsive-container {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .student-home.sh2 .sh2-insights__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .student-home.sh2 .sh2-insights__chart {
+    padding: 0.625rem;
+  }
+  .student-home.sh2 .sh2-insights__subjects li > div {
+    gap: 0.25rem 0.5rem;
+  }
+}
+@media (max-width: 380px) {
+  .student-home.sh2 .sh2-insights__kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .student-home.sh2 .sh2-insights__kpis > span {
+    min-width: 0;
+    padding: 0.45rem;
+  }
+  .student-home.sh2 .sh2-insights__kpis strong {
+    font-size: 1.1rem;
+  }
+}
+
+/* Auditoria de contraste: o link "Revisar" do card de prioridades ficava em 3,9:1 no modo escuro. */
+.student-home.sh2 .sh2-signals a { color: color-mix(in srgb, var(--sh2-tone) 45%, white); }
+:root:not(.dark) .student-home.sh2 .sh2-signals a { color: var(--sh2-tone); }

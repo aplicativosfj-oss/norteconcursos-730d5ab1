@@ -1,0 +1,529 @@
+/* ===== Painel do aluno no celular: aparência de aplicativo =====
+   Última camada do painel. Largura total da tela (margens iguais), cartões sem
+   aninhamento, faixa de boas-vindas legível nos dois temas, atalhos em grade de
+   ícones e gráfico que ocupa o cartão inteiro. Funções e dados não mudam. */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+    /* Margens iguais dos dois lados; a assinatura vertical cabe na margem direita. */
+    & #dashboard-content:has(.student-home.sh2) {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      overscroll-behavior-y: none;
+    }
+
+    & .student-home.sh2 {
+      gap: 12px !important;
+      row-gap: 12px !important;
+      padding: 0 !important;
+
+      /* ---------- Faixa de boas-vindas: sempre sobre a foto escura ---------- */
+      & .hx {
+        display: grid !important;
+        gap: 12px !important;
+        min-height: 0 !important;
+        padding: 16px !important;
+        border-radius: 18px !important;
+        color: #fff !important;
+        background: #0d1218 !important;
+        border: 1px solid rgb(255 255 255 / .08) !important;
+      }
+      & .hx::before {
+        background: linear-gradient(100deg, rgb(8 12 18 / .92) 0%, rgb(8 12 18 / .72) 55%, rgb(8 12 18 / .35) 100%) !important;
+      }
+      & .hx .hx__head { display: grid !important; gap: 2px !important; margin: 0 !important; }
+      & .hx .hx__hello {
+        margin: 0 !important;
+        font-size: 11.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: .12em !important;
+        color: #f2c66d !important;
+      }
+      & .hx .hx__title {
+        margin: 0 !important;
+        font-size: 24px !important;
+        line-height: 1.15 !important;
+        color: #fff !important;
+      }
+      & .hx .hx__date {
+        justify-self: start !important;
+        margin-top: 6px !important;
+        font-size: 12.5px !important;
+        color: rgb(255 255 255 / .9) !important;
+        background: rgb(255 255 255 / .1) !important;
+        border-color: rgb(255 255 255 / .18) !important;
+      }
+      & .hx .hx__card {
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        border-radius: 14px !important;
+        background: rgb(255 255 255 / .08) !important;
+        border: 1px solid rgb(255 255 255 / .14) !important;
+        backdrop-filter: blur(6px);
+      }
+      & .hx .hx__contest {
+        display: grid !important;
+        grid-template-columns: 32px minmax(0, 1fr) auto !important;
+        align-items: center !important;
+        gap: 10px !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+      }
+      & .hx .hx__crest { width: 32px !important; height: 32px !important; }
+      & .hx .hx__who { display: grid !important; gap: 1px !important; min-width: 0 !important; }
+      & .hx .hx__who small {
+        font-size: 10.5px !important;
+        letter-spacing: .1em !important;
+        line-height: 1.2 !important;
+        color: #f2c66d !important;
+      }
+      & .hx .hx__who h2 {
+        margin: 0 !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: #fff !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        hyphens: none !important;
+      }
+      & .hx .hx__who p {
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        color: rgb(255 255 255 / .78) !important;
+      }
+      & .hx .hx__swap {
+        grid-column: auto !important;
+        justify-self: end !important;
+        min-height: 36px !important;
+        padding: 0 12px !important;
+        font-size: 12.5px !important;
+        color: #ffd978 !important;
+      }
+      & .hx .hx__exam {
+        margin-top: 10px !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgb(255 255 255 / .14) !important;
+        color: #fff !important;
+      }
+      & .hx .hx__exam :is(strong, b, time, p, span, small) { color: inherit !important; }
+
+      /* ---------- Rótulos de seção ---------- */
+      & .sh2-label { margin: 4px 0 0 !important; }
+      & .sh2-label__title {
+        font-size: 13px !important;
+        letter-spacing: .08em !important;
+      }
+
+      /* ---------- Indicadores: 2x2 baixos ---------- */
+      & .sh2-kpis {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      & .sh2-kpis .sh2-kpi {
+        display: grid !important;
+        grid-template-columns: 30px minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 0 10px !important;
+        min-height: 0 !important;
+        padding: 12px !important;
+        border-radius: 14px !important;
+        text-align: left !important;
+      }
+      & .sh2-kpis .sh2-kpi > svg {
+        width: 30px !important;
+        height: 30px !important;
+        padding: 6px !important;
+        border-radius: 9px !important;
+      }
+      & .sh2-kpis .sh2-kpi > svg { grid-column: 1 !important; grid-row: 1 !important; margin: 0 !important; }
+      & .sh2-kpis .sh2-kpi > span:not(.nv-spark) {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        display: grid !important;
+        gap: 2px !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+      }
+      & .sh2-kpis .sh2-kpi small { font-size: 12px !important; line-height: 1.25 !important; }
+      & .sh2-kpis .sh2-kpi strong { display: flow-root !important; font-size: 22px !important; line-height: 1.1 !important; margin: 2px 0 0 !important; }
+      & .sh2-kpis .sh2-kpi em {
+        font-size: 11.5px !important;
+        line-height: 1.25 !important;
+        font-style: normal !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+      & .sh2-kpis .nv-spark { display: none !important; }
+
+      /* ---------- Acesso rápido: grade de ícones, como um app ---------- */
+      & .sh2-label:has(+ .ncx-tiles), & .sh2-label:has(.qcl, form, input) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      & .sh2-label:has(input) > :not(.sh2-label__title) { flex: 1 1 100% !important; min-width: 0 !important; margin: 0 !important; }
+      & .ncx-tiles {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__body {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        justify-items: center !important;
+        align-content: start !important;
+        row-gap: 8px !important;
+        min-height: 92px !important;
+        padding: 12px 6px !important;
+        text-align: center !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__body::after { display: none !important; content: none !important; }
+      & .ncx-tiles .ncx-tile .ncx-tile__icon {
+        grid-row: 1 !important;
+        order: 0 !important;
+        grid-column: 1 !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 12px !important;
+      }
+      & .ncx-tiles .ncx-tile .ncx-tile__icon svg { width: 20px !important; height: 20px !important; }
+      & .ncx-tiles .ncx-tile strong {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        order: 1 !important;
+        font-size: 12.5px !important;
+        font-weight: 650 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        text-wrap: balance;
+      }
+      & .ncx-tiles .ncx-tile small { display: none !important; }
+
+      /* ---------- Cartões: cabeçalho de uma linha ---------- */
+      & .sh2-card { border-radius: 16px !important; }
+      & .sh2-card__head {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 8px 10px !important;
+        min-height: 0 !important;
+        padding: 12px 14px !important;
+      }
+      & .sh2-card__head > svg { width: 18px !important; height: 18px !important; flex: none !important; }
+      & .sh2-card__head h2 {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        hyphens: none !important;
+      }
+      & .sh2-card__head h2 button {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        min-height: 32px !important;
+        padding: 0 !important;
+        font: inherit !important;
+        letter-spacing: 0 !important;
+      }
+      & .sh2-card__head h2 button svg { width: 16px !important; height: 16px !important; }
+      & .sh2-card__head .sh2-review-aside {
+        display: inline-flex !important;
+        flex: none !important;
+        align-items: center !important;
+        gap: 6px !important;
+        margin-left: auto !important;
+      }
+      & .sh2-card__head .sh2-tag {
+        min-height: 0 !important;
+        padding: 3px 9px !important;
+        font-size: 11.5px !important;
+        line-height: 1.3 !important;
+        white-space: nowrap !important;
+        max-width: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        border-radius: 999px !important;
+      }
+      & .sh2-card__head .sh2-collapse {
+        min-height: 32px !important;
+        height: 32px !important;
+        padding: 0 10px !important;
+        font-size: 12px !important;
+      }
+      & .sh2-card__body { padding: 12px 14px !important; }
+      & .sh2-card__foot { padding: 10px 14px !important; }
+
+      /* ---------- Ritmo e respostas: seletores em uma linha ---------- */
+      & .ncx-section-head {
+        display: grid !important;
+        grid-template-columns: auto auto !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+      }
+      & .ncx-section-head > .sh2-label { grid-column: 1 / -1 !important; }
+      & .ncx-section-head .ncx-range { width: auto !important; }
+      & .ncx-section-head .ncx-range button { min-height: 30px !important; height: 30px !important; padding: 0 10px !important; font-size: 12.5px !important; }
+
+      /* Gráfico ocupa o cartão: sem cartão dentro de cartão. */
+      & .sh2-card--chart .sh2-card__body { padding: 4px 14px 12px !important; }
+      & .sh2-card--chart .ncx-panel {
+        padding: 0 !important;
+        gap: 10px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      & .sh2-card--chart .nv-summary {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: minmax(0, 1fr) !important;
+        gap: 6px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+      }
+      & .sh2-card--chart .nv-summary > div {
+        min-width: 0 !important;
+        padding: 8px 10px !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        background: color-mix(in srgb, var(--foreground) 5%, transparent) !important;
+      }
+      & .sh2-card--chart .nv-summary dt {
+        font-size: 10.5px !important;
+        letter-spacing: .04em !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      & .sh2-card--chart .nv-summary dd { font-size: 18px !important; line-height: 1.15 !important; white-space: nowrap !important; }
+      & .sh2-card--chart .nv-summary dd span { font-size: 11.5px !important; }
+      & .sh2-card--chart .nv-figure,
+      & .sh2-card--chart .nv-figure svg { max-height: none !important; }
+      & .sh2-card--chart .nv-figure { margin: 0 !important; display: grid !important; gap: 4px !important; }
+      & .sh2-card--chart .nv-legend { margin: 0 !important; gap: 12px !important; font-size: 12px !important; }
+      & .sh2-card--chart .ncx-footer {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        margin: 0 !important;
+        padding: 10px 0 0 !important;
+        border-top: 1px solid var(--border) !important;
+      }
+      /* Dica do gráfico: dentro da área das barras, escura e legível nos dois temas. */
+      & .sh2-card--chart .nv-tip {
+        transform: translate(-50%, 4px) !important;
+        background: rgb(13 19 23 / .96) !important;
+        & p { color: rgb(243 245 247 / .75) !important; }
+        & li span { color: rgb(243 245 247 / .8) !important; }
+        & li b { color: #fff !important; }
+      }
+      & .sh2-card--chart .ncx-viewtoggle { flex: none !important; padding: 2px !important; }
+      & .sh2-card--chart .ncx-viewtoggle button { min-height: 32px !important; height: 32px !important; padding: 0 10px !important; font-size: 12.5px !important; }
+      & .sh2-card--chart .ncx-link {
+        min-height: 36px !important;
+        padding: 0 4px !important;
+        border: 0 !important;
+        background: transparent !important;
+        font-size: 12.5px !important;
+        white-space: nowrap !important;
+      }
+    }
+  }
+
+  /* Modo claro: selos do edital (vagas, cargos, prova) legíveis sobre fundo claro. */
+  html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li {
+    color: #0f172a !important;
+    background: #eef2f7 !important;
+    border: 1px solid #d5dce6 !important;
+    & :is(strong, b, span, time) { color: inherit !important; }
+  }
+
+  /* Assinatura vertical encostada na borda, dentro da margem de 12px. */
+  html body .platform-signature { right: 1px !important; }
+}
+
+/* ===== Modo claro: cores vivas e contraste AA (texto colorido ≥ 4,5:1 sobre branco) ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html:not(.dark) body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    --t-violet: #6d28d9; --t-green: #15803d; --t-blue: #1d4ed8; --t-amber: #b45309;
+    --t-gold: #a16207; --t-teal: #0f766e; --t-rose: #be123c;
+
+    /* Superfícies: cartão branco com borda e sombra leves, sobre o fundo azulado. */
+    & :is(.sh2-card, .ncx-tile, .ecc-contest, .ecc-bank, .ecc-action) {
+      background: #fff !important;
+      border: 1px solid #dbe3ee !important;
+      box-shadow: 0 1px 2px rgb(15 23 42 / .06), 0 4px 12px -6px rgb(15 23 42 / .08) !important;
+    }
+    & .sh2-label__title { color: #1e293b !important; }
+
+    /* Indicadores: cada um com a sua cor. */
+    & .sh2-kpi { --tone: var(--t-blue); }
+    & .sh2-kpi[data-tone="violet"] { --tone: var(--t-violet); }
+    & .sh2-kpi[data-tone="green"] { --tone: var(--t-green); }
+    & .sh2-kpi[data-tone="amber"] { --tone: var(--t-amber); }
+    & .sh2-kpis .sh2-kpi {
+      background: color-mix(in srgb, var(--tone) 7%, #fff) !important;
+      border: 1px solid color-mix(in srgb, var(--tone) 24%, #fff) !important;
+      box-shadow: 0 1px 2px rgb(15 23 42 / .05) !important;
+    }
+    & .sh2-kpis .sh2-kpi > svg { background: var(--tone) !important; color: #fff !important; stroke: #fff !important; }
+    & .sh2-kpis .sh2-kpi small { color: #334155 !important; font-weight: 600 !important; }
+    & .sh2-kpis .sh2-kpi strong { color: var(--tone) !important; }
+    & .sh2-kpis .sh2-kpi em { color: #475569 !important; }
+
+    /* Atalhos: ícone sólido colorido. */
+    & .ncx-tile { --tone: var(--t-gold); }
+    & .ncx-tile[data-tone="teal"] { --tone: var(--t-teal); }
+    & .ncx-tile[data-tone="blue"] { --tone: var(--t-blue); }
+    & .ncx-tile[data-tone="violet"] { --tone: var(--t-violet); }
+    & .ncx-tile[data-tone="amber"] { --tone: var(--t-amber); }
+    & .ncx-tile[data-tone="rose"] { --tone: var(--t-rose); }
+    & .ncx-tile .ncx-tile__icon { background: var(--tone) !important; border: 0 !important; box-shadow: 0 4px 10px -4px var(--tone) !important; }
+    & .ncx-tile .ncx-tile__icon svg { color: #fff !important; stroke: #fff !important; }
+    & .ncx-tile strong { color: #0f172a !important; }
+
+    /* Cartões: ícone do título na cor do cartão. */
+    & .sh2-card { --tone: var(--t-gold); }
+    & .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
+    & .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
+    & .sh2-card[data-tone="green"] { --tone: var(--t-green); }
+    & .sh2-card__head h2, & .sh2-card__head h2 button { color: #0f172a !important; }
+    & .sh2-card__head h2 button svg { color: var(--tone) !important; }
+    & :is(.sh2-link, .ncx-link) { color: var(--t-gold) !important; }
+    & .sh2-collapse { color: #334155 !important; border-color: #cbd5e1 !important; background: #f8fafc !important; }
+    & .sh2-tag { color: #9f1239 !important; background: #ffe4e6 !important; }
+
+    /* Gráfico: resumo em fichas coloridas. */
+    & .sh2-card--chart .nv-summary > div { background: color-mix(in srgb, var(--tone) 8%, #fff) !important; border: 1px solid color-mix(in srgb, var(--tone) 20%, #fff) !important; }
+    & .sh2-card--chart .nv-summary dt { color: #475569 !important; }
+    & .sh2-card--chart .nv-summary dd { color: #0f172a !important; }
+    & .nv-axis { fill: #475569 !important; color: #475569 !important; }
+
+    /* Seletores segmentados: escolhido em azul sólido. */
+    & .ncx-range { background: #e2e8f0 !important; border-color: #cbd5e1 !important; }
+    & .ncx-range button { color: #334155 !important; }
+    & .ncx-range button[aria-pressed="true"] { background: var(--t-blue) !important; color: #fff !important; box-shadow: none !important; }
+
+    /* Edital: ações legíveis e seta visível. */
+    & .ecc-action__text strong { color: #0f172a !important; }
+    & .ecc-action__text small { color: #475569 !important; }
+    & .ecc-action__go { color: #64748b !important; opacity: 1 !important; }
+    & .ecc-eyebrow { color: #a16207 !important; }
+  }
+}
+
+/* Espaço inferior: uma única folga do tamanho da barra de navegação (sem somar três reservas). */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content:has(.student-home.sh2) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .app-content:has(.student-home.sh2) { padding-bottom: 0 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) #dashboard-content > .app-content__inner:has(.student-home.sh2)::after { height: 0 !important; display: none !important; }
+}
+
+/* Telas bem estreitas (320px): atalhos em duas colunas e números menores. */
+@media (max-width: 359px) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    & .ncx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    & .sh2-kpis .sh2-kpi { grid-template-columns: minmax(0, 1fr) !important; padding: 10px !important; }
+    & .sh2-kpis .sh2-kpi > svg { display: none !important; }
+    & .sh2-kpis .sh2-kpi strong { font-size: 20px !important; }
+    & .sh2-card--chart .nv-summary dd { font-size: 16px !important; }
+    & .sh2-card--chart .nv-summary > div { padding: 7px 8px !important; }
+    & .sh2-card--chart .ncx-footer { flex-wrap: wrap !important; }
+  }
+}
+
+/* ===== Celular: textos e ícones maiores; ícones sempre contrastados ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  /* Indicadores: ícone branco e nítido sobre a cor do cartão (todos os temas). */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi > svg {
+    width: 32px !important; height: 32px !important; padding: 7px !important; border-radius: 10px !important;
+    background: var(--tone) !important; color: #fff !important; stroke: #fff !important; fill: none !important;
+    opacity: 1 !important; filter: none !important; box-shadow: 0 4px 10px -4px var(--tone) !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi small { font-size: 13px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { font-size: 26px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi em { font-size: 12.5px !important; }
+
+  /* Edital e acervo: cabeçalho e atalhos maiores. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-eyebrow { font-size: 13px !important; letter-spacing: .05em !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc h3 { font-size: 21px !important; line-height: 1.2 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-facts li { font-size: 13.5px !important; padding: 4px 10px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-contest__cover { width: 60px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions { gap: 10px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action { min-height: 76px !important; padding: 12px 14px !important; gap: 14px !important; border-radius: 16px !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text strong { font-size: 18px !important; line-height: 1.25 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__text small { font-size: 15px !important; line-height: 1.35 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon {
+    width: 52px !important; height: 52px !important; flex: none !important; border-radius: 14px !important;
+    display: grid !important; place-items: center !important; background: var(--tone) !important;
+    box-shadow: 0 6px 14px -6px var(--tone) !important; border: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-action__icon svg {
+    width: 26px !important; height: 26px !important; color: #fff !important; stroke: #fff !important; fill: none !important;
+  }
+  /* Cor por atalho, na mesma ordem da tela. */
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(1) { --tone: #a16207; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(2) { --tone: #a16207; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(3) { --tone: #0f766e; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(4) { --tone: #be123c; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(5) { --tone: #1d4ed8; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(6) { --tone: #6d28d9; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .ecc-actions > :nth-child(7) { --tone: #b45309; }
+}
+
+/* Traços internos dos ícones sobre fundo colorido: sempre brancos (algumas regras antigas pintavam o path na cor do tema). */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-kpi > svg, .ecc-action__icon svg, .ncx-tile__icon svg, .sh2-card__head > svg) :is(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke: #fff !important; fill: none !important;
+  }
+}
+
+/* Último cartão sempre acima da barra de navegação, nos dois temas: o respiro fica dentro da própria rolagem. */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-resources {
+    padding-bottom: 0 !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 { padding-bottom: 0 !important; }
+}
+
+/* ===== Tamanhos iguais nos dois temas (só as cores mudam) ===== */
+@media (max-width: 767px), (max-width: 1023px) and (hover: none) and (pointer: coarse) {
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 {
+    --t-violet: #6d28d9; --t-green: #15803d; --t-blue: #1d4ed8; --t-amber: #b45309;
+    --t-gold: #a16207; --t-teal: #0f766e; --t-rose: #be123c;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card { --tone: var(--t-gold); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="rose"] { --tone: var(--t-rose); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="violet"] { --tone: var(--t-violet); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card[data-tone="green"] { --tone: var(--t-green); }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card__head > svg {
+    box-sizing: border-box !important; width: 30px !important; height: 30px !important; padding: 6px !important;
+    border-radius: 9px !important; flex: none !important; background: var(--tone) !important; color: #fff !important; stroke: #fff !important;
+  }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-card--chart .nv-summary > div { border: 1px solid transparent !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 :is(.sh2-link, .ncx-link) { font-weight: 650 !important; }
+  html body .app-shell[data-area]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .student-home.sh2 .sh2-kpis .sh2-kpi strong { display: flow-root !important; }
+}

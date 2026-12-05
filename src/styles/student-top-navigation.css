@@ -1,0 +1,1063 @@
+/* Desktop student navigation: replace the permanent rail with a full-width command bar. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] > .app-sidebar.student-navigation { display: none !important; }
+  .app-shell.navigation-v2[data-area="student"] .app-study-backdrop { left: 0 !important; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+    position: sticky;
+    top: calc(var(--app-topbar-h) + env(safe-area-inset-top, 0px));
+    z-index: 19;
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 34px);
+    min-height: 62px;
+    min-width: 0;
+    padding: 8px clamp(18px, 2.4vw, 38px);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+    background: color-mix(in srgb, var(--card) 94%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+  }
+  .student-top-navigation__brand {
+    display: inline-flex; align-items: center; gap: 9px; flex: none;
+    color: var(--foreground); text-decoration: none; font-size: 12px;
+    font-weight: 850; letter-spacing: .12em; white-space: nowrap;
+  }
+  .student-top-navigation__brand strong { color: var(--brass, #c69b4b); }
+  .student-top-navigation__brand-mark {
+    display: grid; place-items: center; width: 32px; height: 32px;
+    border: 1px solid color-mix(in srgb, var(--brass, #c69b4b) 55%, var(--border));
+    border-radius: 9px; color: var(--brass, #c69b4b); font-family: var(--font-display);
+    font-size: 19px; font-weight: 900;
+  }
+  .student-top-navigation__links {
+    display: flex; align-items: center; gap: 4px; min-width: 0;
+    flex: 1; overflow-x: auto; scrollbar-width: none;
+  }
+  .student-top-navigation__links::-webkit-scrollbar { display: none; }
+  .student-top-navigation__trigger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 40px; padding: 0 11px; border: 1px solid transparent;
+    border-radius: 10px; color: var(--muted-foreground); background: transparent;
+    font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  .student-top-navigation__trigger > svg:first-child { width: 16px; height: 16px; }
+  .student-top-navigation__trigger .student-top-navigation__chevron { width: 13px; height: 13px; opacity: .65; }
+  .student-top-navigation__trigger:hover,
+  .student-top-navigation__trigger[data-active="true"] {
+    color: var(--foreground); background: color-mix(in srgb, var(--primary) 9%, var(--card));
+    border-color: color-mix(in srgb, var(--primary) 20%, var(--border));
+  }
+  .student-top-navigation__menu { min-width: 260px; padding: 8px; }
+  .student-top-navigation__menu [data-radix-dropdown-menu-label] { display: grid; gap: 3px; padding: 10px; }
+  .student-top-navigation__menu-title { color: var(--foreground); font-size: 13px; font-weight: 750; }
+  .student-top-navigation__menu-description { color: var(--muted-foreground); font-size: 11px; font-weight: 450; }
+  .student-top-navigation__menu [role="menuitem"] { min-height: 40px; gap: 10px; border-radius: 8px; font-size: 12px; }
+  .student-top-navigation__menu [role="menuitem"] svg { width: 16px; height: 16px; color: var(--muted-foreground); }
+  .student-top-navigation__menu [role="menuitem"][data-current="true"] { color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); font-weight: 700; }
+  .app-shell.navigation-v2[data-area="student"] .app-content { padding-inline: clamp(18px, 2.4vw, 38px); }
+  .app-shell.navigation-v2[data-area="student"] .app-content__inner { max-width: 1760px; }
+}
+@media (max-width: 767px) {
+  .student-top-navigation { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-top-navigation__trigger { transition: none; }
+}
+
+/* Central de Estudos uses the available desktop canvas instead of a narrow reading column. */
+.app-shell.navigation-v2[data-area="student"] .study-tools-page {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 4px 0 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > header > div:first-child {
+  min-width: min(100%, 420px);
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] {
+  display: grid;
+  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: 18px 28px;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  box-shadow: 0 12px 34px -28px rgb(0 0 0 / .5);
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] > div:first-child { margin: 0; }
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] > div:nth-child(2) { min-width: 0; }
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a {
+  min-width: 0;
+  min-height: 164px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  border-color: color-mix(in srgb, var(--border) 86%, transparent);
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--card) 97%, transparent);
+  padding: 20px;
+  text-decoration: none;
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: 0 12px 26px -24px var(--primary);
+  transform: translateY(-1px);
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a > svg {
+  width: 22px; height: 22px; padding: 3px; box-sizing: content-box;
+  border-radius: 9px; background: color-mix(in srgb, var(--primary) 10%, var(--card));
+}
+.app-shell.navigation-v2[data-area="student"] .study-tools-page > details {
+  max-width: 760px;
+}
+@media (max-width: 1100px) {
+  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-selection-title"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a {
+    min-height: 150px;
+    padding: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] > div:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Refined command bar: deep academic blue, warm metallic accent and individually coded icons. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+    min-height: 72px;
+    gap: clamp(18px, 2.5vw, 40px);
+    padding: 10px clamp(20px, 2.8vw, 44px);
+    border-bottom: 1px solid rgb(126 163 204 / 28%);
+    background:
+      radial-gradient(ellipse at 12% -80%, rgb(63 115 173 / 30%), transparent 48%),
+      linear-gradient(105deg, #101f31 0%, #142b43 48%, #102238 100%);
+    box-shadow: 0 8px 28px rgb(4 12 22 / 28%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  }
+  .student-top-navigation__brand {
+    gap: 11px;
+    color: #f2f6fc;
+    font-size: 12px;
+    letter-spacing: .15em;
+  }
+  .student-top-navigation__brand strong { color: #e5b85e; }
+  .student-top-navigation__brand-mark {
+    width: 36px; height: 36px;
+    border: 1px solid rgb(229 184 94 / 76%);
+    border-radius: 11px;
+    color: #f0c979;
+    background: linear-gradient(145deg, rgb(229 184 94 / 17%), rgb(229 184 94 / 4%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 3px 12px rgb(0 0 0 / 18%);
+  }
+  .student-top-navigation__links { gap: 6px; }
+  .student-top-navigation__trigger {
+    position: relative;
+    min-height: 46px;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid rgb(255 255 255 / 7%);
+    border-radius: 12px;
+    color: #d1dbe8;
+    background: rgb(255 255 255 / 3%);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .005em;
+  }
+  .student-top-navigation__icon-wrap {
+    display: grid;
+    place-items: center;
+    width: 27px; height: 27px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+  }
+  .student-top-navigation__icon-wrap svg { width: 15px; height: 15px; stroke-width: 2.2; }
+  .student-top-navigation__trigger[data-tone] .student-top-navigation__icon-wrap { color: var(--nc-color-action); }
+  .student-top-navigation__trigger .student-top-navigation__chevron {
+    width: 13px; height: 13px; color: #aebed0; opacity: .8;
+  }
+  .student-top-navigation__trigger:hover {
+    color: #fff;
+    border-color: rgb(255 255 255 / 17%);
+    background: rgb(255 255 255 / 8%);
+  }
+  .student-top-navigation__trigger:hover .student-top-navigation__icon-wrap {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  }
+  .student-top-navigation__trigger[data-active="true"] {
+    color: #fff;
+    border-color: rgb(229 184 94 / 52%);
+    background: linear-gradient(135deg, rgb(229 184 94 / 18%), rgb(229 184 94 / 7%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 4px 14px rgb(0 0 0 / 12%);
+  }
+  .student-top-navigation__trigger[data-active="true"] .student-top-navigation__icon-wrap {
+    color: #f3ca78;
+    border-color: rgb(243 202 120 / 70%);
+    background: rgb(229 184 94 / 16%);
+  }
+  .student-top-navigation__menu {
+    border: 1px solid rgb(112 145 181 / 30%);
+    border-radius: 14px;
+    background: #14263a;
+    color: #e8eef6;
+    box-shadow: 0 18px 44px rgb(0 0 0 / 38%);
+  }
+  .student-top-navigation__menu [data-radix-dropdown-menu-label] { padding: 12px; }
+  .student-top-navigation__menu-title { color: #f2f6fc; }
+  .student-top-navigation__menu-description { color: #aabbd0; }
+  .student-top-navigation__menu [role="separator"] { background: rgb(255 255 255 / 10%); }
+  .student-top-navigation__menu [role="menuitem"] { color: #d8e2ef; }
+  .student-top-navigation__menu [role="menuitem"]:hover,
+  .student-top-navigation__menu [role="menuitem"]:focus { color: #fff; background: rgb(255 255 255 / 8%); }
+  .student-top-navigation__menu [role="menuitem"] svg { color: #91b7e3; }
+  .student-top-navigation__menu [role="menuitem"][data-current="true"] {
+    color: #f5ce83;
+    background: rgb(229 184 94 / 13%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-top-navigation__icon-wrap { transition: none; }
+}
+
+/* Consistent crisp SVG icon system for every navigation destination. */
+@media (min-width: 768px) {
+  .student-top-navigation__icon-wrap {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    flex: 0 0 31px;
+    border-width: 1px;
+    background: linear-gradient(145deg, color-mix(in srgb, currentColor 16%, #142b43), rgb(255 255 255 / 3%));
+  }
+  .student-top-navigation__icon-wrap svg {
+    display: block;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px;
+    stroke-width: 2.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    shape-rendering: geometricPrecision;
+  }
+  .student-top-navigation__trigger[data-tone] .student-top-navigation__icon-wrap { color: var(--nc-color-action); }
+  .student-top-navigation__menu [role="menuitem"] svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* Restrained category colors on both SVGs and labels: vivid enough to scan, calm enough for a premium academic UI. */
+@media (min-width: 768px) {
+  .student-top-navigation__trigger {
+    --nav-accent: #dbe5f2;
+    --nav-wash: rgb(219 229 242 / 8%);
+    color: var(--nav-accent);
+    border-color: color-mix(in srgb, var(--nav-accent) 13%, transparent);
+    background: var(--nav-wash);
+  }
+  .student-top-navigation__trigger[data-tone] { --nav-accent: var(--nc-color-action); --nav-wash: var(--nc-color-action-soft); }
+  .student-top-navigation__trigger[data-tone="gold"] { --nav-accent: var(--gold-300); }
+  .student-top-navigation__trigger[data-tone="sky"] { --nav-accent: #79bff5; }
+  .student-top-navigation__trigger[data-tone="violet"] { --nav-accent: #bd9ef6; }
+  .student-top-navigation__trigger[data-tone="teal"] { --nav-accent: #61cfc8; }
+  .student-top-navigation__trigger[data-tone="emerald"] { --nav-accent: #75d6a0; }
+  .student-top-navigation__trigger[data-tone="rose"] { --nav-accent: #efa0ba; }
+  .student-top-navigation__trigger[data-tone="indigo"] { --nav-accent: #aeb7ff; }
+  .student-top-navigation__trigger[data-tone="orange"] { --nav-accent: #f1b57a; }
+  .student-top-navigation__trigger[data-tone="slate"] { --nav-accent: #a4bfd5; }
+  .student-top-navigation__label {
+    color: var(--nav-accent);
+    font-weight: 720;
+    letter-spacing: .005em;
+    transition: color 150ms ease, text-shadow 150ms ease;
+  }
+  .student-top-navigation__trigger .student-top-navigation__icon-wrap {
+    color: var(--nav-accent);
+    border-color: color-mix(in srgb, var(--nav-accent) 48%, transparent);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--nav-accent) 15%, #142b43), rgb(255 255 255 / 3%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 2px 8px rgb(0 0 0 / 10%);
+  }
+  .student-top-navigation__trigger:hover {
+    color: var(--nav-accent);
+    border-color: color-mix(in srgb, var(--nav-accent) 42%, transparent);
+    background: color-mix(in srgb, var(--nav-accent) 13%, #142b43);
+  }
+  .student-top-navigation__trigger:hover .student-top-navigation__label,
+  .student-top-navigation__trigger[data-active="true"] .student-top-navigation__label {
+    color: #fff;
+    text-shadow: 0 0 14px color-mix(in srgb, var(--nav-accent) 35%, transparent);
+  }
+  .student-top-navigation__trigger[data-active="true"] {
+    color: #fff;
+    border-color: color-mix(in srgb, var(--nav-accent) 65%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--nav-accent) 20%, #142b43), color-mix(in srgb, var(--nav-accent) 8%, #102238));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%), 0 4px 16px color-mix(in srgb, var(--nav-accent) 12%, transparent);
+  }
+  .student-top-navigation__trigger[data-active="true"] .student-top-navigation__icon-wrap {
+    color: var(--nav-accent);
+    border-color: color-mix(in srgb, var(--nav-accent) 82%, white);
+    background: color-mix(in srgb, var(--nav-accent) 19%, #142b43);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-accent) 10%, transparent), 0 3px 12px rgb(0 0 0 / 18%);
+  }
+  .student-top-navigation__trigger[data-active="true"] .student-top-navigation__chevron,
+  .student-top-navigation__trigger:hover .student-top-navigation__chevron { color: #e6edf6; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-top-navigation__label { transition: none; }
+}
+
+/* Unified desktop header: brand, section navigation and utilities share one compact row. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] .app-topbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(5px, .65vw, 10px);
+    height: calc(76px + env(safe-area-inset-top, 0px));
+    min-height: calc(76px + env(safe-area-inset-top, 0px));
+    padding-inline: clamp(10px, 1.35vw, 20px);
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 20% -100%, rgb(61 106 155 / 22%), transparent 52%),
+      linear-gradient(105deg, #0d1723 0%, #111d2b 54%, #0d1926 100%);
+    border-bottom: 1px solid rgb(124 159 196 / 28%);
+    box-shadow: 0 7px 22px rgb(0 0 0 / 20%), inset 0 1px 0 rgb(255 255 255 / 4%);
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .app-location {
+    display: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .platform-back {
+    flex: 0 0 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 4%);
+    border-color: rgb(255 255 255 / 12%);
+    color: #c3d0df;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .student-top-navigation {
+    position: static;
+    top: auto;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    gap: clamp(8px, 1.05vw, 15px);
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
+    gap: 7px;
+    flex: 0 0 auto;
+    font-size: 10px;
+    letter-spacing: .105em;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    font-size: 17px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: clamp(2px, .28vw, 4px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links::-webkit-scrollbar { display: none; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    flex: 0 0 auto;
+    min-height: 42px;
+    gap: 6px;
+    padding-inline: clamp(6px, .72vw, 10px);
+    border-radius: 10px;
+    font-size: clamp(10px, .78vw, 11px);
+    letter-spacing: 0;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+    width: 27px;
+    height: 27px;
+    flex-basis: 27px;
+    border-radius: 8px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron {
+    width: 11px;
+    height: 11px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions {
+    flex: 0 0 auto;
+    gap: 5px;
+    margin-left: 0;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > .app-top-btn,
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > .workspace-fullscreen-trigger,
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > .app-top-search,
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > .app-theme-toggle {
+    flex: 0 0 35px;
+    width: 35px;
+    min-width: 35px;
+    height: 35px;
+    min-height: 35px;
+    border-radius: 9px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > .app-chips {
+    height: 34px;
+    border-radius: 9px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar .app-chips > .app-streak {
+    height: 32px;
+    min-height: 32px;
+    padding-inline: 7px;
+    gap: 4px;
+    font-size: 10px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand > span:last-child { display: none; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger { gap: 5px; padding-inline: 6px; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap { width: 25px; height: 25px; flex-basis: 25px; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg { width: 15px !important; height: 15px !important; }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar .app-chips { display: none; }
+}
+@media (min-width: 768px) and (max-width: 920px) {
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .platform-back { display: none; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger { font-size: 9px; gap: 4px; padding-inline: 5px; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron { display: none; }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions { gap: 3px; }
+}
+
+/* Fix flex compression: navigation items keep their intrinsic width and scroll as a row. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .platform-back { display: none !important; }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .student-top-navigation {
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: hidden !important;
+    gap: clamp(8px, 1vw, 14px);
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
+    flex: 0 0 auto !important;
+    min-width: max-content;
+    white-space: nowrap;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links {
+    display: flex !important;
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(145 173 205 / 42%) transparent;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+    word-break: keep-all;
+    overflow: visible;
+    padding-inline: clamp(7px, .65vw, 10px);
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    min-width: 27px !important;
+    height: 27px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg {
+    display: block;
+    flex: none !important;
+    width: 16px !important;
+    min-width: 16px !important;
+    height: 16px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__label {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron {
+    flex: 0 0 11px !important;
+    width: 11px !important;
+    min-width: 11px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions {
+    flex: 0 0 auto !important;
+    min-width: max-content;
+    gap: 4px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar__actions > :is(.app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle) {
+    flex: 0 0 33px !important;
+    width: 33px !important;
+    min-width: 33px !important;
+    height: 33px !important;
+    min-height: 33px !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1180px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand > span:last-child { display: none !important; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    min-height: 39px;
+    gap: 5px;
+    padding-inline: 6px;
+    font-size: 10px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+    flex-basis: 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg {
+    width: 15px !important;
+    min-width: 15px !important;
+    height: 15px !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron { display: none; }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar .app-chips { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__label { display: none !important; }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    min-width: 38px !important;
+    width: 38px !important;
+    padding: 0 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+    margin: 0 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links { scroll-behavior: auto; }
+}
+
+/* LIGHT THEME — accessible color system for the student navigation and learning icons.
+   Keep the light palette genuinely light; use saturated strokes and soft category tints. */
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar {
+  color: #20354b;
+  background: linear-gradient(105deg, #f7faff 0%, #edf4fb 55%, #f8faff 100%) !important;
+  border-bottom-color: #d7e2ef !important;
+  box-shadow: 0 5px 18px rgb(31 57 83 / 8%), inset 0 1px 0 #fff;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar :is(.platform-back, .app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle) {
+  color: #45617d !important;
+  background: #fff !important;
+  border-color: #d5e1ed !important;
+  box-shadow: 0 1px 3px rgb(35 59 84 / 7%);
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar :is(.platform-back, .app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle) svg {
+  color: #456f9d !important;
+  stroke: currentColor;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar :is(.platform-back, .app-top-btn, .workspace-fullscreen-trigger, .app-top-search, .app-theme-toggle):hover {
+  color: #174f8a !important;
+  background: #edf5ff !important;
+  border-color: #9dbde0 !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar .app-chips {
+  background: #fff !important;
+  border-color: #d5e1ed !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar .app-chips .app-streak { color: #29435f !important; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-topbar .app-streak svg { color: #c18a2d !important; }
+
+@media (min-width: 768px) {
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand { color: #18324d !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand strong { color: #a66b12 !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
+    color: #a66b12 !important;
+    border-color: #c99a43 !important;
+    background: linear-gradient(145deg, #fff8e9, #f8edcf) !important;
+    box-shadow: 0 2px 8px rgb(145 105 36 / 12%);
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    color: #29435e !important;
+    border-color: color-mix(in srgb, var(--nav-accent) 24%, #dce5ef) !important;
+    background: color-mix(in srgb, var(--nav-accent) 8%, #fff) !important;
+    box-shadow: 0 1px 3px rgb(29 57 85 / 5%);
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone] { --nav-accent: var(--nc-color-action-text); }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="gold"] { --nav-accent: var(--gold-700); }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="sky"] { --nav-accent: #176caa; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="violet"] { --nav-accent: #7550b5; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="teal"] { --nav-accent: #087d79; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="emerald"] { --nav-accent: #21804f; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="rose"] { --nav-accent: #b03f61; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="indigo"] { --nav-accent: #464cb0; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="orange"] { --nav-accent: #a65c23; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-tone="slate"] { --nav-accent: #42617d; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger .student-top-navigation__label {
+    color: var(--nav-accent) !important;
+    font-weight: 800;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger .student-top-navigation__icon-wrap {
+    color: var(--nav-accent) !important;
+    border-color: color-mix(in srgb, var(--nav-accent) 38%, #fff) !important;
+    background: color-mix(in srgb, var(--nav-accent) 12%, #fff) !important;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(28 53 78 / 7%);
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger .student-top-navigation__icon-wrap svg {
+    color: var(--nav-accent) !important;
+    stroke: currentColor !important;
+    opacity: 1 !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger .student-top-navigation__chevron {
+    color: #71869c !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] {
+    color: #18324d !important;
+    border-color: color-mix(in srgb, var(--nav-accent) 62%, #fff) !important;
+    background: color-mix(in srgb, var(--nav-accent) 13%, #fff) !important;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--nav-accent) 13%, transparent);
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover .student-top-navigation__label,
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] .student-top-navigation__label {
+    color: color-mix(in srgb, var(--nav-accent) 82%, #17324e) !important;
+    text-shadow: none !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] .student-top-navigation__icon-wrap {
+    color: var(--nav-accent) !important;
+    border-color: var(--nav-accent) !important;
+    background: color-mix(in srgb, var(--nav-accent) 17%, #fff) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--nav-accent) 10%, transparent);
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
+    color: #20354b !important;
+    border: 1px solid #d5e1ed !important;
+    background: #fff !important;
+    box-shadow: 0 16px 38px rgb(31 55 80 / 18%) !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu-title { color: #20354b !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu-description { color: #647b91 !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] { color: #344d67 !important; }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] svg {
+    color: #3979b9 !important;
+    stroke: currentColor !important;
+  }
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
+  :root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:focus {
+    color: #174f8a !important;
+    background: #edf5ff !important;
+  }
+}
+
+/* Give learning tools and dashboard action icons clear, consistent color in light mode. */
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a > svg {
+  color: #2874c7 !important;
+  stroke: currentColor !important;
+  background: #eaf3ff !important;
+  border: 1px solid #cfe1f6;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(2) > svg { color: #07899a !important; background: #e7f7f8 !important; border-color: #bfe8eb; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(3) > svg { color: #8055c7 !important; background: #f1ebfc !important; border-color: #ded0f5; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .study-tools-page > section[aria-labelledby="study-actions-title"] a:nth-child(4) > svg { color: #16845c !important; background: #e7f6ef !important; border-color: #c3e8d4; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview :is(.student-home__tool-icon, .student-home__metric > span, .student-home__section-title > span) svg {
+  stroke: currentColor !important;
+  opacity: 1 !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__text-link svg,
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__planning-link svg { color: #2874c7 !important; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__signals li > svg { color: #bd5277 !important; }
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-overview .student-home__blocks li > svg { color: #16845c !important; }
+
+/* Generic student workspace controls: restore a crisp visible stroke instead of washed-out monochrome icons. */
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-content :is(button, a, [role="button"]) > svg {
+  opacity: 1;
+  stroke: currentColor;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .app-content :is(button, a, [role="button"]):hover > svg {
+  color: #236eb4;
+}
+
+
+/* Final fit-first desktop navigation: six combined categories, never a horizontal scroll rail. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] .app-topbar {
+    overflow: visible !important;
+    min-width: 0;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar > .student-top-navigation {
+    min-width: 0 !important;
+    overflow: visible !important;
+    gap: clamp(6px, .75vw, 12px) !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(2px, .28vw, 5px) !important;
+    scrollbar-width: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links::-webkit-scrollbar {
+    display: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links > * {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    display: inline-flex !important;
+    justify-content: center;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding-inline: clamp(4px, .45vw, 8px) !important;
+    gap: clamp(4px, .45vw, 7px) !important;
+    white-space: nowrap !important;
+    font-size: clamp(10px, .75vw, 12px) !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand > span:last-child {
+    display: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    min-height: 40px !important;
+    padding: 0 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__label,
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron {
+    display: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+    margin: 0 auto;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1280px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand > span:last-child {
+    display: none !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__chevron {
+    display: none !important;
+  }
+}
+
+
+/* Contextual student navigation: current group's submenus only, home always visible.
+   Link labels stay visible; navigation wraps rather than creating a scroll rail. */
+@media (min-width: 768px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links[data-contextual="true"] {
+    flex-wrap: wrap !important;
+    align-content: center;
+    overflow: visible !important;
+    gap: 5px !important;
+    width: auto !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links[data-contextual="true"] > * {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links[data-contextual="true"] .student-top-navigation__trigger {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 clamp(7px, .7vw, 12px) !important;
+    font-size: clamp(10px, .78vw, 12px) !important;
+    text-decoration: none;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links[data-contextual="true"] .student-top-navigation__label {
+    display: inline !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links[data-contextual="true"] .student-top-navigation__icon-wrap {
+    margin: 0 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__home {
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+    color: var(--foreground) !important;
+    font-weight: 750 !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__submenu[data-active="true"] {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border)) !important;
+    background: color-mix(in srgb, var(--primary) 15%, var(--card)) !important;
+    color: var(--foreground) !important;
+  }
+  .app-shell.navigation-v2[data-area="student"] .app-topbar:has(.student-top-navigation__links[data-contextual="true"]) {
+    height: auto;
+    min-height: var(--app-topbar-h);
+  }
+}
+
+/* Final light-mode legibility pass: no white-on-white outlines or washed icons. */
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+  color: #223b56 !important;
+  border-color: #b7c9dc !important;
+  background: #f5f8fc !important;
+  box-shadow: 0 1px 2px rgb(24 51 82 / 10%) !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"] {
+  color: #123c72 !important;
+  border-color: #4e82bb !important;
+  background: #e8f2ff !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+  border-color: color-mix(in srgb, var(--nav-accent) 52%, #aebfd1) !important;
+  background: color-mix(in srgb, var(--nav-accent) 14%, #f7faff) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%), 0 1px 2px rgb(24 51 82 / 10%) !important;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap svg {
+  opacity: 1 !important;
+  stroke-width: 2.2;
+}
+:root:not(.dark) .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
+  border-color: #b7c9dc !important;
+  box-shadow: 0 18px 42px rgb(24 51 82 / 22%) !important;
+}
+
+/* Two independent, visually contained workspaces for desktop studying.
+   Only the detail area scrolls for long plans; nothing gets clipped. */
+@media (min-width: 1024px) and (min-height: 650px) {
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .plan-workspace-window,
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .agenda-workspace-window {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: calc(100dvh - var(--app-topbar-h, 72px) - 110px);
+    min-height: 430px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 12px clamp(12px, 1.5vw, 24px) 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+  }
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .plan-workspace-window .study-assistant-hero {
+    min-height: 0;
+    padding-block: 14px;
+  }
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .agenda-workspace-window .page-hero {
+    min-height: 0;
+    padding-block: 12px;
+  }
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .plan-workspace-window .study-planning-nav,
+  .app-shell.navigation-v2[data-area="student"] #dashboard-content .agenda-workspace-window .study-planning-nav {
+    display: none;
+  }
+}
+@media (max-width: 1023px), (max-height: 649px) {
+  .plan-workspace-window, .agenda-workspace-window {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+
+
+/* --------------------------------------------------------------------------
+   Norte student shell — graphite, porcelain & brass
+   A single restrained navigation language for desktop and mobile.
+   Keeps existing routes, dropdowns, focus behavior and responsive breakpoints.
+   -------------------------------------------------------------------------- */
+.app-shell.navigation-v2[data-area="student"] {
+  --student-shell-ink: #252b33;
+  --student-shell-muted: #68727d;
+  --student-shell-line: #d7dce1;
+  --student-shell-brass: var(--brass, #c69b4b);
+  --student-shell-brass-deep: var(--brass-deep, #8d6727);
+}
+.app-shell.navigation-v2[data-area="student"] .app-topbar {
+  min-height: var(--app-topbar-h, 64px);
+  border-bottom: 1px solid var(--student-shell-line);
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 2px 12px rgb(37 43 51 / 5%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+  min-height: 56px;
+  gap: clamp(12px, 1.8vw, 26px);
+  padding-block: 7px;
+  border-bottom-color: var(--student-shell-line);
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 3px 14px rgb(37 43 51 / 4%);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
+  color: var(--student-shell-ink);
+  letter-spacing: .105em;
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
+  border-color: color-mix(in srgb, var(--student-shell-brass) 60%, white);
+  background: color-mix(in srgb, var(--student-shell-brass) 12%, white);
+  color: var(--student-shell-brass-deep);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+  min-height: 38px;
+  border-color: transparent;
+  border-radius: 9px;
+  color: #59636e;
+  background: transparent;
+  font-weight: 650;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"],
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[aria-current="page"] {
+  color: #3a301e;
+  border-color: color-mix(in srgb, var(--student-shell-brass-deep) 24%, white);
+  background: color-mix(in srgb, var(--student-shell-brass) 17%, white);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+  color: var(--student-shell-brass-deep);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
+  border: 1px solid var(--student-shell-line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 18px 42px rgb(37 43 51 / 16%);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] {
+  color: #3d4650;
+  border-radius: 8px;
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] {
+  color: #3a301e;
+  background: color-mix(in srgb, var(--student-shell-brass) 17%, white);
+}
+.app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] svg {
+  color: var(--student-shell-brass-deep);
+}
+
+/* Dark theme: preserve the same hierarchy without a bright glass strip. */
+:root.dark .app-shell.navigation-v2[data-area="student"] .app-topbar,
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+  border-color: #34404c;
+  background: rgb(25 31 39 / 94%);
+  box-shadow: 0 3px 16px rgb(0 0 0 / 22%);
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand {
+  color: #f1f3f5;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__brand-mark {
+  border-color: color-mix(in srgb, var(--student-shell-brass) 58%, #414955);
+  background: color-mix(in srgb, var(--student-shell-brass) 13%, #202832);
+  color: #e4c17d;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+  color: #c0c7d0;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger:hover,
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[data-active="true"],
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger[aria-current="page"] {
+  color: #f4dfb5;
+  border-color: #69552f;
+  background: #342d21;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__icon-wrap {
+  color: #e4c17d;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu {
+  border-color: #3a4653;
+  background: #202832;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"] {
+  color: #e2e7ed;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"]:hover,
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] {
+  color: #f4dfb5;
+  background: #342d21;
+}
+:root.dark .app-shell.navigation-v2[data-area="student"] .student-top-navigation__menu [role="menuitem"][data-current="true"] svg {
+  color: #e4c17d;
+}
+
+/* Compact tablet navigation: never squeeze the brand and action controls. */
+@media (min-width: 768px) and (max-width: 1050px) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__links {
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell.navigation-v2[data-area="student"] .student-top-navigation__trigger {
+    transition: none;
+  }
+}

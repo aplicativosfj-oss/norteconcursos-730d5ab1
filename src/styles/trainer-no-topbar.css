@@ -1,0 +1,3 @@
+/* Treinador de questões: a barra superior de navegação AGORA FICA visível também no desktop
+   (antes era escondida a partir de 900px e deixava uma faixa vazia). Arquivo mantido sem regras
+   para não quebrar o import em question-trainer.tsx. */

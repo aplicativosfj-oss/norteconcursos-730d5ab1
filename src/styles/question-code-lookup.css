@@ -1,0 +1,369 @@
+/* Consulta de questão por código. Usa só tokens semânticos do tema (claro e escuro). */
+.qcl {
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+}
+.qcl__inner {
+  margin-inline: auto;
+  max-width: 46rem;
+  display: grid;
+  gap: 1rem;
+}
+.qcl__head h2 {
+  margin: 0.4rem 0 0.35rem;
+  font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--foreground);
+}
+.qcl__head p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.qcl__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.qcl__tag svg,
+.qcl__ro svg {
+  width: 1rem;
+  height: 1rem;
+}
+.qcl__form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.qcl__form input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--card);
+  color: var(--card-foreground);
+  font: 600 1rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+}
+.qcl__form input:focus-visible,
+.qcl__form button:focus-visible,
+.qcl__cta:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+.qcl__form button,
+.qcl__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.qcl__form button:disabled,
+.qcl__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.qcl__form button svg,
+.qcl__cta svg {
+  width: 1rem;
+  height: 1rem;
+}
+.qcl__spin {
+  animation: qcl-spin 0.9s linear infinite;
+}
+@keyframes qcl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qcl__spin {
+    animation: none;
+  }
+}
+.qcl__msg {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+}
+.qcl__card {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.qcl__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+.qcl__meta code {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.qcl__support,
+.qcl__stem {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.qcl__support {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.93rem;
+}
+.qcl__stem {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.qcl__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.qcl__options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.qcl__options li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.qcl__options b {
+  flex: none;
+  min-width: 1.4rem;
+  color: var(--muted-foreground);
+}
+.qcl__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.qcl__ro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+}
+.qcl__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Versão discreta (Área do aluno): campo de uma linha; o resultado abre em painel flutuante. */
+.qcl-mini { position: relative; margin-left: auto; flex: 0 1 15rem; min-width: 0; }
+.qcl-mini__form {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.9rem;
+  padding: 0 0.2rem 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.qcl-mini__form:focus-within { border-color: var(--foreground); }
+.qcl-mini__form > svg { width: 0.85rem; height: 0.85rem; flex: none; }
+.qcl-mini__form input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: 600 0.75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+}
+.qcl-mini__form input::placeholder { font-family: inherit; font-weight: 500; letter-spacing: 0; color: var(--muted-foreground); }
+.qcl-mini__form button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  cursor: pointer;
+}
+.qcl-mini__form button svg { width: 0.8rem; height: 0.8rem; }
+.qcl-mini__form button:disabled { opacity: 0.45; cursor: not-allowed; }
+.qcl-mini__form button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.qcl-mini__pop {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(70vh, 32rem);
+  overflow: auto;
+  border-radius: 0.9rem;
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55);
+}
+.qcl-mini__pop .qcl__card, .qcl-mini__pop .qcl__msg { background: var(--card); position: relative; }
+.qcl__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.qcl__close:hover { background: var(--border); color: var(--foreground); }
+.qcl__close svg { width: 1rem; height: 1rem; }
+@media (max-width: 520px) { .qcl-mini { flex-basis: 11rem; } }
+
+/* Resultado da consulta como modal compacto e centralizado, sempre dentro da janela. */
+html body .app-shell .qcl-mini__overlay { position: fixed !important; inset: 0 !important; z-index: 1000 !important; display: grid !important; place-items: center !important; padding: 1rem !important; background: rgb(5 10 18 / 0.6) !important; backdrop-filter: blur(3px); }
+html body .app-shell .qcl-mini__pop { position: relative !important; inset: auto !important; top: auto !important; right: auto !important; width: min(30rem, 100%) !important; max-height: min(80dvh, 34rem) !important; overflow: auto !important; border-radius: 14px !important; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .7) !important; }
+html body .app-shell .qcl-mini__pop .qcl__card { padding: 1rem 1.1rem !important; gap: .7rem !important; border-radius: 14px !important; }
+html body .app-shell .qcl-mini__pop * { text-transform: none !important; letter-spacing: normal !important; }
+html body .app-shell .qcl-mini__pop .qcl__meta { padding-right: 2rem !important; font-size: .78rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__meta code { letter-spacing: .05em !important; }
+html body .app-shell .qcl-mini__pop .qcl__stem { font-size: .95rem !important; line-height: 1.5 !important; color: var(--card-foreground) !important; }
+html body .app-shell .qcl-mini__pop .qcl__options li { padding: .5rem .7rem !important; font-size: .9rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__cta { min-height: 2.3rem !important; padding: 0 .9rem !important; font-size: .88rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__msg { background: var(--card) !important; }
+
+html body .app-shell .qcl__timer { display:inline-flex !important;align-items:center !important;gap:.3rem !important;padding:.1rem .5rem !important;border-radius:999px !important;background:var(--muted) !important;color:var(--foreground) !important;font:600 .78rem/1.4 ui-monospace,monospace !important;font-variant-numeric:tabular-nums }
+html body .app-shell .qcl__timer svg { width:.85rem !important;height:.85rem !important;color:currentColor !important }
+html body .app-shell .qcl-mini__pop .qcl__options li[role="button"] { cursor:pointer }
+html body .app-shell .qcl-mini__pop .qcl__options li[role="button"]:hover { border-color:var(--primary) !important }
+html body .app-shell .qcl-mini__pop .qcl__options li[data-state="picked"] { border-color:var(--primary) !important;background:color-mix(in srgb,var(--primary) 14%,transparent) !important }
+html body .app-shell .qcl-mini__pop .qcl__options li[data-state="right"] { border-color:#22c55e !important;background:rgb(34 197 94 / .14) !important }
+html body .app-shell .qcl-mini__pop .qcl__options li[data-state="wrong"] { border-color:#ef4444 !important;background:rgb(239 68 68 / .14) !important }
+html body .app-shell .qcl__verdict { display:inline-flex !important;align-items:center !important;gap:.4rem !important;font-weight:700 !important;font-size:.9rem !important }
+html body .app-shell .qcl__verdict svg { width:1.1rem !important;height:1.1rem !important;color:currentColor !important }
+html body .app-shell .qcl__verdict.is-right { color:#22c55e !important }
+html body .app-shell .qcl__verdict.is-wrong { color:#ef4444 !important }
+
+html body .app-shell .qcl-mini__overlay { overscroll-behavior: contain !important; touch-action: none; }
+html body .app-shell .qcl-mini__pop { overscroll-behavior: contain !important; touch-action: pan-y; }
+html body .app-shell .qcl__confirm { display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:.5rem !important;margin-left:auto !important;font-size:.88rem !important;font-weight:600 !important }
+html body .app-shell .qcl__ghost { display:inline-flex !important;align-items:center !important;gap:.4rem !important;min-height:2.1rem !important;padding:0 .8rem !important;border:1px solid var(--border) !important;border-radius:.6rem !important;background:transparent !important;color:var(--foreground) !important;font-size:.85rem !important;font-weight:600 !important;cursor:pointer }
+html body .app-shell .qcl__ghost svg { width:1rem !important;height:1rem !important;color:#f5b84b !important }
+html body .app-shell .qcl__help { display:grid !important;gap:.5rem !important;justify-items:start !important }
+html body .app-shell .qcl__explain { margin:0 !important;padding:.7rem .85rem !important;border-left:3px solid #f5b84b !important;border-radius:.4rem !important;background:var(--muted) !important;font-size:.88rem !important;line-height:1.55 !important;white-space:pre-line !important;color:var(--foreground) !important }
+
+html body .app-shell .qcl__prior { margin:0 !important;padding:.5rem .7rem !important;border:1px solid color-mix(in srgb,#f5b84b 40%,transparent) !important;border-radius:.5rem !important;background:color-mix(in srgb,#f5b84b 8%,transparent) !important;font-size:.8rem !important;line-height:1.45 !important;color:var(--muted-foreground) !important }
+
+/* Ícones dos botões: vencem o estilo global de svg.lucide. */
+html body .app-shell .qcl-mini__pop .qcl__cta svg, html body .app-shell .qcl-help .qcl__cta svg { color:var(--primary-foreground) !important; stroke:var(--primary-foreground) !important }
+html body .app-shell .qcl-mini__pop .qcl__ghost svg { color:#f5b84b !important; stroke:#f5b84b !important }
+html body .app-shell .qcl-mini__pop .qcl__verdict svg { stroke:currentColor !important }
+html body .app-shell .qcl-mini__pop .qcl__close svg { color:var(--muted-foreground) !important; stroke:var(--muted-foreground) !important }
+/* Janela da explicação. */
+html body .app-shell .qcl-help__overlay { position:fixed !important;inset:0 !important;z-index:1100 !important;display:grid !important;place-items:center !important;padding:1rem !important;background:rgb(5 10 18 / .55) !important;overscroll-behavior:contain !important }
+html body .app-shell .qcl-help { display:grid !important;grid-template-rows:auto auto minmax(0,1fr) auto !important;gap:.8rem !important;width:min(36rem,100%) !important;max-height:min(85dvh,38rem) !important;padding:1.1rem 1.2rem !important;border:1px solid var(--border) !important;border-radius:14px !important;background:var(--card) !important;color:var(--card-foreground) !important;box-shadow:0 28px 70px -24px rgb(0 0 0 / .75) !important }
+html body .app-shell .qcl-help * { text-transform:none !important;letter-spacing:normal !important }
+html body .app-shell .qcl-help__head { display:flex !important;align-items:center !important;gap:.75rem !important }
+html body .app-shell .qcl-help__icon { display:grid !important;place-items:center !important;width:2.2rem !important;height:2.2rem !important;border-radius:.6rem !important;background:rgb(245 184 75 / .15) !important }
+html body .app-shell .qcl-help__icon svg { width:1.2rem !important;height:1.2rem !important;color:#f5b84b !important;stroke:#f5b84b !important }
+html body .app-shell .qcl-help__head h3 { margin:0 !important;font-size:1.05rem !important;font-weight:700 !important }
+html body .app-shell .qcl-help__head p { margin:0 !important;font-size:.78rem !important;color:var(--muted-foreground) !important }
+html body .app-shell .qcl-help__key { margin:0 !important;padding:.5rem .75rem !important;border-radius:.5rem !important;background:rgb(34 197 94 / .12) !important;color:var(--card-foreground) !important;font-size:.88rem !important }
+html body .app-shell .qcl-help__key b { color:#22c55e !important }
+html body .app-shell .qcl-help__body { overflow:auto !important;overscroll-behavior:contain !important;padding:.8rem .95rem !important;border-left:3px solid #f5b84b !important;border-radius:.5rem !important;background:var(--muted) !important;font-size:.92rem !important;line-height:1.65 !important;white-space:pre-line !important }
+html body .app-shell .qcl-help__foot { display:flex !important;justify-content:flex-end !important }
+
+/* Compactação: tudo visível numa janela, sem rolagem. */
+html body .app-shell .qcl-mini__pop { width:min(34rem,100%) !important; max-height:94dvh !important; }
+html body .app-shell .qcl-mini__pop .qcl__card { gap:.55rem !important; padding:.85rem 1rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__meta { font-size:.74rem !important; gap:.35rem .6rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__stem, html body .app-shell .qcl-mini__pop .qcl__support { text-align:left !important; hyphens:none !important; font-size:.92rem !important; line-height:1.45 !important; }
+html body .app-shell .qcl-mini__pop .qcl__prior { padding:.3rem .6rem !important; font-size:.74rem !important; line-height:1.35 !important; text-align:left !important; }
+html body .app-shell .qcl-mini__pop .qcl__options { gap:.35rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__options li { padding:.38rem .65rem !important; font-size:.88rem !important; line-height:1.35 !important; border-radius:.5rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__options--short { grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)) !important; }
+html body .app-shell .qcl-mini__pop .qcl__foot { gap:.5rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__cta, html body .app-shell .qcl-mini__pop .qcl__ghost { min-height:2rem !important; font-size:.84rem !important; }
+html body .app-shell .qcl-mini__pop .qcl__ro { font-size:.78rem !important; }
+
+.qcl-mini__pop .qcl__msg { padding-right: 2.4rem; }
+
+/* Campo + botão no mesmo idioma do site: fundo azul-noite, contorno dourado fino e botão dourado com texto escuro.
+   Cores por tema; tamanhos iguais nos dois. */
+html body .qcl .qcl__form input {
+  background: #0f1620;
+  border: 1px solid rgb(212 175 90 / 0.4);
+  color: #f3efe4;
+}
+html body .qcl .qcl__form input::placeholder { color: #9aa3b2; opacity: 1; }
+html body .qcl .qcl__form input:focus-visible { outline: 2px solid #e3c46f; outline-offset: 2px; border-color: #e3c46f; }
+html body .qcl .qcl__form button {
+  background: linear-gradient(180deg, #ecd081, #cfa94c);
+  color: #1b1405;
+  font-weight: 700;
+}
+html body .qcl .qcl__form button:disabled { opacity: 1; background: #3a3524; color: #cdbf92; cursor: not-allowed; }
+html body .qcl .qcl__form button:not(:disabled):active { transform: translateY(1px); }
+:root:not(.dark) body .qcl .qcl__form input { background: #fff; border-color: #c9a24a; color: #1b2230; }
+:root:not(.dark) body .qcl .qcl__form input::placeholder { color: #64708a; }
+:root:not(.dark) body .qcl .qcl__form button:disabled { background: #efe6cc; color: #6b5a2a; }
+
+/* Celular: consulta por código em uma linha (título curto, sem parágrafo, campo + botão lado a lado). */
+@media (max-width: 767px) {
+  html body .qcl { padding: 12px 14px; }
+  html body .qcl .qcl__inner { gap: 8px; }
+  html body .qcl .qcl__head p { display: none; }
+  html body .qcl .qcl__head h2 { margin: 2px 0 0; font-size: 15px; line-height: 1.3; }
+  html body .qcl .qcl__form { flex-wrap: nowrap; gap: 8px; }
+  html body .qcl .qcl__form input { flex: 1 1 auto; min-width: 0; font-size: 15px; }
+  html body .qcl .qcl__form button { flex: none; padding: 0 14px; }
+}

@@ -1,0 +1,1201 @@
+{
+  "contest_name": "PC-AC 2026",
+  "discipline": "Arquivologia",
+  "snapshot_date": "2026-11-21",
+  "modules": 17,
+  "quiz_items": 85,
+  "authorial_not_official": true,
+  "read_only_snapshot": true,
+  "materials": [
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "O protocolo controla operações de recebimento, registro, distribuição e tramitação documental.",
+          "why": "Certo. Protocolo recebe, registra, distribui e acompanha documentos, permitindo saber quando entraram, quem os recebeu e onde tramitam. Exemplo: um ofício é registrado antes de encaminhamento à unidade responsável."
+        },
+        {
+          "a": false,
+          "q": "Classificação e ordenação são sinônimos.",
+          "why": "Errado. Classificar determina a função ou classe documental, enquanto ordenar estabelece a sequência dos documentos dentro da classe, como ordem cronológica ou numérica. São operações diferentes."
+        },
+        {
+          "a": true,
+          "q": "A transferência encaminha documentos do arquivo corrente ao intermediário.",
+          "why": "Certo. Transferência é a passagem de documentos do arquivo corrente ao intermediário, quando o uso frequente termina mas prazos e interesses administrativos ainda exigem guarda. Não significa descarte."
+        },
+        {
+          "a": true,
+          "q": "O recolhimento encaminha documentos de valor permanente para guarda definitiva.",
+          "why": "Certo. Recolhimento destina documentos avaliados como permanentes à guarda definitiva. Diferencie-o da transferência ao intermediário e da eliminação autorizada de documentos temporários."
+        },
+        {
+          "a": false,
+          "q": "Um servidor pode eliminar documentos livremente quando considerar que perderam utilidade.",
+          "why": "Errado. Eliminação documental pública depende de avaliação, tabela de temporalidade e procedimento formal autorizado. Um servidor não pode destruir documentos apenas por considerá-los pouco úteis."
+        }
+      ],
+      "slug": "pcac-2026-arquivologia-protocolo-classificacao-avaliacao-temporalidade",
+      "discipline": "Arquivologia",
+      "topic_label": "Revisão integrada — fluxo documental e destinação",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "O protocolo controla operações de recebimento, registro, distribuição e tramitação documental.",
+            "why": "Certo. Protocolo recebe, registra, distribui e acompanha documentos, permitindo saber quando entraram, quem os recebeu e onde tramitam. Exemplo: um ofício é registrado antes de encaminhamento à unidade responsável."
+          },
+          {
+            "a": false,
+            "q": "Classificação e ordenação são sinônimos.",
+            "why": "Errado. Classificar determina a função ou classe documental, enquanto ordenar estabelece a sequência dos documentos dentro da classe, como ordem cronológica ou numérica. São operações diferentes."
+          },
+          {
+            "a": true,
+            "q": "A transferência encaminha documentos do arquivo corrente ao intermediário.",
+            "why": "Certo. Transferência é a passagem de documentos do arquivo corrente ao intermediário, quando o uso frequente termina mas prazos e interesses administrativos ainda exigem guarda. Não significa descarte."
+          },
+          {
+            "a": true,
+            "q": "O recolhimento encaminha documentos de valor permanente para guarda definitiva.",
+            "why": "Certo. Recolhimento destina documentos avaliados como permanentes à guarda definitiva. Diferencie-o da transferência ao intermediário e da eliminação autorizada de documentos temporários."
+          },
+          {
+            "a": false,
+            "q": "Um servidor pode eliminar documentos livremente quando considerar que perderam utilidade.",
+            "why": "Errado. Eliminação documental pública depende de avaliação, tabela de temporalidade e procedimento formal autorizado. Um servidor não pode destruir documentos apenas por considerá-los pouco úteis."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:16Z",
+        "review_type": "didactic_manual",
+        "source_note": "Complemento didático autoral do Anexo III do Edital PC-AC 2026. Questões autorais, não oficiais.",
+        "topic_label": "Revisão integrada — fluxo documental e destinação",
+        "material_slug": "pcac-2026-arquivologia-protocolo-classificacao-avaliacao-temporalidade"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Arquivo é qualquer coleção de documentos reunida por assunto.",
+          "why": "Errado. Arquivo não é coleção artificial de documentos sobre um tema: é o conjunto organicamente produzido e recebido por uma pessoa ou instituição no exercício de atividades. Exemplo: ofícios e registros de uma delegacia formam arquivo pelo vínculo funcional; recortes reunidos por assunto formam coleção."
+        },
+        {
+          "a": true,
+          "q": "A Lei nº 8.159/1991 abrange documentos independentemente do suporte.",
+          "why": "Certo. O art. 2º da Lei nº 8.159/1991 define arquivos independentemente da natureza do suporte. Documentos em papel, mensagens eletrônicas e arquivos digitais podem integrar o arquivo quando produzidos ou recebidos em atividades e preservado seu vínculo com o produtor."
+        },
+        {
+          "a": true,
+          "q": "Uma mensagem eletrônica pode ser documento arquivístico.",
+          "why": "Certo. Um e-mail produzido ou recebido para instruir um processo administrativo pode integrar o arquivo institucional. O que importa é a relação com a atividade, a função de evidência e a preservação de metadados, não o fato de estar em formato eletrônico."
+        },
+        {
+          "a": false,
+          "q": "Autenticidade garante que todas as informações do documento são verdadeiras.",
+          "why": "Errado. Autenticidade significa que o documento é aquilo que afirma ser, com identidade e integridade documentadas; não significa que seu conteúdo seja verdadeiro. Um relato autêntico pode conter equívocos factuais, que exigem verificação independente."
+        },
+        {
+          "a": true,
+          "q": "Organicidade relaciona documentos às atividades que os produziram.",
+          "why": "Certo. Organicidade é o vínculo dos documentos com as funções, atividades e outros registros do produtor. Exemplo: despacho, relatório e protocolo do mesmo procedimento formam relações relevantes. Arquivar apenas por palavra-chave pode perder esse contexto."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-01-arquivo-e-documento-arquivistico",
+      "discipline": "Arquivologia",
+      "topic_label": "Arquivo e documento arquivístico",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Arquivo é qualquer coleção de documentos reunida por assunto.",
+            "why": "Errado. Arquivo não é coleção artificial de documentos sobre um tema: é o conjunto organicamente produzido e recebido por uma pessoa ou instituição no exercício de atividades. Exemplo: ofícios e registros de uma delegacia formam arquivo pelo vínculo funcional; recortes reunidos por assunto formam coleção."
+          },
+          {
+            "a": true,
+            "q": "A Lei nº 8.159/1991 abrange documentos independentemente do suporte.",
+            "why": "Certo. O art. 2º da Lei nº 8.159/1991 define arquivos independentemente da natureza do suporte. Documentos em papel, mensagens eletrônicas e arquivos digitais podem integrar o arquivo quando produzidos ou recebidos em atividades e preservado seu vínculo com o produtor."
+          },
+          {
+            "a": true,
+            "q": "Uma mensagem eletrônica pode ser documento arquivístico.",
+            "why": "Certo. Um e-mail produzido ou recebido para instruir um processo administrativo pode integrar o arquivo institucional. O que importa é a relação com a atividade, a função de evidência e a preservação de metadados, não o fato de estar em formato eletrônico."
+          },
+          {
+            "a": false,
+            "q": "Autenticidade garante que todas as informações do documento são verdadeiras.",
+            "why": "Errado. Autenticidade significa que o documento é aquilo que afirma ser, com identidade e integridade documentadas; não significa que seu conteúdo seja verdadeiro. Um relato autêntico pode conter equívocos factuais, que exigem verificação independente."
+          },
+          {
+            "a": true,
+            "q": "Organicidade relaciona documentos às atividades que os produziram.",
+            "why": "Certo. Organicidade é o vínculo dos documentos com as funções, atividades e outros registros do produtor. Exemplo: despacho, relatório e protocolo do mesmo procedimento formam relações relevantes. Arquivar apenas por palavra-chave pode perder esse contexto."
+          }
+        ],
+        "method": "Conferência individual de 5 questões de Arquivologia, com gabaritos e exemplos. Referências: Lei nº 8.159/1991; e-ARQ Brasil e orientações CONARQ; avaliação não substitui atualização de normas",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Arquivo e documento arquivístico",
+        "material_slug": "pcac-2026-guia-arquivologia-01-arquivo-e-documento-arquivistico"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Documentos correntes são necessariamente os mais recentes.",
+          "why": "Errado. A fase corrente é caracterizada pela tramitação ou consulta frequente, não apenas pela data de criação. Um documento antigo ainda utilizado diariamente pode permanecer corrente; um recente, após encerramento, pode ter outro tratamento conforme avaliação."
+        },
+        {
+          "a": true,
+          "q": "O arquivo intermediário guarda documentos de consulta eventual.",
+          "why": "Certo. O arquivo intermediário reúne documentos que já não têm uso corrente, mas conservam valor administrativo ou legal temporário e aguardam prazo de guarda e destinação. Exemplo: processos concluídos conservados até vencer obrigação de retenção."
+        },
+        {
+          "a": true,
+          "q": "Recolhimento é a passagem para guarda permanente.",
+          "why": "Certo. Recolhimento é a passagem de documentos de valor permanente para guarda definitiva no arquivo permanente. Transferência é diferente: desloca documentos do arquivo corrente para o intermediário, onde aguardam destinação final."
+        },
+        {
+          "a": false,
+          "q": "A transferência ao intermediário equivale à eliminação.",
+          "why": "Errado. Transferir ao arquivo intermediário não destrói nem elimina documento. A eliminação exige avaliação e procedimento autorizado; na transferência, a documentação permanece preservada enquanto cumpre prazos de guarda."
+        },
+        {
+          "a": true,
+          "q": "Documentos de valor permanente são inalienáveis e imprescritíveis.",
+          "why": "Certo. O art. 10 da Lei nº 8.159/1991 determina que documentos de valor permanente são inalienáveis e imprescritíveis. Isso reforça a proteção contra alienação e perda do direito de preservação, sem dispensar medidas técnicas de conservação."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-02-ciclo-vital-e-tres-idades",
+      "discipline": "Arquivologia",
+      "topic_label": "Ciclo vital e três idades",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Documentos correntes são necessariamente os mais recentes.",
+            "why": "Errado. A fase corrente é caracterizada pela tramitação ou consulta frequente, não apenas pela data de criação. Um documento antigo ainda utilizado diariamente pode permanecer corrente; um recente, após encerramento, pode ter outro tratamento conforme avaliação."
+          },
+          {
+            "a": true,
+            "q": "O arquivo intermediário guarda documentos de consulta eventual.",
+            "why": "Certo. O arquivo intermediário reúne documentos que já não têm uso corrente, mas conservam valor administrativo ou legal temporário e aguardam prazo de guarda e destinação. Exemplo: processos concluídos conservados até vencer obrigação de retenção."
+          },
+          {
+            "a": true,
+            "q": "Recolhimento é a passagem para guarda permanente.",
+            "why": "Certo. Recolhimento é a passagem de documentos de valor permanente para guarda definitiva no arquivo permanente. Transferência é diferente: desloca documentos do arquivo corrente para o intermediário, onde aguardam destinação final."
+          },
+          {
+            "a": false,
+            "q": "A transferência ao intermediário equivale à eliminação.",
+            "why": "Errado. Transferir ao arquivo intermediário não destrói nem elimina documento. A eliminação exige avaliação e procedimento autorizado; na transferência, a documentação permanece preservada enquanto cumpre prazos de guarda."
+          },
+          {
+            "a": true,
+            "q": "Documentos de valor permanente são inalienáveis e imprescritíveis.",
+            "why": "Certo. O art. 10 da Lei nº 8.159/1991 determina que documentos de valor permanente são inalienáveis e imprescritíveis. Isso reforça a proteção contra alienação e perda do direito de preservação, sem dispensar medidas técnicas de conservação."
+          }
+        ],
+        "method": "Conferência individual de 5 questões de Arquivologia, com gabaritos e exemplos. Referências: Lei nº 8.159/1991; e-ARQ Brasil e orientações CONARQ; avaliação não substitui atualização de normas",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Ciclo vital e três idades",
+        "material_slug": "pcac-2026-guia-arquivologia-02-ciclo-vital-e-tres-idades"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Classificar é simplesmente ordenar documentos por data.",
+          "why": "Errado. Classificação arquivística associa o documento à função ou atividade que o gerou; ordenar por data é um critério de arranjo dentro da classe. Exemplo: contratos e processos disciplinares não devem ser misturados só porque possuem a mesma data."
+        },
+        {
+          "a": true,
+          "q": "O plano de classificação deve refletir funções e atividades do produtor.",
+          "why": "Certo. Um plano de classificação representa funções e atividades do produtor, preservando a contextualização orgânica dos registros. Exemplo: documentos de gestão de pessoal ficam em classe distinta dos registros de atividade finalística."
+        },
+        {
+          "a": true,
+          "q": "Protocolo contribui para rastrear a tramitação documental.",
+          "why": "Certo. Protocolo registra recebimento, identificação, encaminhamento e tramitação. Cada movimentação documentada permite localizar o processo, atribuir responsáveis e controlar prazos, reduzindo perda e extravio de documentos."
+        },
+        {
+          "a": false,
+          "q": "Apensação e anexação são sempre sinônimos.",
+          "why": "Errado. Anexação e apensação não são automaticamente sinônimos: conforme o procedimento, a anexação incorpora peças ou processos ao principal, enquanto a apensação pode reunir registros mantendo sua autonomia. Consulte as regras do órgão aplicáveis."
+        },
+        {
+          "a": true,
+          "q": "O registro incompleto pode prejudicar recuperação e controle de prazos.",
+          "why": "Certo. Registro incompleto — sem identificador, data, origem ou destinatário — dificulta localizar e provar a tramitação. Metadados como número de protocolo, setor responsável e data de movimentação são essenciais ao controle e aos prazos."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-03-classificacao-ordenacao-e-protocolo",
+      "discipline": "Arquivologia",
+      "topic_label": "Classificação, ordenação e protocolo",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Classificar é simplesmente ordenar documentos por data.",
+            "why": "Errado. Classificação arquivística associa o documento à função ou atividade que o gerou; ordenar por data é um critério de arranjo dentro da classe. Exemplo: contratos e processos disciplinares não devem ser misturados só porque possuem a mesma data."
+          },
+          {
+            "a": true,
+            "q": "O plano de classificação deve refletir funções e atividades do produtor.",
+            "why": "Certo. Um plano de classificação representa funções e atividades do produtor, preservando a contextualização orgânica dos registros. Exemplo: documentos de gestão de pessoal ficam em classe distinta dos registros de atividade finalística."
+          },
+          {
+            "a": true,
+            "q": "Protocolo contribui para rastrear a tramitação documental.",
+            "why": "Certo. Protocolo registra recebimento, identificação, encaminhamento e tramitação. Cada movimentação documentada permite localizar o processo, atribuir responsáveis e controlar prazos, reduzindo perda e extravio de documentos."
+          },
+          {
+            "a": false,
+            "q": "Apensação e anexação são sempre sinônimos.",
+            "why": "Errado. Anexação e apensação não são automaticamente sinônimos: conforme o procedimento, a anexação incorpora peças ou processos ao principal, enquanto a apensação pode reunir registros mantendo sua autonomia. Consulte as regras do órgão aplicáveis."
+          },
+          {
+            "a": true,
+            "q": "O registro incompleto pode prejudicar recuperação e controle de prazos.",
+            "why": "Certo. Registro incompleto — sem identificador, data, origem ou destinatário — dificulta localizar e provar a tramitação. Metadados como número de protocolo, setor responsável e data de movimentação são essenciais ao controle e aos prazos."
+          }
+        ],
+        "method": "Conferência individual de 5 questões de Arquivologia, com gabaritos e exemplos. Referências: Lei nº 8.159/1991; e-ARQ Brasil e orientações CONARQ; avaliação não substitui atualização de normas",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:35Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Classificação, ordenação e protocolo",
+        "material_slug": "pcac-2026-guia-arquivologia-03-classificacao-ordenacao-e-protocolo"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A avaliação documental define prazos e destinação com base nos valores dos documentos.",
+          "why": "Certo. Avaliação documental atribui prazos de guarda e destinação considerando valores administrativos, legais, fiscais, informativos e históricos. O objetivo é conservar o necessário e destinar corretamente."
+        },
+        {
+          "a": false,
+          "q": "A tabela de temporalidade é apenas uma lista de datas de produção.",
+          "why": "Errado. Tabela de temporalidade registra séries/classes, prazos de guarda nas fases e destinação final, não apenas datas em que documentos foram produzidos."
+        },
+        {
+          "a": false,
+          "q": "Todo documento sem consulta frequente pode ser eliminado.",
+          "why": "Errado. Baixa frequência de consulta não autoriza eliminar um documento. Prazos legais podem continuar vigentes e documentos de valor permanente podem ser consultados raramente."
+        },
+        {
+          "a": true,
+          "q": "Documentos permanentes devem ser preservados definitivamente.",
+          "why": "Certo. Documentos avaliados como permanentes devem ser preservados de forma definitiva. Sua relevância probatória e histórica permanece além do uso administrativo cotidiano."
+        },
+        {
+          "a": false,
+          "q": "Digitalizar um documento elimina automaticamente a necessidade de autorização para destruir o original.",
+          "why": "Errado. Digitalização cria representação digital e não dispensa automaticamente avaliação ou procedimento legal para eliminar original. Autorização e requisitos normativos precisam ser verificados."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-04-avaliacao-e-temporalidade",
+      "discipline": "Arquivologia",
+      "topic_label": "Avaliação e temporalidade documental",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A avaliação documental define prazos e destinação com base nos valores dos documentos.",
+            "why": "Certo. Avaliação documental atribui prazos de guarda e destinação considerando valores administrativos, legais, fiscais, informativos e históricos. O objetivo é conservar o necessário e destinar corretamente."
+          },
+          {
+            "a": false,
+            "q": "A tabela de temporalidade é apenas uma lista de datas de produção.",
+            "why": "Errado. Tabela de temporalidade registra séries/classes, prazos de guarda nas fases e destinação final, não apenas datas em que documentos foram produzidos."
+          },
+          {
+            "a": false,
+            "q": "Todo documento sem consulta frequente pode ser eliminado.",
+            "why": "Errado. Baixa frequência de consulta não autoriza eliminar um documento. Prazos legais podem continuar vigentes e documentos de valor permanente podem ser consultados raramente."
+          },
+          {
+            "a": true,
+            "q": "Documentos permanentes devem ser preservados definitivamente.",
+            "why": "Certo. Documentos avaliados como permanentes devem ser preservados de forma definitiva. Sua relevância probatória e histórica permanece além do uso administrativo cotidiano."
+          },
+          {
+            "a": false,
+            "q": "Digitalizar um documento elimina automaticamente a necessidade de autorização para destruir o original.",
+            "why": "Errado. Digitalização cria representação digital e não dispensa automaticamente avaliação ou procedimento legal para eliminar original. Autorização e requisitos normativos precisam ser verificados."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:16Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Avaliação e temporalidade documental",
+        "material_slug": "pcac-2026-guia-arquivologia-04-avaliacao-e-temporalidade"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "O e-ARQ Brasil é um programa de computador pronto para instalar.",
+          "why": "Errado. O e-ARQ Brasil é modelo de requisitos para sistemas informatizados de gestão arquivística de documentos, não um aplicativo único pronto para instalar. Um produto deve implementar requisitos pertinentes."
+        },
+        {
+          "a": true,
+          "q": "A versão 2 do e-ARQ Brasil foi aprovada pela Resolução CONARQ nº 50/2022.",
+          "why": "Certo. O Conselho Nacional de Arquivos aprovou a versão 2 do e-ARQ Brasil pela Resolução nº 50/2022. A versão orienta requisitos para gestão arquivística de documentos digitais."
+        },
+        {
+          "a": false,
+          "q": "Um sistema de pastas compartilhadas é automaticamente um SIGAD.",
+          "why": "Errado. Pasta compartilhada apenas armazena arquivos; SIGAD envolve captura, classificação, metadados, tramitação, controle de acesso, temporalidade, destinação e trilhas de auditoria."
+        },
+        {
+          "a": true,
+          "q": "Trilhas de auditoria contribuem para rastreabilidade.",
+          "why": "Certo. Trilha de auditoria registra eventos de acesso e alteração, incluindo responsáveis e horários, e permite reconstituir ações. Precisa ser protegida contra adulteração."
+        },
+        {
+          "a": false,
+          "q": "Backup isolado garante preservação digital de longo prazo.",
+          "why": "Errado. Backup copia arquivos para recuperação, mas preservação digital exige integridade, autenticidade, metadados, formatos sustentáveis e procedimentos de longo prazo. Cópia isolada não basta."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-05-documentos-digitais-sigad-e-e-arq-brasil",
+      "discipline": "Arquivologia",
+      "topic_label": "Documentos digitais, SIGAD e e-ARQ Brasil",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "O e-ARQ Brasil é um programa de computador pronto para instalar.",
+            "why": "Errado. O e-ARQ Brasil é modelo de requisitos para sistemas informatizados de gestão arquivística de documentos, não um aplicativo único pronto para instalar. Um produto deve implementar requisitos pertinentes."
+          },
+          {
+            "a": true,
+            "q": "A versão 2 do e-ARQ Brasil foi aprovada pela Resolução CONARQ nº 50/2022.",
+            "why": "Certo. O Conselho Nacional de Arquivos aprovou a versão 2 do e-ARQ Brasil pela Resolução nº 50/2022. A versão orienta requisitos para gestão arquivística de documentos digitais."
+          },
+          {
+            "a": false,
+            "q": "Um sistema de pastas compartilhadas é automaticamente um SIGAD.",
+            "why": "Errado. Pasta compartilhada apenas armazena arquivos; SIGAD envolve captura, classificação, metadados, tramitação, controle de acesso, temporalidade, destinação e trilhas de auditoria."
+          },
+          {
+            "a": true,
+            "q": "Trilhas de auditoria contribuem para rastreabilidade.",
+            "why": "Certo. Trilha de auditoria registra eventos de acesso e alteração, incluindo responsáveis e horários, e permite reconstituir ações. Precisa ser protegida contra adulteração."
+          },
+          {
+            "a": false,
+            "q": "Backup isolado garante preservação digital de longo prazo.",
+            "why": "Errado. Backup copia arquivos para recuperação, mas preservação digital exige integridade, autenticidade, metadados, formatos sustentáveis e procedimentos de longo prazo. Cópia isolada não basta."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:16Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Documentos digitais, SIGAD e e-ARQ Brasil",
+        "material_slug": "pcac-2026-guia-arquivologia-05-documentos-digitais-sigad-e-e-arq-brasil"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": false,
+          "q": "Qualquer foto de documento feita por celular produz automaticamente os mesmos efeitos do original.",
+          "why": "Errado. Uma foto por celular pode ser ilegível, incompleta ou não atender requisitos legais de digitalização e autenticidade. Equivalência probatória depende do procedimento e da norma aplicável."
+        },
+        {
+          "a": true,
+          "q": "A LAI prevê transparência ativa e passiva.",
+          "why": "Certo. A Lei de Acesso à Informação estabelece transparência ativa, divulgada independentemente de pedido, e passiva, realizada em resposta a solicitação do cidadão."
+        },
+        {
+          "a": false,
+          "q": "A LGPD impede todo acesso a documentos públicos que contenham dados pessoais.",
+          "why": "Errado. A LGPD não proíbe todo acesso a documento que contenha dados pessoais. É preciso avaliar base legal, finalidade pública, minimização e possibilidade de ocultar informações protegidas."
+        },
+        {
+          "a": true,
+          "q": "O controle de qualidade verifica legibilidade e completude da digitalização.",
+          "why": "Certo. Controle de qualidade verifica se todas as páginas foram capturadas, se o texto é legível e se a representação corresponde ao original, evitando perda de informação na digitalização."
+        },
+        {
+          "a": true,
+          "q": "Acesso parcial pode ser uma alternativa quando apenas parte do documento é protegida.",
+          "why": "Certo. Quando apenas parte do documento contém dado protegido, pode ser cabível fornecer versão com ocultação do trecho restrito, preservando o restante do acesso público."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-06-digitalizacao-acesso-e-privacidade",
+      "discipline": "Arquivologia",
+      "topic_label": "Digitalização, acesso e privacidade",
+      "practice_review": {
+        "items": [
+          {
+            "a": false,
+            "q": "Qualquer foto de documento feita por celular produz automaticamente os mesmos efeitos do original.",
+            "why": "Errado. Uma foto por celular pode ser ilegível, incompleta ou não atender requisitos legais de digitalização e autenticidade. Equivalência probatória depende do procedimento e da norma aplicável."
+          },
+          {
+            "a": true,
+            "q": "A LAI prevê transparência ativa e passiva.",
+            "why": "Certo. A Lei de Acesso à Informação estabelece transparência ativa, divulgada independentemente de pedido, e passiva, realizada em resposta a solicitação do cidadão."
+          },
+          {
+            "a": false,
+            "q": "A LGPD impede todo acesso a documentos públicos que contenham dados pessoais.",
+            "why": "Errado. A LGPD não proíbe todo acesso a documento que contenha dados pessoais. É preciso avaliar base legal, finalidade pública, minimização e possibilidade de ocultar informações protegidas."
+          },
+          {
+            "a": true,
+            "q": "O controle de qualidade verifica legibilidade e completude da digitalização.",
+            "why": "Certo. Controle de qualidade verifica se todas as páginas foram capturadas, se o texto é legível e se a representação corresponde ao original, evitando perda de informação na digitalização."
+          },
+          {
+            "a": true,
+            "q": "Acesso parcial pode ser uma alternativa quando apenas parte do documento é protegida.",
+            "why": "Certo. Quando apenas parte do documento contém dado protegido, pode ser cabível fornecer versão com ocultação do trecho restrito, preservando o restante do acesso público."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:16Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral aprofundado, com referências à Lei nº 8.159/1991, à Resolução CONARQ nº 50/2022 e ao Decreto nº 10.278/2020, conforme aplicabilidade. Alinhamento temático ao edital PC-AC 2026; não é material oficial da banca.",
+        "topic_label": "Digitalização, acesso e privacidade",
+        "material_slug": "pcac-2026-guia-arquivologia-06-digitalizacao-acesso-e-privacidade"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Proveniência exige manter documentos vinculados ao produtor.",
+          "why": "Certo. O princípio da proveniência mantém documentos relacionados à instituição ou pessoa que os produziu. Misturar registros de origens diversas sem identificar os fundos prejudica contexto."
+        },
+        {
+          "a": true,
+          "q": "Organicidade é a relação natural entre documentos e atividades.",
+          "why": "Certo. Organicidade surge das relações naturais entre documentos e atividades. Exemplo: autuação, despacho e julgamento são peças vinculadas a uma função administrativa."
+        },
+        {
+          "a": false,
+          "q": "Ordem original significa necessariamente ordenar por data.",
+          "why": "Errado. Ordem original busca preservar arranjo significativo criado pelo produtor, que pode ser por processo, função ou outra regra. Não significa necessariamente ordenação cronológica."
+        },
+        {
+          "a": false,
+          "q": "É correto misturar fundos de produtores diferentes para facilitar busca.",
+          "why": "Errado. Fundos de produtores diferentes devem manter proveniência distinta mesmo quando o assunto é o mesmo. A pesquisa pode cruzar fundos por índices sem misturá-los fisicamente."
+        },
+        {
+          "a": true,
+          "q": "A história de custódia pode ser relevante quando há mudança institucional.",
+          "why": "Certo. História custodial registra transferências, reorganizações e responsáveis pela guarda, importante para avaliar continuidade e autenticidade diante de mudanças institucionais."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-07-proveniencia-organicidade-e-ordem-original",
+      "discipline": "Arquivologia",
+      "topic_label": "Proveniência, organicidade e ordem original",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Proveniência exige manter documentos vinculados ao produtor.",
+            "why": "Certo. O princípio da proveniência mantém documentos relacionados à instituição ou pessoa que os produziu. Misturar registros de origens diversas sem identificar os fundos prejudica contexto."
+          },
+          {
+            "a": true,
+            "q": "Organicidade é a relação natural entre documentos e atividades.",
+            "why": "Certo. Organicidade surge das relações naturais entre documentos e atividades. Exemplo: autuação, despacho e julgamento são peças vinculadas a uma função administrativa."
+          },
+          {
+            "a": false,
+            "q": "Ordem original significa necessariamente ordenar por data.",
+            "why": "Errado. Ordem original busca preservar arranjo significativo criado pelo produtor, que pode ser por processo, função ou outra regra. Não significa necessariamente ordenação cronológica."
+          },
+          {
+            "a": false,
+            "q": "É correto misturar fundos de produtores diferentes para facilitar busca.",
+            "why": "Errado. Fundos de produtores diferentes devem manter proveniência distinta mesmo quando o assunto é o mesmo. A pesquisa pode cruzar fundos por índices sem misturá-los fisicamente."
+          },
+          {
+            "a": true,
+            "q": "A história de custódia pode ser relevante quando há mudança institucional.",
+            "why": "Certo. História custodial registra transferências, reorganizações e responsáveis pela guarda, importante para avaliar continuidade e autenticidade diante de mudanças institucionais."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:16Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Proveniência, organicidade e ordem original",
+        "material_slug": "pcac-2026-guia-arquivologia-07-proveniencia-organicidade-e-ordem-original"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Fundo é conjunto orgânico ligado a um produtor.",
+          "why": "Certo. Fundo arquivístico é conjunto orgânico de documentos produzidos ou recebidos por uma mesma entidade no exercício de atividades. A proveniência define o produtor e evita misturas arbitrárias."
+        },
+        {
+          "a": true,
+          "q": "Relatório de inspeção e relatório de investigação podem ser tipos diferentes da espécie relatório.",
+          "why": "Certo. Espécie 'relatório' descreve configuração documental; tipos 'relatório de inspeção' e 'relatório de investigação' especificam atividade que o originou. O tipo associa a espécie a sua função."
+        },
+        {
+          "a": false,
+          "q": "Suporte e formato são sinônimos.",
+          "why": "Errado. Suporte é o meio material que registra informação, como papel ou mídia digital; formato é configuração técnica ou estrutural, como PDF. Um PDF pode estar em diferentes suportes."
+        },
+        {
+          "a": true,
+          "q": "Ata é exemplo de espécie documental.",
+          "why": "Certo. Ata é espécie documental, pois designa configuração e finalidade formal de registrar reunião ou ocorrência. O tipo pode especificar a atividade, como ata de reunião."
+        },
+        {
+          "a": true,
+          "q": "Série documental reúne documentos de uma mesma atividade ou procedimento.",
+          "why": "Certo. Série reúne documentos formados pela mesma função, atividade ou procedimento, mantendo relações orgânicas. Exemplo: processos de licenciamento de uma instituição."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-08-fundo-serie-especie-tipo-e-suporte",
+      "discipline": "Arquivologia",
+      "topic_label": "Fundo, série, espécie, tipo e suporte",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Fundo é conjunto orgânico ligado a um produtor.",
+            "why": "Certo. Fundo arquivístico é conjunto orgânico de documentos produzidos ou recebidos por uma mesma entidade no exercício de atividades. A proveniência define o produtor e evita misturas arbitrárias."
+          },
+          {
+            "a": true,
+            "q": "Relatório de inspeção e relatório de investigação podem ser tipos diferentes da espécie relatório.",
+            "why": "Certo. Espécie 'relatório' descreve configuração documental; tipos 'relatório de inspeção' e 'relatório de investigação' especificam atividade que o originou. O tipo associa a espécie a sua função."
+          },
+          {
+            "a": false,
+            "q": "Suporte e formato são sinônimos.",
+            "why": "Errado. Suporte é o meio material que registra informação, como papel ou mídia digital; formato é configuração técnica ou estrutural, como PDF. Um PDF pode estar em diferentes suportes."
+          },
+          {
+            "a": true,
+            "q": "Ata é exemplo de espécie documental.",
+            "why": "Certo. Ata é espécie documental, pois designa configuração e finalidade formal de registrar reunião ou ocorrência. O tipo pode especificar a atividade, como ata de reunião."
+          },
+          {
+            "a": true,
+            "q": "Série documental reúne documentos de uma mesma atividade ou procedimento.",
+            "why": "Certo. Série reúne documentos formados pela mesma função, atividade ou procedimento, mantendo relações orgânicas. Exemplo: processos de licenciamento de uma instituição."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Fundo, série, espécie, tipo e suporte",
+        "material_slug": "pcac-2026-guia-arquivologia-08-fundo-serie-especie-tipo-e-suporte"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Gestão documental inclui produção, classificação, tramitação e destinação.",
+          "why": "Certo. Gestão documental abrange produção, classificação, tramitação, uso, avaliação e destinação. O controle inicia na criação do registro, não apenas quando chega ao depósito."
+        },
+        {
+          "a": false,
+          "q": "Plano de classificação e tabela de temporalidade são instrumentos idênticos.",
+          "why": "Errado. Plano de classificação identifica a função ou classe documental; tabela de temporalidade estabelece prazo de guarda e destinação para essas classes. São instrumentos complementares, não idênticos."
+        },
+        {
+          "a": true,
+          "q": "A tabela de temporalidade define prazos de guarda e destinação.",
+          "why": "Certo. Tabela de temporalidade define por classe o tempo de guarda em fases adequadas e a destinação final, seja eliminação autorizada ou recolhimento permanente."
+        },
+        {
+          "a": false,
+          "q": "O setor pode eliminar documentos públicos sem autorização.",
+          "why": "Errado. Documento público não pode ser eliminado por vontade isolada de servidor ou setor. É necessária avaliação e autorização conforme tabela e procedimentos competentes."
+        },
+        {
+          "a": true,
+          "q": "A avaliação documental ocorre antes da destinação final.",
+          "why": "Certo. Avaliação identifica valores e requisitos de guarda antes de decidir eliminação ou preservação permanente. Destinação sem avaliação pode destruir prova e memória institucional."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-09-gestao-documental-da-producao-a-destinacao",
+      "discipline": "Arquivologia",
+      "topic_label": "Gestão documental: da produção à destinação",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Gestão documental inclui produção, classificação, tramitação e destinação.",
+            "why": "Certo. Gestão documental abrange produção, classificação, tramitação, uso, avaliação e destinação. O controle inicia na criação do registro, não apenas quando chega ao depósito."
+          },
+          {
+            "a": false,
+            "q": "Plano de classificação e tabela de temporalidade são instrumentos idênticos.",
+            "why": "Errado. Plano de classificação identifica a função ou classe documental; tabela de temporalidade estabelece prazo de guarda e destinação para essas classes. São instrumentos complementares, não idênticos."
+          },
+          {
+            "a": true,
+            "q": "A tabela de temporalidade define prazos de guarda e destinação.",
+            "why": "Certo. Tabela de temporalidade define por classe o tempo de guarda em fases adequadas e a destinação final, seja eliminação autorizada ou recolhimento permanente."
+          },
+          {
+            "a": false,
+            "q": "O setor pode eliminar documentos públicos sem autorização.",
+            "why": "Errado. Documento público não pode ser eliminado por vontade isolada de servidor ou setor. É necessária avaliação e autorização conforme tabela e procedimentos competentes."
+          },
+          {
+            "a": true,
+            "q": "A avaliação documental ocorre antes da destinação final.",
+            "why": "Certo. Avaliação identifica valores e requisitos de guarda antes de decidir eliminação ou preservação permanente. Destinação sem avaliação pode destruir prova e memória institucional."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Gestão documental: da produção à destinação",
+        "material_slug": "pcac-2026-guia-arquivologia-09-gestao-documental-da-producao-a-destinacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Digitalização converte documento não digital em representação digital.",
+          "why": "Certo. Digitalização converte informação originalmente analógica, como documento em papel, em representação digital capturada por dispositivo apropriado. Não torna original automaticamente descartável."
+        },
+        {
+          "a": false,
+          "q": "Backup sozinho garante preservação digital de longo prazo.",
+          "why": "Errado. Backup permite recuperação de cópias, mas preservação digital duradoura exige gestão de formatos, integridade, metadados, cadeia de custódia e migração quando necessário."
+        },
+        {
+          "a": true,
+          "q": "Migração transfere conteúdo para formato ou ambiente atualizado.",
+          "why": "Certo. Migração de preservação move conteúdo para formato ou ambiente atualizado para manter acesso. É necessário documentar alterações e verificar que informação relevante permaneceu íntegra."
+        },
+        {
+          "a": true,
+          "q": "Emulação reproduz ambiente tecnológico antigo.",
+          "why": "Certo. Emulação recria funcionamento de ambiente antigo em sistema atual, como software ou hardware necessário à leitura de arquivo obsoleto. É estratégia distinta da conversão de formato."
+        },
+        {
+          "a": false,
+          "q": "Hash, isoladamente, comprova autoria do documento.",
+          "why": "Errado. Hash identifica digest de conteúdo para checagem de integridade frente à referência. Não fornece prova isolada de autoria, identidade de produtor ou veracidade."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-10-digitalizacao-e-preservacao-distincoes-essenciais",
+      "discipline": "Arquivologia",
+      "topic_label": "Digitalização e preservação: distinções essenciais",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Digitalização converte documento não digital em representação digital.",
+            "why": "Certo. Digitalização converte informação originalmente analógica, como documento em papel, em representação digital capturada por dispositivo apropriado. Não torna original automaticamente descartável."
+          },
+          {
+            "a": false,
+            "q": "Backup sozinho garante preservação digital de longo prazo.",
+            "why": "Errado. Backup permite recuperação de cópias, mas preservação digital duradoura exige gestão de formatos, integridade, metadados, cadeia de custódia e migração quando necessário."
+          },
+          {
+            "a": true,
+            "q": "Migração transfere conteúdo para formato ou ambiente atualizado.",
+            "why": "Certo. Migração de preservação move conteúdo para formato ou ambiente atualizado para manter acesso. É necessário documentar alterações e verificar que informação relevante permaneceu íntegra."
+          },
+          {
+            "a": true,
+            "q": "Emulação reproduz ambiente tecnológico antigo.",
+            "why": "Certo. Emulação recria funcionamento de ambiente antigo em sistema atual, como software ou hardware necessário à leitura de arquivo obsoleto. É estratégia distinta da conversão de formato."
+          },
+          {
+            "a": false,
+            "q": "Hash, isoladamente, comprova autoria do documento.",
+            "why": "Errado. Hash identifica digest de conteúdo para checagem de integridade frente à referência. Não fornece prova isolada de autoria, identidade de produtor ou veracidade."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Digitalização e preservação: distinções essenciais",
+        "material_slug": "pcac-2026-guia-arquivologia-10-digitalizacao-e-preservacao-distincoes-essenciais"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A LAI estabelece acesso como regra geral.",
+          "why": "Certo. A LAI estabelece publicidade como diretriz geral, sujeita a restrições legais justificadas e proteção de informações pessoais. O acesso não depende de autorização discricionária livre."
+        },
+        {
+          "a": false,
+          "q": "Transparência ativa depende sempre de pedido do cidadão.",
+          "why": "Errado. Transparência ativa é divulgação espontânea pelo órgão, independentemente de pedido individual. Divulgação reativa a requerimento é transparência passiva."
+        },
+        {
+          "a": true,
+          "q": "Transparência passiva envolve responder a pedidos de acesso.",
+          "why": "Certo. Transparência passiva envolve recepção, análise e resposta a pedidos de acesso. O órgão deve observar prazos e fundamentos legais para eventual restrição."
+        },
+        {
+          "a": false,
+          "q": "Informação pessoal e informação classificada são categorias idênticas.",
+          "why": "Errado. Informação pessoal é protegida em razão da intimidade e de outras garantias; informação formalmente classificada por sigilo obedece outro regime de classificação e prazos. As categorias não são idênticas."
+        },
+        {
+          "a": true,
+          "q": "Acesso parcial pode ser adotado quando apenas trecho do documento está protegido.",
+          "why": "Certo. Quando há parte protegida e parte pública, pode ser fornecida cópia com ocultação do conteúdo restrito, desde que a separação e fundamentação respeitem a norma aplicável."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-11-acesso-sigilo-e-documentos-com-dados-pessoais",
+      "discipline": "Arquivologia",
+      "topic_label": "Acesso, sigilo e documentos com dados pessoais",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A LAI estabelece acesso como regra geral.",
+            "why": "Certo. A LAI estabelece publicidade como diretriz geral, sujeita a restrições legais justificadas e proteção de informações pessoais. O acesso não depende de autorização discricionária livre."
+          },
+          {
+            "a": false,
+            "q": "Transparência ativa depende sempre de pedido do cidadão.",
+            "why": "Errado. Transparência ativa é divulgação espontânea pelo órgão, independentemente de pedido individual. Divulgação reativa a requerimento é transparência passiva."
+          },
+          {
+            "a": true,
+            "q": "Transparência passiva envolve responder a pedidos de acesso.",
+            "why": "Certo. Transparência passiva envolve recepção, análise e resposta a pedidos de acesso. O órgão deve observar prazos e fundamentos legais para eventual restrição."
+          },
+          {
+            "a": false,
+            "q": "Informação pessoal e informação classificada são categorias idênticas.",
+            "why": "Errado. Informação pessoal é protegida em razão da intimidade e de outras garantias; informação formalmente classificada por sigilo obedece outro regime de classificação e prazos. As categorias não são idênticas."
+          },
+          {
+            "a": true,
+            "q": "Acesso parcial pode ser adotado quando apenas trecho do documento está protegido.",
+            "why": "Certo. Quando há parte protegida e parte pública, pode ser fornecida cópia com ocultação do conteúdo restrito, desde que a separação e fundamentação respeitem a norma aplicável."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Acesso, sigilo e documentos com dados pessoais",
+        "material_slug": "pcac-2026-guia-arquivologia-11-acesso-sigilo-e-documentos-com-dados-pessoais"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Classificação arquivística identifica a função ou atividade relacionada ao documento.",
+          "why": "Certo. Classificação funcional relaciona documento à atividade de produção, como contratação, atendimento ou fiscalização. Não se limita a organizar documentos pelo nome."
+        },
+        {
+          "a": true,
+          "q": "Ordenação define a sequência interna dos documentos.",
+          "why": "Certo. Ordenação define sequência dos registros em uma classe, podendo usar critérios cronológicos, numéricos, alfabéticos ou outros pertinentes ao sistema."
+        },
+        {
+          "a": false,
+          "q": "O método numérico dispensa qualquer índice de recuperação.",
+          "why": "Errado. Arquivamento numérico frequentemente requer índice ou instrumento que associe número a nome, assunto ou processo para recuperação. Somente números podem dificultar busca do usuário."
+        },
+        {
+          "a": false,
+          "q": "Indexação substitui o plano de classificação.",
+          "why": "Errado. Indexação agrega pontos de acesso e termos de recuperação, mas não substitui o plano de classificação que preserva função, contexto e proveniência."
+        },
+        {
+          "a": true,
+          "q": "Um padrão uniforme de ordenação melhora a recuperação.",
+          "why": "Certo. Ordem padronizada e aplicada consistentemente permite localizar documentos com menor retrabalho. Exemplo: organizar processos pelo número único do protocolo."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-12-metodos-de-arquivamento-e-recuperacao",
+      "discipline": "Arquivologia",
+      "topic_label": "Métodos de arquivamento e recuperação",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Classificação arquivística identifica a função ou atividade relacionada ao documento.",
+            "why": "Certo. Classificação funcional relaciona documento à atividade de produção, como contratação, atendimento ou fiscalização. Não se limita a organizar documentos pelo nome."
+          },
+          {
+            "a": true,
+            "q": "Ordenação define a sequência interna dos documentos.",
+            "why": "Certo. Ordenação define sequência dos registros em uma classe, podendo usar critérios cronológicos, numéricos, alfabéticos ou outros pertinentes ao sistema."
+          },
+          {
+            "a": false,
+            "q": "O método numérico dispensa qualquer índice de recuperação.",
+            "why": "Errado. Arquivamento numérico frequentemente requer índice ou instrumento que associe número a nome, assunto ou processo para recuperação. Somente números podem dificultar busca do usuário."
+          },
+          {
+            "a": false,
+            "q": "Indexação substitui o plano de classificação.",
+            "why": "Errado. Indexação agrega pontos de acesso e termos de recuperação, mas não substitui o plano de classificação que preserva função, contexto e proveniência."
+          },
+          {
+            "a": true,
+            "q": "Um padrão uniforme de ordenação melhora a recuperação.",
+            "why": "Certo. Ordem padronizada e aplicada consistentemente permite localizar documentos com menor retrabalho. Exemplo: organizar processos pelo número único do protocolo."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Métodos de arquivamento e recuperação",
+        "material_slug": "pcac-2026-guia-arquivologia-12-metodos-de-arquivamento-e-recuperacao"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Conservação preventiva busca reduzir riscos de deterioração.",
+          "why": "Certo. Conservação preventiva controla riscos antes do dano, como temperatura, umidade, luz, poeira, pragas e manuseio. A prevenção reduz necessidade de intervenções posteriores."
+        },
+        {
+          "a": false,
+          "q": "Restauração e conservação preventiva são sinônimos.",
+          "why": "Errado. Restauração é intervenção técnica sobre documento já deteriorado; conservação preventiva procura evitar ou retardar danos. Não são a mesma atividade."
+        },
+        {
+          "a": false,
+          "q": "Documentos devem ficar diretamente no chão para facilitar acesso.",
+          "why": "Errado. Armazenar documentos no chão expõe a umidade, sujeira, pragas e alagamento. O correto é utilizar estantes, caixas e condições de guarda adequadas."
+        },
+        {
+          "a": false,
+          "q": "Suspeita de fungos deve ser tratada com limpeza improvisada.",
+          "why": "Errado. Fungos podem representar riscos a pessoas e acervo, e limpeza improvisada pode espalhar esporos ou danificar documentos. Isolamento e avaliação técnica são mais adequados."
+        },
+        {
+          "a": true,
+          "q": "Acondicionamento inadequado pode acelerar deterioração.",
+          "why": "Certo. Acondicionamento inadequado, como caixas ácidas, pressão excessiva e umidade, pode acelerar danos ao papel e outros suportes. Materiais e ambientes compatíveis ajudam a proteger."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-13-acondicionamento-e-conservacao-preventiva",
+      "discipline": "Arquivologia",
+      "topic_label": "Acondicionamento e conservação preventiva",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Conservação preventiva busca reduzir riscos de deterioração.",
+            "why": "Certo. Conservação preventiva controla riscos antes do dano, como temperatura, umidade, luz, poeira, pragas e manuseio. A prevenção reduz necessidade de intervenções posteriores."
+          },
+          {
+            "a": false,
+            "q": "Restauração e conservação preventiva são sinônimos.",
+            "why": "Errado. Restauração é intervenção técnica sobre documento já deteriorado; conservação preventiva procura evitar ou retardar danos. Não são a mesma atividade."
+          },
+          {
+            "a": false,
+            "q": "Documentos devem ficar diretamente no chão para facilitar acesso.",
+            "why": "Errado. Armazenar documentos no chão expõe a umidade, sujeira, pragas e alagamento. O correto é utilizar estantes, caixas e condições de guarda adequadas."
+          },
+          {
+            "a": false,
+            "q": "Suspeita de fungos deve ser tratada com limpeza improvisada.",
+            "why": "Errado. Fungos podem representar riscos a pessoas e acervo, e limpeza improvisada pode espalhar esporos ou danificar documentos. Isolamento e avaliação técnica são mais adequados."
+          },
+          {
+            "a": true,
+            "q": "Acondicionamento inadequado pode acelerar deterioração.",
+            "why": "Certo. Acondicionamento inadequado, como caixas ácidas, pressão excessiva e umidade, pode acelerar danos ao papel e outros suportes. Materiais e ambientes compatíveis ajudam a proteger."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Acondicionamento e conservação preventiva",
+        "material_slug": "pcac-2026-guia-arquivologia-13-acondicionamento-e-conservacao-preventiva"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Metadados podem registrar produtor, data, formato e nível de acesso.",
+          "why": "Certo. Metadados incluem produtor, identificador, data, formato, classe e acesso; auxiliam contexto, gestão, recuperação e preservação de documentos."
+        },
+        {
+          "a": true,
+          "q": "Indexação atribui termos que facilitam a recuperação.",
+          "why": "Certo. Indexação atribui palavras-chave ou descritores para facilitar localização por conteúdo e tema. Ela complementa, mas não substitui a classificação funcional."
+        },
+        {
+          "a": false,
+          "q": "Vocabulário controlado aumenta variações de sinônimos sem padronização.",
+          "why": "Errado. Vocabulário controlado reduz variações de sinônimos e termos ambíguos, padronizando descritores. Usar um único termo autorizado pode melhorar recuperação."
+        },
+        {
+          "a": false,
+          "q": "Metadados são apenas palavras-chave de assunto.",
+          "why": "Errado. Metadados abrangem mais que palavras-chave: descrevem criação, versões, custódia, acesso, integridade e características técnicas. 'Data de criação' é metadado, não palavra-chave temática."
+        },
+        {
+          "a": true,
+          "q": "Metadados devem ser mantidos ao longo do ciclo de vida.",
+          "why": "Certo. Metadados precisam acompanhar documentos em captura, tramitação, transferência e preservação. Perder origem ou histórico pode comprometer interpretação e autenticidade."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-14-metadados-e-indexacao-documental",
+      "discipline": "Arquivologia",
+      "topic_label": "Metadados e indexação documental",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Metadados podem registrar produtor, data, formato e nível de acesso.",
+            "why": "Certo. Metadados incluem produtor, identificador, data, formato, classe e acesso; auxiliam contexto, gestão, recuperação e preservação de documentos."
+          },
+          {
+            "a": true,
+            "q": "Indexação atribui termos que facilitam a recuperação.",
+            "why": "Certo. Indexação atribui palavras-chave ou descritores para facilitar localização por conteúdo e tema. Ela complementa, mas não substitui a classificação funcional."
+          },
+          {
+            "a": false,
+            "q": "Vocabulário controlado aumenta variações de sinônimos sem padronização.",
+            "why": "Errado. Vocabulário controlado reduz variações de sinônimos e termos ambíguos, padronizando descritores. Usar um único termo autorizado pode melhorar recuperação."
+          },
+          {
+            "a": false,
+            "q": "Metadados são apenas palavras-chave de assunto.",
+            "why": "Errado. Metadados abrangem mais que palavras-chave: descrevem criação, versões, custódia, acesso, integridade e características técnicas. 'Data de criação' é metadado, não palavra-chave temática."
+          },
+          {
+            "a": true,
+            "q": "Metadados devem ser mantidos ao longo do ciclo de vida.",
+            "why": "Certo. Metadados precisam acompanhar documentos em captura, tramitação, transferência e preservação. Perder origem ou histórico pode comprometer interpretação e autenticidade."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Metadados e indexação documental",
+        "material_slug": "pcac-2026-guia-arquivologia-14-metadados-e-indexacao-documental"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "Integridade protege o documento contra alterações não autorizadas.",
+          "why": "Certo. Integridade indica que conteúdo não sofreu alterações indevidas em relação à versão de referência. Controles incluem permissões, logs e comparações de hash."
+        },
+        {
+          "a": false,
+          "q": "Hash, sozinho, comprova a identidade de quem criou o arquivo.",
+          "why": "Errado. Hash demonstra igualdade ou diferença de conteúdo frente a digest confiável; não identifica necessariamente criador do arquivo. Autoria exige outras evidências."
+        },
+        {
+          "a": true,
+          "q": "Um documento autêntico pode conter informação incorreta.",
+          "why": "Certo. Documento pode ter origem autêntica e mesmo assim apresentar erro factual ou declaração falsa. Autenticidade não equivale à veracidade de cada informação registrada."
+        },
+        {
+          "a": false,
+          "q": "Sobrescrever silenciosamente uma versão mantém a rastreabilidade.",
+          "why": "Errado. Sobrescrever sem histórico apaga evidência de alterações e impede rastrear versões anteriores. Controle de versões e trilha de auditoria preservam sequência e responsáveis."
+        },
+        {
+          "a": true,
+          "q": "Assinatura digital pode apoiar autoria e integridade.",
+          "why": "Certo. Assinatura digital baseada em chave e certificado adequados pode apoiar verificação de autoria/identidade do signatário e integridade. A validade depende dos procedimentos e confiança na chave."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-15-autenticidade-integridade-e-versoes",
+      "discipline": "Arquivologia",
+      "topic_label": "Autenticidade, integridade e controle de versões",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "Integridade protege o documento contra alterações não autorizadas.",
+            "why": "Certo. Integridade indica que conteúdo não sofreu alterações indevidas em relação à versão de referência. Controles incluem permissões, logs e comparações de hash."
+          },
+          {
+            "a": false,
+            "q": "Hash, sozinho, comprova a identidade de quem criou o arquivo.",
+            "why": "Errado. Hash demonstra igualdade ou diferença de conteúdo frente a digest confiável; não identifica necessariamente criador do arquivo. Autoria exige outras evidências."
+          },
+          {
+            "a": true,
+            "q": "Um documento autêntico pode conter informação incorreta.",
+            "why": "Certo. Documento pode ter origem autêntica e mesmo assim apresentar erro factual ou declaração falsa. Autenticidade não equivale à veracidade de cada informação registrada."
+          },
+          {
+            "a": false,
+            "q": "Sobrescrever silenciosamente uma versão mantém a rastreabilidade.",
+            "why": "Errado. Sobrescrever sem histórico apaga evidência de alterações e impede rastrear versões anteriores. Controle de versões e trilha de auditoria preservam sequência e responsáveis."
+          },
+          {
+            "a": true,
+            "q": "Assinatura digital pode apoiar autoria e integridade.",
+            "why": "Certo. Assinatura digital baseada em chave e certificado adequados pode apoiar verificação de autoria/identidade do signatário e integridade. A validade depende dos procedimentos e confiança na chave."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Autenticidade, integridade e controle de versões",
+        "material_slug": "pcac-2026-guia-arquivologia-15-autenticidade-integridade-e-versoes"
+      }
+    },
+    {
+      "quiz": [
+        {
+          "a": true,
+          "q": "A LAI estabelece transparência como diretriz geral.",
+          "why": "Certo. A Lei de Acesso à Informação estabelece transparência como regra, sujeita a exceções legais fundamentadas. O interesse público orienta acesso sem eliminar proteção de dados pessoais."
+        },
+        {
+          "a": false,
+          "q": "A LGPD autoriza negar todo documento que contenha dado pessoal.",
+          "why": "Errado. A LGPD não impõe negar integralmente todo documento com dado pessoal. O órgão deve examinar finalidade, base legal, necessidade e formas de fornecer acesso parcial."
+        },
+        {
+          "a": false,
+          "q": "Informação pessoal e informação classificada por sigilo são categorias idênticas.",
+          "why": "Errado. Informação pessoal envolve proteção da pessoa; informação classificada decorre de requisitos formais de sigilo e pode ter prazo próprio. São regimes jurídicos distintos."
+        },
+        {
+          "a": true,
+          "q": "Pode ser possível fornecer documento com ocultação de trecho protegido.",
+          "why": "Certo. Caso um documento contenha trecho legalmente restrito, o acesso ao restante pode ocorrer com tarja ou outra ocultação adequada. A restrição parcial precisa ser justificada."
+        },
+        {
+          "a": true,
+          "q": "O tratamento de dados pelo poder público deve observar finalidade e necessidade.",
+          "why": "Certo. O poder público deve tratar dados pessoais para finalidades legítimas ligadas a atribuições públicas, observando necessidade, transparência e segurança, conforme LGPD."
+        }
+      ],
+      "slug": "pcac-2026-guia-arquivologia-16-gestao-da-informacao-e-sigilo-arquivistico",
+      "discipline": "Arquivologia",
+      "topic_label": "Gestão da informação e sigilo arquivístico",
+      "practice_review": {
+        "items": [
+          {
+            "a": true,
+            "q": "A LAI estabelece transparência como diretriz geral.",
+            "why": "Certo. A Lei de Acesso à Informação estabelece transparência como regra, sujeita a exceções legais fundamentadas. O interesse público orienta acesso sem eliminar proteção de dados pessoais."
+          },
+          {
+            "a": false,
+            "q": "A LGPD autoriza negar todo documento que contenha dado pessoal.",
+            "why": "Errado. A LGPD não impõe negar integralmente todo documento com dado pessoal. O órgão deve examinar finalidade, base legal, necessidade e formas de fornecer acesso parcial."
+          },
+          {
+            "a": false,
+            "q": "Informação pessoal e informação classificada por sigilo são categorias idênticas.",
+            "why": "Errado. Informação pessoal envolve proteção da pessoa; informação classificada decorre de requisitos formais de sigilo e pode ter prazo próprio. São regimes jurídicos distintos."
+          },
+          {
+            "a": true,
+            "q": "Pode ser possível fornecer documento com ocultação de trecho protegido.",
+            "why": "Certo. Caso um documento contenha trecho legalmente restrito, o acesso ao restante pode ocorrer com tarja ou outra ocultação adequada. A restrição parcial precisa ser justificada."
+          },
+          {
+            "a": true,
+            "q": "O tratamento de dados pelo poder público deve observar finalidade e necessidade.",
+            "why": "Certo. O poder público deve tratar dados pessoais para finalidades legítimas ligadas a atribuições públicas, observando necessidade, transparência e segurança, conforme LGPD."
+          }
+        ],
+        "method": "Revisão individual de 5 afirmações e justificativas arquivísticas, com diferenciação de conceitos e exemplos; não equivale à certificação normativa do treinador",
+        "status": "reviewed",
+        "subject": "Arquivologia",
+        "version": 1,
+        "checked_at": "2026-11-21T18:37:53Z",
+        "review_type": "didactic_manual",
+        "source_note": "Material didático autoral revisado e ampliado com fontes normativas oficiais. Alinhamento temático ao edital PCAC 2026; não constitui material oficial da banca.",
+        "topic_label": "Gestão da informação e sigilo arquivístico",
+        "material_slug": "pcac-2026-guia-arquivologia-16-gestao-da-informacao-e-sigilo-arquivistico"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+.performance-page .page-hero--lg {
+  min-height: 150px;
+}
+
+.performance-page > .flex.flex-wrap {
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .performance-page {
+    gap: 16px !important;
+  }
+
+  .performance-page .page-hero--lg {
+    min-height: 112px;
+    padding: 18px 16px;
+  }
+
+  .performance-page .page-hero__desc {
+    max-width: 42ch;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .performance-page > .flex.flex-wrap {
+    padding: 12px !important;
+    border-radius: 14px;
+  }
+
+  .performance-page > .flex.flex-wrap > a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .performance-page .performance-detail-tabs [role="tablist"] {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 4px;
+  }
+
+  .performance-page .performance-detail-tabs [role="tab"] {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .performance-page .performance-overview > section.grid {
+    gap: 8px;
+  }
+
+  .performance-page .performance-metric-card {
+    min-height: 104px;
+  }
+
+  .performance-page .performance-metric-card > * {
+    padding: 12px;
+  }
+}

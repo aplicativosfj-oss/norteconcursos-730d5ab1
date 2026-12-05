@@ -1,0 +1,238 @@
+/* Área do aluno: enquadramento das imagens, ícones e cores dos cards. Estrutura e dados não mudam. */
+
+/* Faixa de boas-vindas: a foto entra com fade, sem troca de imagem */
+.student-home.sh2 .sh2-hero__art {
+  object-position: 62% 20%;
+  animation: sh2-art-in 0.45s ease both;
+}
+@keyframes sh2-art-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Atalhos: foto enquadrada no rosto/assunto, ícone em selo colorido e faixa da cor do atalho */
+.student-home.sh2 .sh2-shortcuts a {
+  height: 6.25rem;
+  padding: 0.625rem 0.75rem;
+  border-color: color-mix(in srgb, var(--sh2-tone) 45%, transparent);
+  box-shadow: inset 0 -3px 0 var(--sh2-tone);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.student-home.sh2 .sh2-shortcuts a:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 -3px 0 var(--sh2-tone),
+    0 14px 26px -18px var(--sh2-tone);
+}
+.student-home.sh2 .sh2-shortcuts img {
+  object-position: center 26%;
+}
+.student-home.sh2 .sh2-shortcuts img[src*="careers-team"] {
+  object-position: 72% 24%;
+}
+.student-home.sh2 .sh2-shortcuts img[src*="pcpr-investigacao"] {
+  object-position: 58% 22%;
+}
+.student-home.sh2 .sh2-shortcuts img[src*="pcac-capa"] {
+  object-position: center 30%;
+}
+.student-home.sh2 .sh2-shortcuts a::after {
+  background: linear-gradient(
+    180deg,
+    oklch(0.15 0.03 265 / 0.05) 0%,
+    oklch(0.15 0.03 265 / 0.5) 42%,
+    color-mix(in srgb, var(--sh2-tone) 22%, oklch(0.13 0.03 265 / 0.96)) 100%
+  );
+}
+.student-home.sh2 .sh2-shortcuts strong {
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+.student-home.sh2 .sh2-shortcuts strong svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  padding: 0.3rem;
+  border-radius: 0.5rem;
+  color: oklch(0.16 0.03 265);
+  background: var(--sh2-tone);
+}
+.student-home.sh2 .sh2-shortcuts small {
+  padding-left: 2.05rem;
+  color: oklch(0.94 0.02 90);
+}
+
+/* Cards: borda superior na cor do card e cabeçalho com foto bem enquadrada */
+.student-home.sh2 .sh2-card[data-tone] {
+  border-top: 2px solid var(--sh2-tone);
+}
+.student-home.sh2 .sh2-card--photo .sh2-card__head::before {
+  background-position: center 28%;
+}
+.student-home.sh2 .sh2-card--photo .sh2-card__head::after {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sh2-tone) 38%, oklch(0.16 0.03 265)) 0%,
+    color-mix(in srgb, var(--sh2-tone) 12%, transparent) 55%,
+    transparent 80%
+  );
+}
+
+@media (max-width: 640px) {
+  .student-home.sh2 .sh2-shortcuts a {
+    height: 5.5rem;
+  }
+  .student-home.sh2 .sh2-shortcuts small {
+    padding-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .student-home.sh2 .sh2-hero__art {
+    animation: none;
+  }
+  .student-home.sh2 .sh2-shortcuts a {
+    transition: none;
+  }
+}
+
+/* ===== Reorganização da tela inicial: seções numeradas, distribuição em colunas e mais largura ===== */
+.student-home.sh2 {
+  gap: 1rem;
+}
+.student-home.sh2 .sh2-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.student-home.sh2 .sh2-label > b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  color: oklch(0.2 0.04 80);
+  background: linear-gradient(140deg, #fde68a, #f59e0b);
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+.student-home.sh2 .sh2-label .sh2-label__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--sh2-ink);
+}
+.student-home.sh2 .sh2-label p:not(.sh2-label__title) {
+  margin: 0.125rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--sh2-dim);
+}
+.student-home.sh2 .sh2-resources > .sh2-label {
+  margin-top: 0;
+}
+
+/* Indicadores: número maior e quatro colunas fixas quando há espaço */
+@media (min-width: 40.0625rem) {
+  .student-home.sh2 .sh2-kpis {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+  }
+  .student-home.sh2 .sh2-kpi {
+    padding: 0.75rem 1rem;
+    border-radius: 0.875rem;
+  }
+  .student-home.sh2 .sh2-kpi > svg {
+    box-sizing: content-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--sh2-tone) 16%, transparent);
+  }
+  .student-home.sh2 .sh2-kpi strong {
+    font-size: 1.5rem;
+  }
+}
+
+/* Quadro do dia: coluna do plano mais larga, revisão e leitura ao lado */
+@media (min-width: 1180px) {
+  .student-home.sh2 .sh2-board {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+}
+
+/* Ritmo e respostas: em largura total, para o gráfico respirar; lado a lado só em telas muito largas */
+.student-home.sh2 .sh2-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+@media (min-width: 1760px) {
+  .student-home.sh2 .sh2-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .student-home.sh2 .sh2-pair .student-home__rhythm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.student-home.sh2 .sh2-pair > .sh2-card {
+  margin: 0;
+}
+/* Só uma aba visível (Ritmo ou Acertos e erros): ela ocupa a linha inteira, sem coluna vazia ao lado */
+.student-home.sh2 .sh2-pair--single > .sh2-card:not([hidden]) {
+  grid-column: 1 / -1;
+}
+
+/* Editais e acervo em colunas, em vez de uma pilha estreita */
+@media (min-width: 1100px) {
+  .student-home.sh2 .sh2-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .student-home.sh2 .sh2-resources > :is(.sh2-label, :last-child) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Atalhos: oito atalhos em duas linhas de quatro */
+@media (min-width: 1024px) {
+  .student-home.sh2 .sh2-shortcuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .student-home.sh2 .sh2-label p:not(.sh2-label__title) {
+    display: none;
+  }
+}
+
+/* Cartão "Seu ritmo de estudo": compacto. Resumo mais baixo, gráfico baixo, rodapé enxuto. */
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .sh2-card__body { padding-block: 8px 10px; }
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .ncx-panel { gap: 6px; }
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .nv-summary { gap: 6px; }
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .nv-summary > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 12px; min-height: 0;
+}
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .nv-summary dd { margin: 0; font-size: 1.05rem; }
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .nv-figure { gap: 2px; }
+.student-home.sh2 .sh2-card--chart[data-tone="gold"] .ncx-footer { margin-top: 0; padding-top: 0; }
+
+/* Desempenho: as seções abaixo da dobra só são estilizadas/renderizadas quando se aproximam da tela.
+   Medido no painel: a troca claro/escuro caiu de ~80 ms para ~30 ms de recálculo de estilo.
+   O bloco "Ritmo e respostas" fica de fora porque o gráfico mede a própria altura. */
+@supports (content-visibility: auto) {
+  .student-home.sh2 > .sh2-kpis { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+  .student-home.sh2 > .ncx-tiles { content-visibility: auto; contain-intrinsic-size: auto 390px; }
+  .student-home.sh2 > .sh2-board { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .student-home.sh2 > .sh2-resources { content-visibility: auto; contain-intrinsic-size: auto 1100px; }
+}

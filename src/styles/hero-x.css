@@ -1,0 +1,482 @@
+/* Hero da home (desktop/tablet). Layout próprio: texto à esquerda sem cartão, o emblema do relógio
+   livre à direita, e uma faixa de vidro (dock) com acesso, banco de questões e desafio diário na base.
+   Tudo na primeira dobra, com margem em volta (nada encosta na borda). */
+.hx { display: none; }
+@keyframes hxLivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(57 217 138 / 45%); }
+  50% { box-shadow: 0 0 0 5px rgb(57 217 138 / 0%); }
+}
+@media (min-width: 761px) {
+  :root:is(.dark, :not(.dark)) .home.home #inicio.home-hero {
+    min-height: calc(100svh - 64px);
+    padding: 0;
+    display: flex;
+  }
+  /* Degradê só na coluna do texto; o relógio à direita fica descoberto. */
+  :root:is(.dark, :not(.dark)) .home.home #inicio.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    height: auto; /* regra antiga do ::after fixava ~44px de altura e virava uma faixa solta no topo */
+    width: auto;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(7 14 23 / 90%) 0, rgb(7 14 23 / 66%) 36%, transparent 60%),
+      linear-gradient(0deg, rgb(7 14 23 / 75%) 0, transparent 34%);
+  }
+  :root:not(.dark) .home.home #inicio.home-hero::after {
+    /* Tema claro: véu azul-acinzentado só sobre a coluna do texto; o emblema à direita fica com cor e contraste
+       (antes o branco chegava ao emblema e parecia fumaça). */
+    background:
+      linear-gradient(90deg, rgb(222 232 245 / 95%) 0, rgb(222 232 245 / 72%) 24%, transparent 42%),
+      linear-gradient(0deg, rgb(222 232 245 / 55%) 0, transparent 16%);
+  }
+  :root:not(.dark) .home.home #inicio.home-hero .home-hero__image {
+    filter: saturate(1.08) contrast(1.18) brightness(.94);
+  }
+  .home.home .hx { position: relative; z-index: 2; display: flex; width: 100%; }
+  .hx__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding-block: clamp(28px, 7vh, 72px) clamp(20px, 4vh, 36px);
+  }
+  .hx__copy { max-width: min(560px, 52%); display: flex; flex-direction: column; align-items: flex-start; }
+  .home.home .hx__copy h1 { margin: 14px 0 0; text-shadow: 0 2px 18px rgb(0 0 0 / 40%); }
+  :root:not(.dark) .home.home .hx__copy h1 { text-shadow: none; }
+  .home.home .hx__copy > p {
+    margin: 16px 0 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--home-muted);
+  }
+  .home.home .hx__copy .home-actions { margin-top: 24px; }
+  .hx__trust {
+    margin: 22px 0 0 !important;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 12px;
+    color: var(--home-muted);
+  }
+  .hx__trust li { display: inline-flex; align-items: center; gap: 7px; }
+  .home.home .hx__trust svg { width: 15px; height: 15px; color: var(--home-gold, #c9a867); flex: none; }
+
+  /* Dock */
+  .hx-dock {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1.25fr);
+    align-items: stretch;
+    gap: 1px;
+    border: 1px solid var(--home-line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--home-line);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 30%);
+  }
+  .hx-dock__cell {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px 20px;
+    color: var(--home-text);
+    text-decoration: none;
+    background: color-mix(in srgb, var(--home-surface) 62%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    transition: background-color .2s;
+  }
+  a.hx-dock__cell:hover { background: color-mix(in srgb, var(--home-surface) 78%, transparent); }
+  .hx-dock__cell:focus-visible { outline: 2px solid var(--home-gold, #c9a867); outline-offset: -2px; }
+  .hx-dock__cell--access > svg { width: 22px; height: 22px; color: var(--home-gold, #c9a867); flex: none; }
+  .hx-dock__cell--access div { display: grid; gap: 3px; min-width: 0; margin-right: auto; }
+  .hx-dock__cell--access strong { font-size: 13px; color: var(--home-gold, #c9a867); }
+  .hx-dock__cell--access span { font-size: 12px; color: var(--home-muted); line-height: 1.4; }
+  .hx-dock__cell--access a {
+    display: inline-flex; align-items: center; gap: 4px; flex: none;
+    padding: 6px 10px; border: 1px solid var(--home-line); border-radius: 8px;
+    font-size: 12px; font-weight: 600; color: var(--home-text); text-decoration: none;
+  }
+  .hx-dock__cell--access a svg { width: 13px; height: 13px; }
+  .hx-dock__cell--access a:hover { border-color: var(--home-gold, #c9a867); color: var(--home-gold, #c9a867); }
+
+  .hx-dock__cell--bank { flex-direction: column; align-items: stretch; gap: 10px; }
+  .hx-dock__bank-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hx-dock__updated {
+    font-size: 11px;
+    color: var(--home-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hx-dock__bank-stats { display: flex; gap: 26px; }
+  .hx-dock__stat { display: grid; gap: 2px; min-width: 0; }
+  .hx-dock__stat strong { font-size: 28px; line-height: 1.1; font-weight: 700; color: #7fb4ff; font-variant-numeric: tabular-nums; }
+  .hx-dock__stat span { font-size: 12px; color: var(--home-muted); }
+  .hx-dock__stat--muted strong { color: var(--home-gold, #c9a867); font-size: 22px; }
+
+  .hx-dock__cell--pulse { position: relative; gap: 11px; min-width: 0; }
+  .hx-dock__pulse-mark { width: 9px; height: 9px; border-radius: 50%; background: #29c795; box-shadow: 0 0 0 4px rgb(41 199 149 / 16%); flex: none; }
+  .hx-dock__pulse-mark i { display: block; width: 100%; height: 100%; border-radius: inherit; animation: hx-pulse 1.8s ease-out infinite; background: inherit; }
+  .hx-dock__pulse-copy { display: grid; gap: 4px; min-width: 0; flex: 1; }
+  .hx-dock__pulse-copy .hx-dock__live { color: #65d8b4; }
+  .hx-dock__pulse-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.3; }
+  .hx-dock__pulse-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--home-muted); }
+  .hx-dock__pulse-action { display: inline-flex; align-items: center; gap: 4px; flex: none; color: var(--home-gold, #c9a867); font-size: 12px; font-weight: 700; text-decoration: none; }
+  .hx-dock__pulse-action svg { width: 13px; height: 13px; }
+  .hx-dock__pulse-dots { position: absolute; right: 12px; bottom: 7px; display: flex; gap: 4px; }
+  .hx-dock__pulse-dots button { width: 5px; height: 5px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--home-muted) 55%, transparent); cursor: pointer; }
+  .hx-dock__pulse-dots button[aria-pressed="true"] { background: var(--home-gold, #c9a867); }
+  @keyframes hx-pulse { 0%, 100% { transform: scale(.7); opacity: .45; } 45% { transform: scale(1.7); opacity: 0; } }
+
+  .hx-dock__cell--daily { justify-content: space-between; }
+  .hx-dock__cell--daily > div { display: grid; gap: 4px; min-width: 0; }
+  .hx-dock__live {
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 700 10px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--home-gold, #c9a867);
+  }
+  .hx-dock__live i { width: 7px; height: 7px; border-radius: 50%; background: #ff5a45; box-shadow: 0 0 0 3px rgb(255 90 69 / 25%); }
+  /* Depois de .hx-dock__live para vencer no empate de especificidade (mesma contagem de seletores). */
+  .hx-dock__live--bank { color: #39d98a; }
+  .hx-dock__live--bank i {
+    background: #39d98a;
+    box-shadow: 0 0 0 3px rgb(57 217 138 / 25%);
+    animation: hxLivePulse 2.4s ease-in-out infinite;
+  }
+  .hx-dock__cell--daily strong { font-size: 15px; line-height: 1.3; }
+  .hx-dock__cell--daily small { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--home-muted); }
+  .hx-dock__cell--daily small svg { width: 12px; height: 12px; }
+  .hx-dock__cta {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    padding: 10px 14px; border-radius: 10px; white-space: nowrap;
+    background: var(--home-gold, #c9a867); color: #1b1407; font-size: 13px; font-weight: 700;
+  }
+  .hx-dock__cta svg { width: 15px; height: 15px; }
+}
+/* Tablet: o texto ocupa mais largura e o dock empilha em 2 colunas. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .hx__copy { max-width: 62%; }
+  .hx-dock { grid-template-columns: 1fr 1fr; }
+  .hx-dock__cell--access { grid-column: 1 / -1; }
+  .hx-dock__cell--pulse { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hx-dock__cell { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-dock__live i, .hx-stats__live { animation: none; }
+}
+
+/* Botão "Entrar" do cabeçalho (web): discreto, sem o tamanho de alvo de toque. */
+@media (min-width: 1024px) and (pointer: fine) {
+  :root:is(.dark, :not(.dark)) .home.home .home-header .home-header__register {
+    min-height: 36px;
+    padding: 6px 16px;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 8px;
+    box-shadow: none;
+  }
+  :root:is(.dark, :not(.dark)) .home.home .home-header .home-header__register svg { width: 15px; height: 15px; }
+}
+
+/* Faixa "02 · Seu foco começa no Acre": banner próprio (faixa-tatica.webp, 6:1 — a proporção da faixa, então
+   não é cortado nem distorcido) e o texto num painel de vidro (glassmorphism) sobre a arte. */
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  padding: 16px 18px;
+  background: #0d1116 url("/media/hero/faixa-tatica.webp") right center / cover no-repeat;
+}
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading::before,
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading::after { content: none; }
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading {
+  width: fit-content;
+  max-width: min(580px, 100%);
+  padding: 14px 20px 16px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 14%), transparent 55%),
+    rgb(13 17 22 / 42%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%), 0 10px 28px rgb(0 0 0 / 28%);
+  color: #f4f7fa;
+}
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading :is(h2, p) { color: #f4f7fa; }
+:root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading p { color: #c3ced9; }
+@media (max-width: 760px) {
+  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading { padding: 12px; background-position: 80% center; }
+  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading { max-width: 100%; padding: 12px 14px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:is(.dark, :not(.dark)) .home.home .home-operations__heading .home-heading { background: #141a22; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.hx-stats { display: none; }
+
+/* Versão celular da pílula: dentro do hero mobile, largura total, compacta. */
+@media (max-width: 767px) {
+  .hx-stats.hx-stats--mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 12px;
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 14%), transparent 60%),
+      rgb(255 255 255 / 7%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%);
+    color: #c3ced9;
+    font-size: 11.5px;
+    text-decoration: none;
+  }
+  .hx-stats--mobile strong { color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .hx-stats--mobile strong:last-of-type { color: #dfb45b; }
+  .hx-stats--mobile i { width: 1px; height: 14px; background: rgb(255 255 255 / 22%); }
+  .hx-stats--mobile svg { width: 14px; height: 14px; color: #dfb45b; flex: none; }
+  .hx-stats__live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: #39d98a;
+    box-shadow: 0 0 0 2px rgb(57 217 138 / 30%);
+    animation: hxLivePulse 2.4s ease-in-out infinite;
+  }
+}
+
+/* O bloco do hero cobre a largura toda; deixa o brasão (efeitos de hover, toque e luz) receber o ponteiro
+   e só o texto, os botões e o dock capturam cliques. */
+@media (min-width: 761px) {
+  .home.home .hx { pointer-events: none; }
+  .home.home .hx :is(.hx__copy > *, .hx-dock) { pointer-events: auto; }
+  .home.home #inicio .hero-badge { z-index: 3; pointer-events: auto; }
+}
+
+/* Dock no tema claro: três faixas com cor própria (dourado, azul, marinho) em vez do cinza-azulado chapado. */
+@media (min-width: 768px) {
+  :root:not(.dark) .home.home .hx-dock {
+    border-color: #b9c6d8;
+    background: #b9c6d8;
+    box-shadow: 0 16px 36px -14px rgb(18 35 58 / 38%);
+  }
+  :root:not(.dark) .home.home .hx-dock__cell--access { background: linear-gradient(135deg, #fff3d4, #fbe4a6); }
+  :root:not(.dark) .home.home .hx-dock__cell--access strong { color: #8a5608; }
+  :root:not(.dark) .home.home .hx-dock__cell--access > svg { color: #b8791a; }
+  :root:not(.dark) .home.home .hx-dock__cell--access span { color: #5a4415; }
+  :root:not(.dark) .home.home .hx-dock__cell--access a { background: #fff; border-color: #d9b45e; color: #7a4a05; }
+  :root:not(.dark) .home.home .hx-dock__cell--bank { background: linear-gradient(135deg, #eaf2ff, #d4e4fb); }
+  :root:not(.dark) .home.home .hx-dock__stat strong { color: #1d5fbf; }
+  :root:not(.dark) .home.home .hx-dock__stat--muted strong { color: #a86a0c; }
+  :root:not(.dark) .home.home .hx-dock__stat span { color: #3b4a5c; }
+  :root:not(.dark) .home.home .hx-dock__updated { color: #3b4a5c; }
+  :root:not(.dark) .home.home .hx-dock__cell--daily { background: linear-gradient(135deg, #12263f, #1d4272); color: #fff; }
+  :root:not(.dark) .home.home .hx-dock__cell--daily strong { color: #fff; }
+  :root:not(.dark) .home.home .hx-dock__cell--daily small { color: #c5d4ea; }
+  :root:not(.dark) .home.home .hx-dock__live { color: #f2c76a; }
+  :root:not(.dark) .home.home .hx-dock__live--bank { color: #15824f; }
+  a.hx-dock__cell--daily:hover { filter: brightness(1.08); }
+}
+
+/* Tema claro: as demais faixas da homepage ganham a mesma paleta do dock (dourado, azul, marinho)
+   em vez do cinza-azulado chapado. Só fundos e bordas; textos seguem os tokens do tema. */
+:root:not(.dark) .home.home :is(.home-plans__signal, .home-testing) {
+  background: linear-gradient(135deg, #fff3d4, #fbe4a6);
+  border-color: #d9b45e;
+  box-shadow: 0 10px 26px -14px rgb(138 86 8 / 45%);
+}
+:root:not(.dark) .home.home .home-plans__notice {
+  background: linear-gradient(135deg, #eaf2ff, #d4e4fb);
+  border-color: #9db8de;
+}
+:root:not(.dark) .home.home .home-faq {
+  background: linear-gradient(160deg, #eef4ff, #dbe7f8);
+  border-color: #aebfd8;
+  box-shadow: 0 14px 30px -18px rgb(18 35 58 / 40%);
+}
+:root:not(.dark) .home.home .home-plan {
+  background: linear-gradient(180deg, #ffffff, #eef3fa);
+  border-color: #b9c6d8;
+  box-shadow: 0 12px 28px -16px rgb(18 35 58 / 35%);
+}
+:root:not(.dark) .home.home .home-operations__heading { border-color: #b9c6d8; }
+
+/* Norte Pulse: compact controls with accessible hit targets and consistent contrast. */
+@media (min-width: 761px) {
+  .hx-dock__cell--pulse { align-items: flex-start; padding-block: 15px; }
+  .hx-dock__pulse-mark { margin-top: 5px; }
+  .hx-dock__pulse-copy .hx-dock__live { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; line-height: 1.4; }
+  .hx-dock__pulse-copy .hx-dock__live svg { width: 12px; height: 12px; flex: none; }
+  .hx-dock__pulse-copy strong { white-space: normal; font-size: 14px; }
+  .hx-dock__pulse-copy small { white-space: normal; line-height: 1.45; }
+  .hx-dock__pulse-controls { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+  .hx-dock__pulse-controls button {
+    display: grid; place-items: center; width: 27px; height: 27px;
+    padding: 0; border: 1px solid var(--home-line); border-radius: 7px;
+    background: color-mix(in srgb, var(--home-surface) 80%, transparent);
+    color: var(--home-text); cursor: pointer;
+  }
+  .hx-dock__pulse-controls button:hover { border-color: var(--home-gold, #c9a867); }
+  .hx-dock__pulse-controls button:focus-visible, .hx-dock__pulse-action:focus-visible {
+    outline: 2px solid var(--home-gold, #c9a867); outline-offset: 2px;
+  }
+  .hx-dock__pulse-controls button svg { width: 14px; height: 14px; }
+  .hx-dock__pulse-count { font: 600 10px/1.4 var(--font-mono); color: var(--home-muted); min-width: 27px; text-align: center; }
+  .hx-dock__pulse-action { align-self: center; white-space: nowrap; }
+  .hx-dock__pulse-dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-dock__pulse-mark i { animation: none; }
+}
+
+/* Homepage dock refresh — restrained, stable and contained within the hero. */
+@media (min-width: 761px) {
+  .home.home .hx__inner { min-width: 0; width: 100%; box-sizing: border-box; }
+  .home.home .hx-dock {
+    box-sizing: border-box;
+    width: min(100%, 1180px);
+    max-width: 100%;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.15fr);
+    gap: 0;
+    min-height: 112px;
+    border: 1px solid rgb(151 171 194 / 22%);
+    border-radius: 14px;
+    background: rgb(12 19 27 / 92%);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+    overflow: hidden;
+  }
+  .home.home .hx-dock__cell {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 112px;
+    padding: 14px 16px;
+    gap: 10px;
+    background: transparent;
+    border-right: 1px solid rgb(151 171 194 / 14%);
+    color: #e8edf2;
+  }
+  .home.home .hx-dock__cell:last-child { border-right: none; }
+  .home.home a.hx-dock__cell:hover { background: rgb(255 255 255 / 5%); }
+  .home.home .hx-dock__cell--access > svg { width: 18px; height: 18px; }
+  .home.home .hx-dock__cell--access strong { font-size: 12px; line-height: 1.4; color: #dfc38d; }
+  .home.home .hx-dock__cell--access span { font-size: 11px; }
+  .home.home .hx-dock__cell--access a { padding: 6px 8px; font-size: 11px; }
+  .home.home .hx-dock__cell--bank { justify-content: space-around; gap: 14px; }
+  .home.home .hx-dock__stat strong { font-size: clamp(21px, 2vw, 26px); color: #a9c8ef; }
+  .home.home .hx-dock__stat--muted strong { font-size: clamp(18px, 1.8vw, 23px); color: #dcc18a; }
+  .home.home .hx-dock__stat span { font-size: 10px; line-height: 1.4; }
+  .home.home .hx-dock__cell--pulse { position: relative; align-items: center; overflow: hidden; }
+  .home.home .hx-dock__pulse-mark { width: 7px; height: 7px; align-self: flex-start; margin-top: 8px; }
+  .home.home .hx-dock__pulse-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 82px;
+    max-height: 82px;
+    gap: 4px;
+    overflow: hidden;
+  }
+  .home.home .hx-dock__pulse-copy .hx-dock__live { color: #87cdb6; font-size: 9px; letter-spacing: .08em; line-height: 1.2; }
+  .home.home .hx-dock__pulse-copy strong {
+    font-size: 12px;
+    line-height: 1.3;
+    min-height: 16px;
+    max-height: 32px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+  .home.home .hx-dock__pulse-copy small {
+    font-size: 10px;
+    line-height: 1.25;
+    min-height: 13px;
+    max-height: 25px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+  .home.home .hx-dock__pulse-controls {
+    height: 18px;
+    margin-top: 1px;
+    gap: 4px;
+    flex: 0 0 18px;
+  }
+  .home.home .hx-dock__pulse-controls button { width: 20px; height: 20px; border-radius: 5px; }
+  .home.home .hx-dock__pulse-controls button svg { width: 12px; height: 12px; }
+  .home.home .hx-dock__pulse-action { font-size: 10px; align-self: center; }
+  .home.home .hx-dock__cell--daily { gap: 10px; }
+  .home.home .hx-dock__cell--daily strong { font-size: 12px; line-height: 1.35; }
+  .home.home .hx-dock__cell--daily small { font-size: 10px; }
+  .home.home .hx-dock__cta { padding: 9px 11px; border-radius: 8px; font-size: 11px; background: #d5b77b; }
+  :root:not(.dark) .home.home .hx-dock__cell { background: transparent; color: #e8edf2; }
+  :root:not(.dark) .home.home .hx-dock__cell--access strong { color: #dfc38d; }
+  :root:not(.dark) .home.home .hx-dock__cell--access span,
+  :root:not(.dark) .home.home .hx-dock__stat span,
+  :root:not(.dark) .home.home .hx-dock__pulse-copy small,
+  :root:not(.dark) .home.home .hx-dock__cell--daily small { color: #bac4ce; }
+  :root:not(.dark) .home.home .hx-dock__stat strong { color: #a9c8ef; }
+  :root:not(.dark) .home.home .hx-dock__stat--muted strong { color: #dcc18a; }
+  :root:not(.dark) .home.home .hx-dock__cell--bank,
+  :root:not(.dark) .home.home .hx-dock__cell--pulse,
+  :root:not(.dark) .home.home .hx-dock__cell--daily,
+  :root:not(.dark) .home.home .hx-dock__cell--access { background: transparent; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  .home.home .hx-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home.home .hx-dock__cell { min-height: 100px; border-bottom: 1px solid rgb(151 171 194 / 14%); }
+  .home.home .hx-dock__cell--access,
+  .home.home .hx-dock__cell--pulse { grid-column: auto; }
+  .home.home .hx-dock__cell:nth-child(2n) { border-right: none; }
+  .home.home .hx-dock__cell:nth-last-child(-n+2) { border-bottom: none; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .home.home .hx-dock { grid-template-columns: minmax(0, 1fr); }
+  .home.home .hx-dock__cell { min-height: 78px; border-right: none; border-bottom: 1px solid rgb(151 171 194 / 14%); }
+  .home.home .hx-dock__cell:nth-last-child(-n+2) { border-bottom: 1px solid rgb(151 171 194 / 14%); }
+  .home.home .hx-dock__cell:last-child { border-bottom: none; }
+}
+
+/* Radar de concurso: texto completo e bloco de altura natural, sem carrossel. */
+@media (min-width: 761px) {
+.home.home .hx-dock { grid-template-columns: minmax(0,.85fr) minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.2fr); }
+.home.home .hx-dock__cell--radar { align-items:center; overflow:visible; gap:12px; }
+.home.home .hx-dock__radar-icon { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:9px; background:#183d37; color:#a7dec9; }
+.home.home .hx-dock__radar-icon svg { width:17px; height:17px; }
+.home.home .hx-dock__radar-copy { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.home.home .hx-dock__radar-copy .hx-dock__live { font-size:9px; color:#a7dec9; line-height:1.5; }
+.home.home .hx-dock__radar-copy strong { display:block; font-size:13px; line-height:1.4; color:#f0f3f5; white-space:normal; overflow:visible; max-height:none; }
+.home.home .hx-dock__radar-copy small { display:block; color:#bfced8; font-size:11px; line-height:1.45; white-space:normal; overflow:visible; max-height:none; }
+.home.home .hx-dock__radar-source { display:inline-flex; gap:5px; align-items:center; align-self:flex-start; margin-top:3px; color:#d8c18f; font-size:11px; text-decoration:none; }
+.home.home .hx-dock__radar-source svg { width:12px; height:12px; }
+.home.home .hx-dock__radar-source:hover { text-decoration:underline; }
+:root:not(.dark) .home.home .hx-dock__radar-copy strong { color:#f0f3f5; }
+:root:not(.dark) .home.home .hx-dock__radar-copy small { color:#bfced8; }
+}
+@media (min-width:761px) and (max-width:1120px) { .home.home .hx-dock { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:761px) and (max-width:860px) { .home.home .hx-dock { grid-template-columns:1fr; } }

@@ -1,0 +1,454 @@
+/* Área do aluno — paleta única e profissional para todas as telas internas.
+   Superfícies petróleo/navy no escuro (mesmo tom já aprovado em toda a plataforma),
+   branco no claro, dourado como destaque, contraste AA. Carregado por último;
+   redefine as famílias de tokens antigas. */
+.app-shell[data-area="student"]:not(#_):not(#_),
+.app-shell[data-area="student"]:not(#_):not(#_) * {
+  --sp-canvas: #f3f5f9;
+  --sp-surface: #ffffff;
+  --sp-soft: #f5f7fb;
+  --sp-line: #d5dbe5;
+  --sp-ink: #0f1b2d;
+  --sp-muted: #4a5568;
+  --sp-gold: #7a5606;
+  --sp-gold-bg: #e3b14b;
+  --sp-gold-soft: #fbf2dc;
+
+  --background: var(--sp-canvas) !important;
+  --foreground: var(--sp-ink) !important;
+  --card: var(--sp-surface) !important;
+  --card-foreground: var(--sp-ink) !important;
+  --popover: var(--sp-surface) !important;
+  --popover-foreground: var(--sp-ink) !important;
+  --muted: var(--sp-soft) !important;
+  --muted-foreground: var(--sp-muted) !important;
+  --secondary: var(--sp-soft) !important;
+  --border: var(--sp-line) !important;
+  --hub-line: var(--sp-line) !important;
+  --accent: var(--sp-gold-soft) !important;
+  --color-background: var(--sp-canvas) !important;
+  --color-foreground: var(--sp-ink) !important;
+  --color-card: var(--sp-surface) !important;
+  --color-card-foreground: var(--sp-ink) !important;
+  --color-popover: var(--sp-surface) !important;
+  --color-popover-foreground: var(--sp-ink) !important;
+  --color-muted: var(--sp-soft) !important;
+  --color-muted-foreground: var(--sp-muted) !important;
+  --color-secondary: var(--sp-soft) !important;
+  --color-border: var(--sp-line) !important;
+  --color-accent: var(--sp-gold-soft) !important;
+
+  --saas-bg: var(--sp-canvas) !important;
+  --saas-panel: var(--sp-surface) !important;
+  --saas-panel-soft: var(--sp-soft) !important;
+  --saas-line: var(--sp-line) !important;
+  --saas-ink: var(--sp-ink) !important;
+  --saas-muted: var(--sp-muted) !important;
+  --home-surface: var(--sp-surface) !important;
+  --home-surface-2: var(--sp-soft) !important;
+  --home-line: var(--sp-line) !important;
+  --home-ink: var(--sp-ink) !important;
+  --home-muted: var(--sp-muted) !important;
+  --nc-student-canvas: var(--sp-canvas) !important;
+  --nc-student-surface: var(--sp-surface) !important;
+  --nc-student-surface-soft: var(--sp-soft) !important;
+  --nc-student-line: var(--sp-line) !important;
+  --nc-student-ink: var(--sp-ink) !important;
+  --nc-student-muted: var(--sp-muted) !important;
+  --student-canvas: var(--sp-canvas) !important;
+  --student-surface: var(--sp-surface) !important;
+  --student-surface-soft: var(--sp-soft) !important;
+  --student-surface-raised: var(--sp-soft) !important;
+  --student-canvas-raised: var(--sp-surface) !important;
+  --student-line: var(--sp-line) !important;
+  --student-border: var(--sp-line) !important;
+  --student-ink: var(--sp-ink) !important;
+  --student-muted: var(--sp-muted) !important;
+  --student-subtle: var(--sp-muted) !important;
+  --student-accent-text: var(--sp-gold) !important;
+  --nc-color-canvas: var(--sp-canvas) !important;
+  --nc-color-surface: var(--sp-surface) !important;
+  --nc-color-surface-muted: var(--sp-soft) !important;
+  --nc-color-surface-raised: var(--sp-surface) !important;
+  --nc-color-border: var(--sp-line) !important;
+  --nc-color-text: var(--sp-ink) !important;
+  --nc-color-text-muted: var(--sp-muted) !important;
+  --nc-card-bg: var(--sp-surface) !important;
+  --nc-card-border: var(--sp-line) !important;
+  --nc-panel-bg: var(--sp-soft) !important;
+  --taste-app-ground: var(--sp-canvas) !important;
+  --taste-app-surface: var(--sp-surface) !important;
+  --taste-app-border: var(--sp-line) !important;
+  --taste-app-text: var(--sp-ink) !important;
+  --taste-app-muted: var(--sp-muted) !important;
+  --app-navigation-background: var(--sp-surface) !important;
+}
+.dark .app-shell[data-area="student"]:not(#_):not(#_),
+.dark .app-shell[data-area="student"]:not(#_):not(#_) * {
+  --sp-canvas: #0c161c;
+  --sp-surface: #112028;
+  --sp-soft: #152934;
+  --sp-line: #1f3b4b;
+  /* Texto quase branco puro sobre fundo bem escuro passa de 14:1 de contraste — acima do
+     necessário e cansa a vista (brilho/halo). Um branco levemente acinzentado mantém a
+     leitura confortável e ainda folgado da faixa mínima AA (4,5:1). */
+  --sp-ink: #c9d1da;
+  --sp-muted: #a7b0bd;
+  --sp-gold: #e3b14b;
+  --sp-gold-soft: #2e2817;
+
+  /* No escuro, mantém o tom petróleo/navy já aprovado (mesma luminosidade, hue ~202°). */
+  --nc-student-petrol-950: #0c161c !important;
+  --nc-student-petrol-900: #112028 !important;
+  --nc-student-petrol-800: #152934 !important;
+  --nc-student-petrol-700: #1f3b4b !important;
+  --nc-shell-petrol-950: #0c161c !important;
+  --nc-shell-petrol-900: #112028 !important;
+  --nc-shell-petrol-800: #152934 !important;
+  --nc-student-cyan-soft: #152934 !important;
+  --ink: #0c161c !important;
+  --ink-deep: #0a1318 !important;
+  --ink-raised: #112028 !important;
+}
+
+.app-shell[data-area="student"]:not(#_):not(#_),
+.app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content {
+  background: var(--sp-canvas) !important;
+  color: var(--sp-ink);
+}
+
+/* :not(#_) apenas eleva a especificidade acima das folhas antigas. */
+
+/* ---------- Navegação superior: itens limpos, sem caixas sobrepostas ---------- */
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation {
+  background: var(--sp-surface) !important;
+  border-bottom: 1px solid var(--sp-line) !important;
+  box-shadow: none !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__links {
+  gap: 2px !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--sp-ink) !important;
+  white-space: nowrap;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__trigger:is(:hover, [aria-expanded="true"], [aria-current="page"]) {
+  background: var(--sp-soft) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__label {
+  color: inherit !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__icon-wrap {
+  border-color: transparent !important;
+  background: var(--sp-gold-soft) !important;
+  color: var(--sp-gold) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__icon-wrap svg {
+  color: var(--sp-gold) !important;
+}
+
+/* ---------- Painel: cartões uniformes, sem caixa dentro de caixa ---------- */
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(
+    .student-home__card,
+    .student-desk__panel,
+    .student-desk__next,
+    .platform-question-counts,
+    .pcpr-spot,
+    .student-hub__results,
+    .student-hub__planning-link,
+    .student-home__data-note
+  ) {
+  border: 1px solid var(--sp-line) !important;
+  border-radius: 12px !important;
+  background: var(--sp-surface) !important;
+  box-shadow: 0 1px 2px rgb(16 21 28 / 0.05) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-desk__next {
+  border-left: 1px solid var(--sp-gold-bg) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__empty {
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__empty h3 {
+  font-size: 15px !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(.student-home__metric, .student-hub__shortcuts > a, .platform-question-counts__grid > a) {
+  border: 1px solid var(--sp-line) !important;
+  background: var(--sp-soft) !important;
+  box-shadow: none !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(.student-home__metric, .student-hub__shortcuts > a):hover {
+  border-color: var(--sp-gold-bg) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__section-section,
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__metrics {
+  background: transparent !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__text-link {
+  color: var(--sp-gold) !important;
+}
+
+/* Faixa de boas-vindas: uma moldura só. */
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead {
+  border: 1px solid rgb(227 177 75 / 0.35) !important;
+  border-radius: 14px !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead::before,
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__masthead::after {
+  display: none !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__hero-copy {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__hero-copy a {
+  white-space: nowrap;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-hub__exam-spotlight {
+  border: 1px solid rgb(255 255 255 / 0.16) !important;
+  border-radius: 12px !important;
+  background: rgb(13 16 21 / 0.62) !important;
+}
+
+/* Ritmo da semana: mesmos tons neutros do restante do painel. */
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(.student-home__rhythm-metric, .student-home__rhythm-chart, .student-home__rhythm-insights) {
+  border: 1px solid var(--sp-line) !important;
+  background: var(--sp-soft) !important;
+  box-shadow: none !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-home__empty a[class*="inline-flex"] {
+  border: 1px solid var(--sp-line) !important;
+  background: var(--sp-soft) !important;
+  color: var(--sp-ink) !important;
+}
+
+/* Faixas de identificação das áreas internas no escuro: mesmo petróleo/navy do resto do painel. */
+.dark
+  .app-shell[data-area="student"]:not(#_):not(#_)
+  .workspace-banner:not(.student-hub__masthead) {
+  border-color: var(--sp-line) !important;
+  background: linear-gradient(120deg, #112028, #152934) !important;
+}
+
+/* ---------- Tipografia: um só tipo de letra nos títulos das telas internas ---------- */
+.app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content :is(h1, h2, h3, h4) {
+  font-family: inherit !important;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Treinador: painel de configuração centralizado, barra sem quebra ---------- */
+.app-shell[data-area="student"]:not(#_):not(#_) #dashboard-content .trainer-setup {
+  margin-inline: auto !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__links {
+  flex-wrap: nowrap !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(
+    .trainer-setup-top-context__hint,
+    .trainer-setup-top-context__subtitle,
+    .trainer-setup-top-context__separator
+  ) {
+  display: none !important;
+}
+
+/* Código técnico da questão: discreto, sem competir com o enunciado. */
+.app-shell[data-area="student"]:not(#_):not(#_) [data-question-code] {
+  border-color: transparent !important;
+  background: transparent !important;
+  padding-inline: 0 !important;
+  color: var(--sp-muted) !important;
+  font-size: 11px !important;
+  opacity: 0.85;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  #dashboard-content
+  .trainer-setup
+  > .trainer-setup__unified {
+  margin-inline: auto !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .app-content__inner > :has(> .trainer-setup) {
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+/* ================= Barra de menus: botões maiores, mesma altura da barra ================= */
+@media (min-width: 768px) {
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation {
+    gap: clamp(12px, 1.4vw, 24px) !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__links {
+    gap: 4px !important;
+    justify-content: flex-start !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 44px !important;
+    padding: 0 9px !important;
+    gap: 7px !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    font-size: clamp(13px, 0.98vw, 15px) !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__label {
+    overflow: visible !important;
+    max-width: none !important;
+    text-overflow: clip !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__icon-wrap {
+    width: 30px !important;
+    height: 30px !important;
+    flex: none !important;
+    border-radius: 9px !important;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__icon-wrap svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+}
+/* Interação: passar o mouse, pressionar, item atual e foco de teclado. */
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:hover {
+  border-color: var(--sp-line) !important;
+  background: var(--sp-soft) !important;
+  color: var(--sp-ink) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__trigger:hover
+  .student-top-navigation__icon-wrap {
+  background: var(--sp-gold-bg) !important;
+  color: #1a1405 !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__trigger:hover
+  .student-top-navigation__icon-wrap
+  svg {
+  color: #1a1405 !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger:active {
+  background: var(--sp-gold-soft) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__trigger:is(
+    [data-active="true"],
+    [aria-current="page"],
+    [aria-expanded="true"],
+    [data-state="open"]
+  ) {
+  border-color: color-mix(in srgb, var(--sp-gold-bg) 55%, transparent) !important;
+  background: var(--sp-gold-soft) !important;
+  color: var(--sp-gold) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  :is(
+    .student-top-navigation__trigger,
+    .app-top-btn,
+    .student-top-navigation__brand
+  ):focus-visible {
+  outline: 2px solid var(--sp-gold-bg) !important;
+  outline-offset: 2px !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .app-top-btn {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .app-top-btn:hover {
+  border-color: var(--sp-gold-bg) !important;
+  background: var(--sp-gold-soft) !important;
+  color: var(--sp-gold) !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__menu
+  [role="menuitem"]:is(:hover, [data-highlighted]) {
+  background: var(--sp-gold-soft) !important;
+  color: var(--sp-ink) !important;
+}
+
+/* Marca: emblema oficial no lugar do "N"; sem turquesa. */
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__brand {
+  gap: 10px !important;
+  color: var(--sp-ink) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.14em !important;
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__brand-emblem {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.35));
+  transition: transform 180ms ease;
+}
+.app-shell[data-area="student"]:not(#_):not(#_)
+  .student-top-navigation__brand:hover
+  .student-top-navigation__brand-emblem {
+  transform: scale(1.06);
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__brand strong {
+  color: var(--sp-gold) !important;
+}
+
+/* Turquesa fora da área do aluno: os antigos tons ciano viram dourado. */
+.app-shell[data-area="student"]:not(#_):not(#_),
+.app-shell[data-area="student"]:not(#_):not(#_) * {
+  --nc-student-cyan: var(--sp-gold) !important;
+  --nc-shell-cyan: var(--sp-gold) !important;
+  --nc-shell-cyan-soft: var(--sp-gold-soft) !important;
+  --saas-cyan: var(--sp-gold) !important;
+  --home-cyan: var(--sp-gold) !important;
+  --student-teal: var(--sp-gold) !important;
+  --d-teal: var(--sp-gold) !important;
+  --rhythm-accent-soft: var(--sp-gold) !important;
+  --chart-2: var(--sp-gold) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell[data-area="student"]:not(#_):not(#_)
+    :is(
+      .student-top-navigation__trigger,
+      .student-top-navigation__icon-wrap,
+      .app-top-btn,
+      .student-top-navigation__brand-emblem
+    ) {
+    transition: none !important;
+  }
+}
+
+/* Entre 768 e 1500px o nome ao lado do emblema dá lugar aos itens do menu. */
+@media (min-width: 768px) and (max-width: 1500px) {
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__brand-word {
+    display: none !important;
+  }
+  .app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__trigger {
+    padding: 0 8px !important;
+  }
+}
+.app-shell[data-area="student"]:not(#_):not(#_) .student-top-navigation__links {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none;
+}

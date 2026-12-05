@@ -1,0 +1,454 @@
+{
+ "provas": [
+  "CBMERJ",
+  "CBMMG",
+  "GMPV",
+  "PC SC - Agente",
+  "PC SC - Escrivão",
+  "PM-SP",
+  "PMSC"
+ ],
+ "itens_rlm": 72,
+ "contagem": {
+  "probabilidade": 6,
+  "comb": 6,
+  "tendencia": 2,
+  "progressoes": 10,
+  "decimais": 1,
+  "logica": 16,
+  "geometria": 8,
+  "regra_de_tres": 4,
+  "porcentagem": 6,
+  "conjuntos": 5,
+  "mmc": 4,
+  "dispersao": 1,
+  "algebra": 3
+ },
+ "provas_com_tema": {
+  "probabilidade": 5,
+  "comb": 4,
+  "tendencia": 2,
+  "progressoes": 6,
+  "decimais": 1,
+  "logica": 5,
+  "geometria": 5,
+  "regra_de_tres": 4,
+  "porcentagem": 5,
+  "conjuntos": 5,
+  "mmc": 3,
+  "dispersao": 1,
+  "algebra": 1
+ },
+ "n_estatistica_assumido": 10,
+ "estatistica": {
+  "conceitos": {
+   "itens_observados": 0,
+   "peso": 0.0588,
+   "chance": 45
+  },
+  "frequencias": {
+   "itens_observados": 0,
+   "peso": 0.0588,
+   "chance": 45
+  },
+  "tendencia": {
+   "itens_observados": 2,
+   "peso": 0.1765,
+   "chance": 86
+  },
+  "dispersao": {
+   "itens_observados": 1,
+   "peso": 0.1176,
+   "chance": 71
+  },
+  "posicao": {
+   "itens_observados": 0,
+   "peso": 0.0588,
+   "chance": 45
+  },
+  "probabilidade": {
+   "itens_observados": 6,
+   "peso": 0.4118,
+   "chance": 99
+  },
+  "correlacao": {
+   "itens_observados": 0,
+   "peso": 0.0588,
+   "chance": 45
+  },
+  "series": {
+   "itens_observados": 0,
+   "peso": 0.0588,
+   "chance": 45
+  }
+ },
+ "raciocinio": {
+  "comb": {
+   "itens": 6,
+   "provas_com_tema": 4,
+   "chance": 56
+  },
+  "progressoes": {
+   "itens": 10,
+   "provas_com_tema": 6,
+   "chance": 78
+  },
+  "conjuntos": {
+   "itens": 5,
+   "provas_com_tema": 5,
+   "chance": 67
+  },
+  "logica": {
+   "itens": 16,
+   "provas_com_tema": 5,
+   "chance": 67
+  },
+  "geometria": {
+   "itens": 8,
+   "provas_com_tema": 5,
+   "chance": 67
+  },
+  "porcentagem": {
+   "itens": 6,
+   "provas_com_tema": 5,
+   "chance": 67
+  },
+  "regra_de_tres": {
+   "itens": 4,
+   "provas_com_tema": 4,
+   "chance": 56
+  },
+  "mmc": {
+   "itens": 4,
+   "provas_com_tema": 3,
+   "chance": 44
+  },
+  "algebra": {
+   "itens": 3,
+   "provas_com_tema": 1,
+   "chance": 22
+  }
+ },
+ "t": {
+  "port_conc": {
+   "obs": 2,
+   "provas": 2,
+   "chance": 15,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_reg": {
+   "obs": 11,
+   "provas": 6,
+   "chance": 48,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_pont": {
+   "obs": 6,
+   "provas": 4,
+   "chance": 32,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_interp": {
+   "obs": 71,
+   "provas": 9,
+   "chance": 99,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_sem": {
+   "obs": 50,
+   "provas": 11,
+   "chance": 96,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_red": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 5,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "port_sint": {
+   "obs": 41,
+   "provas": 10,
+   "chance": 92,
+   "n_itens_disc": 233,
+   "n_provas_disc": 11
+  },
+  "ti_cripto": {
+   "obs": 9,
+   "provas": 2,
+   "chance": 91,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_leis": {
+   "obs": 4,
+   "provas": 2,
+   "chance": 68,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_ia": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 19,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_seg": {
+   "obs": 5,
+   "provas": 2,
+   "chance": 74,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_redes": {
+   "obs": 10,
+   "provas": 2,
+   "chance": 93,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_meta": {
+   "obs": 3,
+   "provas": 2,
+   "chance": 59,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_bd": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 19,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_plan": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 19,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_org": {
+   "obs": 5,
+   "provas": 1,
+   "chance": 74,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_conc": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 19,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "ti_so": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 19,
+   "n_itens_disc": 40,
+   "n_provas_disc": 2
+  },
+  "info_win": {
+   "obs": 4,
+   "provas": 2,
+   "chance": 61,
+   "n_itens_disc": 20,
+   "n_provas_disc": 3
+  },
+  "info_word": {
+   "obs": 10,
+   "provas": 2,
+   "chance": 91,
+   "n_itens_disc": 20,
+   "n_provas_disc": 3
+  },
+  "info_excel": {
+   "obs": 4,
+   "provas": 3,
+   "chance": 61,
+   "n_itens_disc": 20,
+   "n_provas_disc": 3
+  },
+  "info_net": {
+   "obs": 1,
+   "provas": 1,
+   "chance": 29,
+   "n_itens_disc": 20,
+   "n_provas_disc": 3
+  },
+  "info_seg": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 16,
+   "n_itens_disc": 20,
+   "n_provas_disc": 3
+  },
+  "cont_pericia": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 23,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_mf": {
+   "obs": 8,
+   "provas": 2,
+   "chance": 93,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_dem": {
+   "obs": 10,
+   "provas": 3,
+   "chance": 96,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_conc": {
+   "obs": 8,
+   "provas": 4,
+   "chance": 93,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_escrit": {
+   "obs": 2,
+   "provas": 2,
+   "chance": 55,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_contas": {
+   "obs": 3,
+   "provas": 2,
+   "chance": 66,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_mov": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 23,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "cont_banco": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 23,
+   "n_itens_disc": 49,
+   "n_provas_disc": 5
+  },
+  "adm_funcoes": {
+   "obs": 6,
+   "provas": 2,
+   "chance": 97,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "adm_plan": {
+   "obs": 5,
+   "provas": 2,
+   "chance": 94,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "adm_org": {
+   "obs": 2,
+   "provas": 2,
+   "chance": 74,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "adm_dir": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 35,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "adm_ctrl": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 35,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "adm_qual": {
+   "obs": 5,
+   "provas": 2,
+   "chance": 94,
+   "n_itens_disc": 24,
+   "n_provas_disc": 2
+  },
+  "arq_desc": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 61,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_ciclo": {
+   "obs": 3,
+   "provas": 1,
+   "chance": 99,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_info": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 61,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_conc": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 61,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_gest": {
+   "obs": 1,
+   "provas": 1,
+   "chance": 87,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_dig": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 61,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  },
+  "arq_pres": {
+   "obs": 0,
+   "provas": 0,
+   "chance": 61,
+   "n_itens_disc": 5,
+   "n_provas_disc": 1
+  }
+ },
+ "n_disciplina": {
+  "port": 10,
+  "rl": 6,
+  "info": 4,
+  "acre": 4,
+  "contabilidade": 10,
+  "estatistica": 10,
+  "arquivologia": 10,
+  "ti": 10,
+  "analise": 10,
+  "adm": 10
+ }
+}
